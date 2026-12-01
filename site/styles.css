@@ -69,6 +69,11 @@
   line-height: 1.5;
 }
 
+.research-page :is(h2, h3):target {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 .research-page .rounded-full {
   max-width: 100%;
 }

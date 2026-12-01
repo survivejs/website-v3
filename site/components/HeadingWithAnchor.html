@@ -8,10 +8,6 @@
     'scroll-mt-16'
   )"
 >
-  <div class="inline" &children="(get props children)" />
-  <a
-    class="ml-2 no-underline text-md md:text-sm align-middle text-gray hover:text-black print:hidden"
-    &href="(concat # (get local id))"
-    >#</a
-  >
+  <span &children="(get props children)" />
+  <HeadingPermalink &anchor="(get local id)" &title="(get props children)" />
 </noop>
