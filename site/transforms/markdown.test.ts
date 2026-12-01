@@ -94,3 +94,40 @@ test("highlights fenced code", () => {
   assert.match(result.content, /<pre><code class="javascript">/);
   assert.match(result.content, /hljs-keyword">const<\/span>/);
 });
+
+test("keeps highlighted JSX diff lines inside their code block", () => {
+  const result = createMarkdown()({
+    input: [
+      "```javascript",
+      "const note = <Note",
+      "leanpub-start-delete",
+      "  onMove={previous}",
+      "leanpub-end-delete",
+      "leanpub-start-insert",
+      "  onMove={next}",
+      "leanpub-end-insert",
+      "/>;",
+      "```",
+      "",
+      "After the example.",
+    ].join("\n"),
+  });
+
+  assert.doesNotMatch(result.content, /leanpub-|<\/?div\b/);
+  assert.match(result.content, /<\/code><\/pre>\s*<p>After the example\.<\/p>/);
+  const lines = result.content.split("\n");
+  assert.match(
+    lines[1],
+    /^<span class="hljs-deletion">.*hljs-attr">onMove<.*\{previous\}/
+  );
+  assert.match(
+    lines[2],
+    /^<span class="hljs-addition">.*hljs-attr">onMove<.*\{next\}/
+  );
+  for (const line of lines) {
+    assert.equal(
+      [...line.matchAll(/<span\b/g)].length,
+      [...line.matchAll(/<\/span>/g)].length
+    );
+  }
+});

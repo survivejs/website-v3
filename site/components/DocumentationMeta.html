@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-4">
-  <div class="flex flex-row gap-4 justify-between text-sm">
+  <div class="flex flex-wrap gap-4 justify-between text-sm">
     <div class="flex flex-col gap-2">
       <div
         &visibleIf="(get props document.data.author.name)"
@@ -18,7 +18,7 @@
       >
         <span>Editors:</span>
         <ul
-          class="inline-flex flex flex-row gap-2"
+          class="flex flex-wrap gap-2"
           &foreach="(get props document.data.editors)"
         >
           <li>
@@ -34,7 +34,7 @@
     <div &visibleIf="(get props document.data.topics)" class="-mt-1">
       <Heading level="2" class="sr-only">Topics</Heading>
       <ul
-        class="flex flex-col sm:flex-row gap-2 sm:gap-4 text-sm whitespace-nowrap"
+        class="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-4 text-sm whitespace-nowrap"
         &foreach="(get props document.data.topics)"
       >
         <li>
