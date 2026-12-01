@@ -11,6 +11,7 @@ description: "Across the sites tested, loading a homepage from cache used about 
 order: 4
 hasEnergyFigure: true
 homeIntro: "We measured 100 websites to see how caching, cookie choices, and scrolling change the energy a browser uses."
+relatedPapers: ["measuring-website-energy", "apple-silicon-web-energy"]
 ---
 
 ## What did the benchmarks measure?

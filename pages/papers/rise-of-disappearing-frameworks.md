@@ -9,6 +9,7 @@ websiteLabel: "Read about disappearing frameworks"
 description: "Disappearing frameworks grew out of an effort to recover some of the simplicity of static pages while building dynamic applications."
 order: 14
 abstract: "The evolution of the web can be characterized as an emergence of frameworks paving the way from static websites to dynamic web applications. As the scope of web applications has grown, new technical challenges have emerged, leading to the need for new solutions. The latest of these developments is the rise of so-called disappearing web frameworks that question the axioms of earlier generations of web frameworks, providing benefits of the early web and simple static sites."
+relatedPapers: ["disappearing-frameworks-2023", "resumability", "edge-powered-islands"]
 ---
 
 ## How frameworks changed the page

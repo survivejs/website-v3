@@ -9,6 +9,7 @@ websiteLabel: "Read about disappearing frameworks"
 description: "In mid-2023, disappearing frameworks commonly relied on compilers, but they gave developers different degrees of freedom in choosing a UI library."
 order: 15
 abstract: "Disappearing frameworks represent a new type of thinking for web development. In the current mainstream JavaScript frameworks, the focus has been on developer experience at the cost of user experience. Disappearing frameworks shift the focus by aiming to deliver as little, even zero, JavaScript to the client. In this paper, we look at the options available in the ecosystem in mid-2023 and characterize them in terms of functionality and features to provide a state-of-the-art view of the trend. We found that the frameworks rely heavily on compilers, often support progressive enhancement, and most of the time support static output. While solutions like Astro are UI library agnostic, others, such as Marko, are more opinionated."
+relatedPapers: ["rise-of-disappearing-frameworks", "resumability"]
 ---
 
 ## Comparing the available frameworks

@@ -11,6 +11,7 @@ seeAlsoLabel: "Publisher version (WEBIST 2026)"
 abstract: "Websites and applications are increasingly used by software agents operating in behalf of their human users. The problem is that often it can be challenging for agents to understand available actions and meaning exposed by contemporary web applications. We argue that web applications intended for agentic usage should expose their valid, state-dependent actions through hypermedia controls. The aim is to allow agents to discover and execute transitions based on represented application state that is served both for human and machine users through a single interface. We connect this position to the Semantic Web, REST/HATEOAS, Hypermedia-Driven Applications, and contemporary agent interfaces to show the value of this viewpoint. The resulting synthesis establishes a research direction for evaluating agent interaction while considering maintenance related tradeoffs in hypermedia-oriented web applications."
 description: "A web application could show a software agent which actions are available through the same links and controls it offers people."
 order: 2
+relatedPapers: ["revisiting-hypermedia", "html-first-web-development"]
 ---
 
 ## How would an agent choose its next action?

@@ -41,6 +41,68 @@ test("a paper's direct URL includes its findings, abstract and source", async ({
   await expect(page).toHaveURL(/\/research\/#selected-papers$/);
 });
 
+test("previous and next follow the paper catalog and stop at either end", async ({
+  page,
+}) => {
+  await page.goto("/research/");
+  const paths = await page
+    .locator("#paper-results summary a")
+    .evaluateAll((links) =>
+      links.map((link) => (link as HTMLAnchorElement).pathname)
+    );
+  expect(paths.length).toBeGreaterThan(2);
+  const browse = page.getByRole("navigation", { name: "Browse papers" });
+  const previous = browse.getByRole("link", { name: /^Previous paper/ });
+  const next = browse.getByRole("link", { name: /^Next paper/ });
+
+  await page.goto(paths[0]);
+  const heading = page.getByRole("heading", { level: 1 });
+  const firstQuestion = await heading.innerText();
+  await expect(previous).toHaveCount(0);
+  await expect(next).toHaveAttribute("href", paths[1]);
+  const label = await next.innerText();
+  await next.click();
+  await expect(page).toHaveURL(paths[1]);
+  expect(label).toContain(await heading.innerText());
+  await expect(previous).toHaveAttribute("href", paths[0]);
+  await expect(previous).toContainText(firstQuestion);
+  await expect(next).toHaveAttribute("href", paths[2]);
+
+  await page.goto(paths[paths.length - 1]);
+  await expect(next).toHaveCount(0);
+  await expect(previous).toHaveAttribute("href", paths[paths.length - 2]);
+});
+
+test("related papers link to distinct local studies on the same topic on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const current = "/research/front-end-web-energy/";
+  await page.goto(current);
+  const related = page.getByRole("navigation", { name: "Related papers" });
+  const hrefs = await related
+    .getByRole("link")
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(hrefs).toEqual(
+    expect.arrayContaining([
+      "/research/apple-silicon-web-energy/",
+      "/research/measuring-website-energy/",
+    ])
+  );
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+  expect(hrefs).not.toContain(current);
+  for (const href of hrefs) expect(href).toMatch(/^\/research\/[a-z0-9-]+\/$/);
+  await expect(page.locator("html")).toHaveJSProperty("scrollWidth", 320);
+
+  await related
+    .locator('a[href="/research/apple-silicon-web-energy/"]')
+    .click();
+  await expect(page).toHaveURL("/research/apple-silicon-web-energy/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    /Apple chips/
+  );
+});
+
 test("research headings have shareable permalinks", async ({ page }) => {
   await page.goto("/research/");
 

@@ -9,6 +9,7 @@ websiteLabel: "Read about edge computing and SSG"
 description: "A static site can keep its prebuilt pages and serve changing resources from a location near the visitor."
 order: 16
 abstract: "Static site generation (SSG) is a common technique in the web development space to create performant websites that are easy to host. Numerous SSG tools exist, and the approach has been complemented by newer approaches, such as Jamstack, that extend its usability. Edge computing represents a new option to extend the usefulness of SSG further by allowing the creation of dynamic sites on top of a static backdrop, providing dynamic resources close to the user. In this paper, we explore the impact of the recent developments in the edge computing space and consider its implications for SSG."
+relatedPapers: ["edge-powered-islands", "static-generation-dynamic-web"]
 ---
 
 ## What a site generator prepares

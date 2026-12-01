@@ -12,6 +12,7 @@ seeAlsoLabel: "Publisher version (ICWE 2022)"
 description: "The authors propose a shared JSON description so that a site built from static files can also be edited in a browser."
 order: 17
 abstract: "Petri Vuorimaa and I explored how a JSON site definition could support both static site generation and editing in the browser. The paper draws on my work on Gustwind, the site generator I use for SurviveJS."
+relatedPapers: ["edge-computing-static-sites"]
 ---
 
 ## A site described in JSON

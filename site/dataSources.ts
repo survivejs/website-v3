@@ -116,6 +116,8 @@ The book content was developed during many years with the help of the community 
 
     return {
       ...data,
+      question: data.question as string,
+      relatedPapers: (data.relatedPapers ?? []) as string[],
       year: Number(data.year),
       order: Number(data.order),
       slug,
@@ -127,7 +129,28 @@ The book content was developed during many years with the help of the community 
   async function indexPapers(directory: string) {
     const files = await load.dir({ path: directory, extension: ".md", type: "" });
     const papers = await Promise.all(files.map((file) => loadPaper(file.path)));
-    return papers.sort((a, b) => a.order - b.order);
+    papers.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+
+    const links = papers.map(({ url, question }) => ({ url, question }));
+    const linksBySlug = new Map(papers.map((paper, i) => [paper.slug, links[i]]));
+
+    return papers.map((paper, i) => {
+      const related = paper.relatedPapers.map((slug) => {
+        const link = linksBySlug.get(slug);
+        if (!link || slug === paper.slug) {
+          throw new Error(`Invalid related paper "${slug}" in ${paper.slug}.md`);
+        }
+        return link;
+      });
+
+      return {
+        ...paper,
+        previous: links[i - 1] ?? null,
+        next: links[i + 1] ?? null,
+        related,
+        hasRelated: related.length > 0,
+      };
+    });
   }
 
   async function getHomeResearch(directory: string, slugs: string[]) {

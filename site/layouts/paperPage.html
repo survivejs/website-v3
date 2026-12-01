@@ -66,6 +66,56 @@
           ></p>
         </details>
       </section>
+      <nav
+        &visibleIf="(or (get context paper.previous) (get context paper.next))"
+        aria-label="Browse papers"
+        class="mt-8 grid gap-2 border-y border-[var(--editorial-rule)] py-2 sm:grid-cols-2 sm:gap-8"
+      >
+        <a
+          &visibleIf="(get context paper.previous)"
+          &href="(get context paper.previous.url)"
+          rel="prev"
+          class="block min-h-11 min-w-0 py-3 text-muted hover:text-[var(--editorial-ink)]"
+        >
+          <span class="block text-sm font-medium">
+            <span aria-hidden="true">←</span> Previous paper
+          </span>
+          <span
+            class="mt-1 block leading-snug underline underline-offset-4"
+            &children="(get context paper.previous.question)"
+          ></span>
+        </a>
+        <a
+          &visibleIf="(get context paper.next)"
+          &href="(get context paper.next.url)"
+          rel="next"
+          class="block min-h-11 min-w-0 py-3 text-muted hover:text-[var(--editorial-ink)] sm:col-start-2 sm:text-right"
+        >
+          <span class="block text-sm font-medium">
+            Next paper <span aria-hidden="true">→</span>
+          </span>
+          <span
+            class="mt-1 block leading-snug underline underline-offset-4"
+            &children="(get context paper.next.question)"
+          ></span>
+        </a>
+      </nav>
+      <nav
+        &visibleIf="(get context paper.hasRelated)"
+        aria-labelledby="related-papers"
+        class="mt-7"
+      >
+        <h2 id="related-papers" class="text-xl font-bold">Related papers</h2>
+        <ul class="mt-2" &foreach="(get context paper.related)">
+          <li>
+            <SiteLink
+              class="flex min-h-11 items-center py-2 leading-snug underline-offset-4"
+              &href="(get props url)"
+              &children="(get props question)"
+            />
+          </li>
+        </ul>
+      </nav>
     </article>
   </slot>
 </BaseLayout>
