@@ -1,0 +1,230 @@
+.home-page {
+  color: var(--editorial-ink);
+  padding-top: 1.75rem;
+}
+
+.home-page a {
+  text-decoration: underline;
+  text-decoration-color: var(--editorial-rule);
+  text-underline-offset: 0.2em;
+}
+
+.home-page a:hover {
+  color: var(--editorial-teal);
+  text-decoration-color: currentColor;
+}
+
+.home-lead,
+.home-explore {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+}
+
+.home-lead {
+  align-items: center;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.home-label,
+.home-timeline time {
+  color: var(--editorial-teal);
+  font:
+    600 0.75rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.home-page :is(h1, h2, h3) {
+  font-family: var(--editorial-display);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.home-page h1 {
+  max-width: 13ch;
+  margin-block: 0.7rem 1rem;
+  font-size: clamp(3.1rem, 7.3vw, 5.85rem);
+  line-height: 0.99;
+  letter-spacing: -0.025em;
+}
+
+.home-deck {
+  max-width: 45ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.home-page .home-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  color: var(--editorial-teal);
+  font-weight: 650;
+  text-decoration-color: currentColor;
+}
+
+.energy-comparison {
+  margin: 0;
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  background: var(--editorial-tint);
+  color: var(--editorial-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-comparison figcaption {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.energy-comparison dl {
+  display: grid;
+  gap: 1.1rem;
+  margin-block: 1.45rem;
+}
+
+.energy-comparison dl > div {
+  display: grid;
+}
+
+.energy-comparison :is(dt, dd) {
+  grid-area: 1 / 1;
+}
+
+.energy-comparison dd {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  text-align: right;
+  font-weight: 650;
+}
+
+.energy-bar {
+  display: block;
+  height: 0.85rem;
+  background: var(--editorial-teal);
+}
+
+.energy-bar-cached {
+  width: 70%;
+  background: repeating-linear-gradient(
+    115deg,
+    var(--editorial-teal) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.energy-comparison p {
+  max-width: 45ch;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.home-section {
+  border-top: 1px solid var(--editorial-ink);
+  padding-top: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+.home-page h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  letter-spacing: -0.015em;
+}
+
+.home-page h3 {
+  font-size: clamp(1.5rem, 2.35vw, 1.95rem);
+}
+
+.home-intro {
+  max-width: 62ch;
+  margin-top: 0.8rem;
+  line-height: 1.6;
+}
+
+.home-timeline ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.55rem;
+}
+
+.home-timeline li {
+  border-top: 1px solid var(--editorial-rule);
+  padding-top: 0.6rem;
+}
+
+.home-timeline h3 a,
+.home-directory a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.home-timeline li p,
+.home-paper-summary {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.home-explore {
+  margin-top: clamp(2.35rem, 6vw, 4.5rem);
+}
+
+.home-papers {
+  display: grid;
+  margin-top: 0.3rem;
+}
+
+.home-papers li {
+  border-bottom: 1px solid var(--editorial-rule);
+  padding-block: 1.15rem;
+}
+
+.home-papers h3 {
+  margin: 0.35rem 0;
+}
+
+.home-directory {
+  margin-top: 0.75rem;
+}
+
+.home-directory li {
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.home-archive {
+  margin-block: 1.5rem 0.35rem;
+}
+
+@media (min-width: 48rem) {
+  .home-page {
+    padding-top: 0;
+  }
+
+  .home-lead {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 6vw, 5.5rem);
+  }
+
+  .home-explore {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 6vw, 5.5rem);
+  }
+
+  .home-timeline ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .energy-bar {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

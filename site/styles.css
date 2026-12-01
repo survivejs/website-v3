@@ -1,5 +1,148 @@
 @import "tailwindcss";
+@import "./home.css";
 @plugin "@tailwindcss/typography";
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif/latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader/latin-regular-opsz18-cceb160259.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.paper-summary :where(p, li, dd, blockquote),
+.paper-abstract {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.58;
+  max-width: 65ch;
+}
+
+:root {
+  --editorial-paper: #f9f8f2;
+  --editorial-ink: #102722;
+  --editorial-teal: #006f70;
+  --editorial-rule: #acb9ae;
+  --editorial-tint: #dfede4;
+  --editorial-display: "Instrument Serif", Georgia, serif;
+}
+
+@utility font-display {
+  font-family: var(--editorial-display);
+}
+
+#content:has(.editorial-page) {
+  color: var(--editorial-ink);
+  background-color: var(--editorial-paper);
+}
+
+body:has(.editorial-page) footer {
+  color: var(--editorial-ink);
+  background-color: var(--editorial-tint);
+  border-color: var(--editorial-teal);
+}
+
+.site-masthead {
+  position: relative;
+  color: var(--editorial-ink);
+  background: var(--editorial-paper);
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.masthead-inner {
+  max-width: 72rem;
+  min-height: 3.25rem;
+  padding-inline: 1rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--editorial-ink);
+  font-weight: 750;
+  font-size: 1.65rem;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.masthead-initials {
+  color: var(--editorial-teal);
+}
+
+.masthead-chevron {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+#navigation-toggle[aria-expanded="true"] .masthead-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+#site-navigation {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100dvh - 3.6rem);
+  overflow-y: auto;
+  padding: 0.5rem 1rem 1rem;
+  background: var(--editorial-paper);
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+#site-navigation .masthead-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-masthead :is(a, button):hover {
+  color: var(--editorial-teal);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 80rem) {
+  .masthead-inner {
+    gap: 2rem;
+  }
+  #site-navigation {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 1.5rem;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .masthead-inner {
+    padding-inline: 1.5rem;
+  }
+}
 
 @utility mask-text-black {
   color: transparent;
@@ -87,10 +230,6 @@
   #site-navigation[hidden] {
     display: flex;
   }
-}
-#site-navigation {
-  max-height: calc(100dvh - 3rem);
-  overflow-y: auto;
 }
 button:focus-visible,
 a:focus-visible {

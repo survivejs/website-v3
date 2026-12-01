@@ -1,119 +1,109 @@
 <BaseLayout>
   <slot name="content">
-    <div
-      class="mx-auto px-4 pt-6 md:px-6 md:pt-0 w-full max-w-6xl flex flex-col gap-10 md:gap-12"
-    >
-      <PageIntro
-        title="SurviveJS"
-        summary="Research and practice in web development."
-      >
-        <slot name="description"
-          >I’m Juho Vepsäläinen, a web developer and researcher. In recent
-          years, my focus has been on web rendering, performance, and the role
-          of AI in development and education. My research builds on years of
-          writing books, contributing to open source, and teaching
-          developers.</slot
-        >
-        <slot name="links">
-          <SiteLink class="inline-flex items-center min-h-11" href="/research/"
-            >Explore my research</SiteLink
-          >
-          <SiteLink
-            class="inline-flex items-center min-h-11"
-            href="/presentations/"
-            >Talks and lectures</SiteLink
-          >
-          <SiteLink class="inline-flex items-center min-h-11" href="/about-me/"
-            >About me</SiteLink
-          >
-        </slot>
-      </PageIntro>
-
-      <section class="flex flex-col gap-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <Heading class="text-3xl font-extrabold" level="2"
-            >Recent research</Heading
-          >
-          <SiteLink
-            class="inline-flex items-center min-h-11 text-sm"
-            href="/research/#selected-papers"
-            >All selected papers</SiteLink
-          >
-        </div>
-        <div class="divide-y border-y"><FeaturedResearch /></div>
-      </section>
-
-      <section class="grid md:grid-cols-[12rem_1fr] gap-4 md:gap-8">
-        <p class="text-sm text-muted">Doctoral dissertation · 2025</p>
-        <div class="flex flex-col gap-4 max-w-3xl">
-          <Heading class="text-2xl font-bold leading-snug" level="2"
-            >How static and dynamic web development meet</Heading
-          >
-          <p class="text-lg leading-relaxed">
-            My dissertation examines hybrid rendering models and edge computing,
-            and their implications for web performance and developer experience.
-            I also advise MSc and BSc theses at Aalto University.
+    <div class="editorial-page home-page mx-auto w-full max-w-6xl px-4 md:px-6">
+      <section class="home-lead" aria-labelledby="featured-study">
+        <div>
+          <p class="home-label">
+            Featured research ·
+            <time &children="(get context homeResearch.lead.year)"></time>
           </p>
-          <div class="flex flex-wrap gap-x-6 gap-y-2">
-            <SiteLink
-              class="inline-flex items-center min-h-11"
-              href="/research/#dissertation"
-              >Read about the dissertation</SiteLink
-            >
-            <SiteLink
-              class="inline-flex items-center min-h-11"
-              href="/research/#advisory-work"
-              >Student research</SiteLink
-            >
-          </div>
+          <h1
+            id="featured-study"
+            &children="(get context homeResearch.lead.question)"
+          ></h1>
+          <p
+            class="home-deck"
+            &children="(get context homeResearch.lead.homeIntro (get context homeResearch.lead.description))"
+          ></p>
+          <a class="home-read" &href="(get context homeResearch.lead.url)"
+            >Read the study <span aria-hidden="true">→</span></a
+          >
         </div>
+        <EnergyComparison
+          &visibleIf="(get context homeResearch.lead.hasEnergyFigure)"
+        />
       </section>
 
-      <section class="border-y border-primary py-8 flex flex-col gap-5">
-        <Heading class="text-3xl font-extrabold" level="2"
-          >From research to practice</Heading
-        >
-        <p class="text-lg leading-relaxed max-w-3xl">
-          I bring research and development experience to architecture reviews,
-          performance questions, and technical investigations. I also share
-          ideas through open source projects, talks, and hands-on teaching.
+      <section
+        class="home-section home-timeline"
+        aria-labelledby="from-site-generators"
+      >
+        <h2 id="from-site-generators">From site generators to web research</h2>
+        <p class="home-intro">
+          I’m <a href="/about-me/">Juho Vepsäläinen</a>. Building the tools
+          behind SurviveJS led me to study how browsers and servers share the
+          work of rendering a page.
         </p>
-        <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <SiteLink
-            class="inline-flex items-center min-h-11"
-            href="/consulting/"
-            >Work with me</SiteLink
-          >
-          <SiteLink
-            class="inline-flex items-center min-h-11"
-            href="/open-source/"
-            >Open source projects</SiteLink
-          >
-          <SiteLink class="inline-flex items-center min-h-11" href="/workshops/"
-            >Workshop material</SiteLink
-          >
-        </div>
+        <ol>
+          <li>
+            <time datetime="2015">2015</time>
+            <h3><a href="/open-source/#antwar">Antwar</a></h3>
+            <p>
+              My first site generator brought interactive React components to
+              static pages.
+            </p>
+          </li>
+          <li>
+            <time datetime="2021">2021</time>
+            <h3><a href="/blog/survivejs-site-rewrite/">Gustwind</a></h3>
+            <p>
+              The generator that builds this site from HTML templates and
+              content files.
+            </p>
+          </li>
+          <li>
+            <time datetime="2025">2025</time>
+            <h3>
+              <a href="/research/#dissertation">Hybrid rendering thesis</a>
+            </h3>
+            <p>
+              My dissertation examines where static and dynamic web development
+              meet.
+            </p>
+          </li>
+          <li>
+            <time datetime="2026">2026</time>
+            <h3>
+              <a href="/research/html-first-web-development/"
+                >HTML First paper</a
+              >
+            </h3>
+            <p>
+              What happens to code size and performance when an application
+              starts with HTML?
+            </p>
+          </li>
+        </ol>
       </section>
 
-      <section class="flex flex-col gap-4 max-w-3xl">
-        <Heading class="text-2xl font-bold" level="2"
-          >Books and the writing archive</Heading
-        >
-        <p class="leading-relaxed">
-          SurviveJS began with books and interviews about JavaScript. That
-          material remains available, but parts of the books are outdated as my
-          focus has shifted toward research. Each book’s overview explains its
-          scope and limitations.
-        </p>
-        <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <SiteLink class="inline-flex items-center min-h-11" href="/books/"
-            >Browse the books</SiteLink
+      <div class="home-explore">
+        <section class="home-section" aria-labelledby="more-research">
+          <h2 id="more-research">More research</h2>
+          <FeaturedResearch />
+          <a class="home-read" href="/research/#selected-papers"
+            >All selected papers <span aria-hidden="true">→</span></a
           >
-          <SiteLink class="inline-flex items-center min-h-11" href="/blog/"
-            >Interviews and articles</SiteLink
-          >
-        </div>
-      </section>
+        </section>
+
+        <section class="home-section" aria-labelledby="teaching-practice">
+          <h2 id="teaching-practice">Teaching and practice</h2>
+          <p class="home-intro">
+            I advise <a href="/research/#advisory-work">student research</a> at
+            Aalto University and work with teams on
+            <a href="/consulting/">web architecture and performance</a>.
+          </p>
+          <ul class="home-directory">
+            <li><a href="/presentations/">Talks and lectures</a></li>
+            <li><a href="/workshops/">Hands-on workshops</a></li>
+            <li><a href="/open-source/">Open source projects</a></li>
+          </ul>
+          <h3 class="home-archive">The archive</h3>
+          <p>
+            Earlier <a href="/books/">JavaScript books</a> and
+            <a href="/blog/">interviews with tool authors</a>.
+          </p>
+        </section>
+      </div>
     </div>
   </slot>
 </BaseLayout>

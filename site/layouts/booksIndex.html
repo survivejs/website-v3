@@ -1,44 +1,52 @@
 <BaseLayout>
   <slot name="content">
     <div
-      class="mx-auto px-4 pt-6 md:px-6 md:pt-0 w-full max-w-6xl flex flex-col gap-10 md:gap-12"
+      class="editorial-page mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 md:pt-0"
     >
-      <PageIntro
-        title="Books"
-        summary="Earlier work on webpack, React, and JavaScript project maintenance."
+      <header
+        class="grid items-end gap-5 border-t-2 border-[var(--editorial-ink)] pt-5 md:grid-cols-[1.4fr_1fr] md:gap-12 md:pt-7"
       >
-        <slot name="description"
-          >The books remain available to read online. In recent years, I have
-          focused primarily on research, and parts of the material are outdated.
-          Use the notes below to understand each book’s scope before following
-          examples or buying a copy.</slot
-        >
-        <slot name="links">
-          <SiteLink class="inline-flex items-center min-h-11" href="/research/"
+        <div>
+          <h1
+            class="font-display font-normal text-6xl md:text-8xl leading-none"
+          >
+            Books
+          </h1>
+          <p class="mt-4 max-w-xl text-xl md:text-2xl leading-snug">
+            Earlier work on webpack, React, and JavaScript project maintenance.
+          </p>
+        </div>
+        <div class="max-w-prose">
+          <p class="leading-relaxed">
+            The books are free to read online. My focus has shifted toward
+            research, and parts of the material are outdated. Each overview
+            explains the scope of its edition.
+          </p>
+          <SiteLink
+            class="inline-flex min-h-11 items-center underline-offset-4"
+            href="/research/"
             >My recent research</SiteLink
           >
-          <a
-            class="inline-flex items-center min-h-11 underline text-muted hover:text-primary"
-            href="#book-catalog"
-            >Browse the books</a
-          >
-        </slot>
-      </PageIntro>
-      <section id="book-catalog" class="flex flex-col gap-4 scroll-mt-16">
-        <Heading class="text-2xl font-bold" level="2">Book catalog</Heading>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"><Books /></div>
+        </div>
+      </header>
+      <section
+        id="book-catalog"
+        aria-label="Book catalog"
+        class="mt-5 grid gap-7 scroll-mt-16 md:mt-10 md:grid-cols-3 md:gap-8"
+      >
+        <h2 class="sr-only">Book catalog</h2>
+        <Books />
       </section>
       <section
-        class="border-t border-primary pt-6 flex flex-col gap-3 max-w-3xl"
+        class="mt-8 border-t border-[var(--editorial-rule)] pt-5 md:mt-12"
       >
-        <Heading class="text-2xl font-bold" level="2"
-          >Reading and buying</Heading
-        >
-        <p class="leading-relaxed">
-          The online chapters are free. Book pages also link to digital or print
-          editions where available. Check the edition and sample before
-          purchasing, as digital and print editions may differ from the online
-          text.
+        <h2 class="font-display font-normal text-3xl leading-tight">
+          Reading and buying
+        </h2>
+        <p class="mt-2 max-w-prose leading-relaxed">
+          Book pages link to digital or print editions where available. Check
+          the edition and sample before purchasing, as digital and print
+          editions may differ from the online text.
         </p>
       </section>
     </div>

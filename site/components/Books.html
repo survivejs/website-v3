@@ -1,35 +1,26 @@
-<ContentCard
-  title="SurviveJS – Webpack 5"
-  websiteLabel="Read webpack book"
-  website="/books/webpack/"
+<BookCatalogEntry
+  title="Webpack 5"
+  href="/books/webpack/"
+  cover="/images/webpack/title_page_small.png"
 >
-  <slot name="content"
-    >**Scope: webpack 5.** A guide to bundling and composing configuration,
-    including the ideas behind webpack-merge. Parts of the material are
-    outdated; verify version-specific configuration and plugin APIs against the
-    documentation for the tools you use.</slot
-  >
-</ContentCard>
-<ContentCard
-  title="SurviveJS – Maintenance"
-  websiteLabel="Read maintenance book"
-  website="/books/maintenance/"
+  Learn to bundle JavaScript and compose configuration with webpack-merge. Check
+  version-specific configuration and plugin APIs against the documentation for
+  the versions you use.
+</BookCatalogEntry>
+<BookCatalogEntry
+  title="Maintenance"
+  href="/books/maintenance/"
+  cover="/images/maintenance/title_page_small.png"
 >
-  <slot name="content"
-    >**Earlier practices and tooling.** Co-authored with [Artem
-    Sapegin](https://sapegin.me/), this book covers publishing and maintaining
-    JavaScript projects. The broader ideas remain a starting point, but tooling
-    examples and workflows need checking against current documentation.</slot
-  >
-</ContentCard>
-<ContentCard
-  title="SurviveJS – React"
-  websiteLabel="Read React book"
-  website="/books/react/"
+  A guide to publishing and maintaining JavaScript projects, co-authored with
+  <SiteLink href="https://sapegin.me/">Artem Sapegin</SiteLink>. The tooling
+  examples reflect earlier practices.
+</BookCatalogEntry>
+<BookCatalogEntry
+  title="React"
+  href="/books/react/"
+  cover="/images/react/title_page_small.png"
 >
-  <slot name="content"
-    >**Historical reference.** Build a Kanban application using the class-based
-    React APIs used when the book was written. The examples do not reflect
-    contemporary React development; the book is retained as earlier work.</slot
-  >
-</ContentCard>
+  Build a Kanban application using class-based React APIs. This edition
+  documents how React applications were written at the time.
+</BookCatalogEntry>

@@ -7,6 +7,15 @@
         "description": "Research and practice in web development by Juho Vepsäläinen: web rendering, performance, AI, and the web platform.",
         "keywords": "web development research, web rendering, performance, AI, Juho Vepsäläinen"
       }
+    },
+    "dataSources": {
+      "homeResearch": {
+        "operation": "getHomeResearch",
+        "parameters": [
+          "./pages/papers",
+          ["front-end-web-energy", "hypermedia-for-web-agents", "ai-in-web-development"]
+        ]
+      }
     }
   },
   "blog": {
@@ -123,7 +132,7 @@
             "leanpub": "https://leanpub.com/survivejs-webpack",
             "kindle": "https://www.amazon.com/dp/B08P3S2G66"
           },
-          "coverUrl": "/assets/img/covers/webpack-cover.svg",
+          "coverUrl": "/images/webpack/title_page_small.png",
           "testimonials": [
             {
               "name": "Clément Paris",
@@ -229,7 +238,7 @@
           },
           "topic": "React",
           "currencyNote": "This book is retained as a historical reference. Its Kanban example uses class-based React APIs and does not reflect contemporary React development.",
-          "coverUrl": "/assets/img/covers/react-cover.svg",
+          "coverUrl": "/images/react/title_page_small.png",
           "bookUrls": {
             "amazon": "",
             "leanpub": "https://leanpub.com/survivejs-react",
@@ -289,7 +298,7 @@
           },
           "topic": "maintenance",
           "currencyNote": "This book covers earlier JavaScript publishing and maintenance practices. Tooling examples and workflows may be outdated; check them against the documentation for the tools you use.",
-          "coverUrl": "/assets/img/covers/maintenance-cover.svg",
+          "coverUrl": "/images/maintenance/title_page_small.png",
           "bookUrls": {
             "amazon": "",
             "leanpub": "https://leanpub.com/survivejs-maintenance",
@@ -372,6 +381,38 @@
       "meta": {
         "title": "SurviveJS - Research",
         "description": "Research by Juho Vepsäläinen on web rendering, performance, and AI, including his dissertation, selected papers, and thesis advisory work."
+      }
+    },
+    "dataSources": {
+      "papers": {
+        "operation": "indexPapers",
+        "parameters": ["./pages/papers"]
+      }
+    },
+    "expand": {
+      "matchBy": {
+        "name": "papers",
+        "indexer": {
+          "operation": "indexPapers",
+          "parameters": ["./pages/papers"]
+        },
+        "slug": "slug"
+      },
+      "layout": "paperPage",
+      "dataSources": {
+        "paper": { "operation": "processPaper" }
+      },
+      "context": {
+        "meta": {
+          "title": {
+            "utility": "get",
+            "parameters": ["context", "paper.title"]
+          },
+          "description": {
+            "utility": "get",
+            "parameters": ["context", "paper.description"]
+          }
+        }
       }
     }
   },

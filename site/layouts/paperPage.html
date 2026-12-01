@@ -1,0 +1,71 @@
+<BaseLayout>
+  <slot name="content">
+    <article class="mx-auto max-w-3xl px-4 pt-4 md:px-6 md:pt-0 wrap-anywhere">
+      <a
+        class="inline-flex items-center gap-2 min-h-11 text-sm text-muted underline underline-offset-4"
+        href="/research/#selected-papers"
+        ><span aria-hidden="true">←</span> Selected papers</a
+      >
+      <header class="mt-4 mb-8 border-t-2 border-primary pt-5 md:pt-7">
+        <p
+          class="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted"
+        >
+          <span &children="(get context paper.year)" />
+          <span &children="(get context paper.topic)" />
+          <span
+            &children="(get context paper.secondaryTopic)"
+            &visibleIf="(get context paper.secondaryTopic)"
+          />
+          <strong
+            &children="(get context paper.status)"
+            &visibleIf="(get context paper.status)"
+          />
+        </p>
+        <h1
+          class="mt-3 font-serif font-normal text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-balance"
+          &children="(get context paper.question)"
+        ></h1>
+        <p
+          class="mt-5 max-w-prose text-xl md:text-2xl leading-snug text-muted"
+          &children="(get context paper.description)"
+        ></p>
+      </header>
+      <div class="my-7" &visibleIf="(get context paper.hasEnergyFigure)">
+        <EnergyComparison />
+      </div>
+      <div
+        class="paper-summary prose max-w-none prose-headings:tracking-tight"
+        &children="(get context paper.content)"
+      ></div>
+      <section class="mt-9 border-t border-primary pt-5">
+        <h2 class="text-xl font-bold">Original paper</h2>
+        <p
+          class="mt-3 text-lg leading-snug"
+          &children="(get context paper.title)"
+        ></p>
+        <div class="flex flex-wrap gap-x-6 gap-y-1">
+          <SiteLink
+            class="inline-flex items-center min-h-11"
+            &href="(get context paper.website)"
+            >Read the paper</SiteLink
+          >
+          <SiteLink
+            class="inline-flex items-center min-h-11"
+            &href="(get context paper.seeAlso)"
+            &children="(get context paper.seeAlsoLabel)"
+          />
+        </div>
+        <details class="mt-1">
+          <summary
+            class="w-fit py-3 cursor-pointer text-muted underline underline-offset-4"
+            &children="(get context paper.abstractLabel 'Original abstract')"
+          ></summary>
+          <p
+            class="paper-abstract"
+            &children="(get context paper.abstract)"
+          ></p>
+        </details>
+      </section>
+    </article>
+  </slot>
+</BaseLayout>

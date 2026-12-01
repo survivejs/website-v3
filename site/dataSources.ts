@@ -109,6 +109,38 @@ The book content was developed during many years with the help of the community 
     );
   }
 
+  async function loadPaper(filePath: string) {
+    const { frontmatter, body } = splitFrontmatter(await load.textFile(filePath));
+    const data = parseFrontmatter(frontmatter);
+    const slug = path.basename(filePath, ".md");
+
+    return {
+      ...data,
+      year: Number(data.year),
+      order: Number(data.order),
+      slug,
+      url: `/research/${slug}/`,
+      content: body,
+    };
+  }
+
+  async function indexPapers(directory: string) {
+    const files = await load.dir({ path: directory, extension: ".md", type: "" });
+    const papers = await Promise.all(files.map((file) => loadPaper(file.path)));
+    return papers.sort((a, b) => a.order - b.order);
+  }
+
+  async function getHomeResearch(directory: string, slugs: string[]) {
+    const [lead, ...further] = await Promise.all(
+      slugs.map((slug) => loadPaper(path.join(directory, `${slug}.md`))),
+    );
+    return { lead, further };
+  }
+
+  function processPaper(paper: Awaited<ReturnType<typeof loadPaper>>) {
+    return { ...paper, ...markdownToHtml({ input: paper.content }) };
+  }
+
   async function indexTopics(directory: string): Promise<Topic[]> {
     const blogFiles = await indexMarkdown(directory, { parseHeadmatter: true });
     const keywords: Record<string, MarkdownWithFrontmatter[]> = {};
@@ -346,13 +378,16 @@ The book content was developed during many years with the help of the community 
   return {
     getBookSourceUpdate,
     getBookDescription,
+    getHomeResearch,
     indexBlog,
     indexBook,
     indexMarkdown,
+    indexPapers,
     indexTopics,
     processBlogPost,
     processChapter,
     processMarkdown,
+    processPaper,
     processTopic,
   };
 }
@@ -593,7 +628,13 @@ function parseFrontmatterValue(key: string, value: string) {
 }
 
 function stripQuotes(value: string) {
-  return value.replace(/^["']|["']$/g, "");
+  if (value.startsWith('"') && value.endsWith('"')) {
+    return value.slice(1, -1).replace(/\\(["\\])/g, "$1");
+  }
+  if (value.startsWith("'") && value.endsWith("'")) {
+    return value.slice(1, -1).replaceAll("''", "'");
+  }
+  return value;
 }
 
 export { init };

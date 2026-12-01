@@ -1,56 +1,117 @@
 <BaseLayout>
   <slot name="content">
-    <div class="md:mx-auto px-4 pt-4 md:p-0 w-full lg:max-w-3xl prose">
-      <Heading
-        class="text-4xl font-extrabold"
-        level="1"
-        &children="(get context meta.title)"
-      />
-      <SourceUpdate
-        label="Manuscript last committed change:"
-        &update="(get context sourceUpdate)"
-      />
-      <aside
-        class="not-prose border-l-4 border-primary bg-gray-50 p-4 my-6"
-        aria-label="About this edition"
+    <article
+      class="editorial-page mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6 md:pt-0"
+    >
+      <a
+        class="inline-flex min-h-11 items-center gap-2 text-sm text-[var(--editorial-teal)] underline underline-offset-4"
+        href="/books/"
+        ><span aria-hidden="true">←</span> Books</a
       >
-        <p class="font-semibold">About this edition</p>
-        <p
-          class="mt-2 leading-relaxed"
-          &children="(get context currencyNote)"
-        />
-      </aside>
-      <section class="flex flex-col md:flex-row gap-8">
-        <Markdown as="div" &children="(get context fullDescription)" />
-        <div class="flex flex-col items-start gap-4 not-prose md:w-56 shrink-0">
-          <SiteImage
-            class="w-48 max-w-full"
-            width="200px"
+      <header
+        class="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-x-4 gap-y-5 border-t-2 border-[var(--editorial-ink)] pt-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-12"
+      >
+        <div
+          class="flex items-center justify-center bg-[var(--editorial-tint)] px-3 py-4 sm:row-span-2 sm:p-6 lg:p-8"
+        >
+          <img
             &src="(get context coverUrl)"
-            &alt="(get context meta.title)"
+            &alt="(concat 'Cover of ' (get context meta.title))"
+            width="255"
+            height="330"
+            class="h-auto w-full shadow-md"
           />
-          <div class="flex flex-col gap-2">
-            <Rounded>
-              <SiteLink
-                class="m-2"
-                href="./introduction"
-                &children="(concat 'Read the' ' ' (get context topic) ' ' 'book' )"
-              />
-            </Rounded>
-            <Rounded>
-              <SiteLink
-                class="m-2"
-                &href="(get context bookUrls.leanpub)"
-                &children="(concat 'Buy the' ' ' (get context topic) ' ' 'book' )"
-              />
-            </Rounded>
+        </div>
+        <div class="self-center min-w-0">
+          <h1
+            class="font-display font-normal text-3xl leading-[1.05] text-balance sm:text-5xl lg:text-6xl"
+            &children="(get context meta.title)"
+          ></h1>
+          <nav
+            aria-label="Read this book"
+            class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1"
+          >
+            <a
+              class="inline-flex min-h-11 items-center gap-2 bg-[var(--editorial-teal)] px-4 text-sm font-medium text-white hover:bg-[var(--editorial-ink)]"
+              &href="(urlJoin / (get context url) introduction /)"
+              >Read the book <span aria-hidden="true">→</span></a
+            >
+            <a
+              class="inline-flex min-h-11 items-center text-sm text-[var(--editorial-teal)] underline underline-offset-4"
+              href="#table-of-contents"
+              >Table of contents</a
+            >
+          </nav>
+        </div>
+        <aside
+          class="col-span-2 max-w-prose border-t border-[var(--editorial-rule)] pt-3 sm:col-span-1"
+          aria-label="About this edition"
+        >
+          <p class="font-semibold">About this edition</p>
+          <p
+            class="mt-1 leading-relaxed"
+            &children="(get context currencyNote)"
+          ></p>
+          <div class="mt-3">
+            <SourceUpdate
+              label="Manuscript last committed change:"
+              &update="(get context sourceUpdate)"
+            />
           </div>
+        </aside>
+      </header>
+      <section
+        class="mt-8 grid gap-3 border-t border-[var(--editorial-rule)] pt-5 sm:mt-12 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"
+      >
+        <h2 class="font-display font-normal text-3xl leading-tight">
+          About the book
+        </h2>
+        <Markdown
+          as="div"
+          class="prose"
+          &children="(get context fullDescription)"
+        />
+      </section>
+      <section
+        class="mt-8 grid gap-3 border-t border-[var(--editorial-rule)] pt-5 sm:mt-12 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"
+      >
+        <h2 class="font-display font-normal text-3xl leading-tight">
+          Availability
+        </h2>
+        <div class="prose">
+          <Markdown
+            >Although you can [read the book online for free](./introduction/),
+            you can also buy a digital or print edition where available. Please
+            review the scope and currency note above before choosing an edition.
+          </Markdown>
+          <ul>
+            <li &visibleIf="(get context bookUrls.leanpub)">
+              <SiteLink &href="(get context bookUrls.leanpub)"
+                >Leanpub (digital edition)</SiteLink
+              >
+            </li>
+            <li &visibleIf="(get context bookUrls.amazon)">
+              <SiteLink &href="(get context bookUrls.amazon)"
+                >Amazon (paperback, last major revision)</SiteLink
+              >
+            </li>
+            <li &visibleIf="(get context bookUrls.kindle)">
+              <SiteLink &href="(get context bookUrls.kindle)"
+                >Kindle (digital, last major revision)</SiteLink
+              >
+            </li>
+          </ul>
         </div>
       </section>
-      <section &visibleIf="(get context testimonials)">
-        <Heading level="2">Testimonials</Heading>
+      <section
+        &visibleIf="(get context testimonials)"
+        class="mt-8 border-t border-[var(--editorial-rule)] pt-5 sm:mt-12"
+      >
+        <h2 class="font-display font-normal text-3xl leading-tight">
+          Testimonials
+        </h2>
         <div
-          class="grid grid-cols-2 sm:grid-cols-3 gap-4 not-prose"
+          class="mt-9 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
           &foreach="(get context testimonials)"
         >
           <TestimonialCard
@@ -63,45 +124,32 @@
           />
         </div>
       </section>
-      <section>
-        <Heading level="2">Availability</Heading>
-        <Markdown
-          >Although you can [read the book online for free](./introduction/),
-          you can also buy a digital or print edition where available. Please
-          review the scope and currency note above before choosing an edition.
-        </Markdown>
-        <ul>
-          <li &visibleIf="(get context bookUrls.leanpub)">
-            <SiteLink &href="(get context bookUrls.leanpub)"
-              >Leanpub (digital edition)</SiteLink
-            >
-          </li>
-          <li &visibleIf="(get context bookUrls.amazon)">
-            <SiteLink &href="(get context bookUrls.amazon)"
-              >Amazon (paperback, last major revision)</SiteLink
-            >
-          </li>
-          <li &visibleIf="(get context bookUrls.kindle)">
-            <SiteLink &href="(get context bookUrls.kindle)"
-              >Kindle (digital, last major revision)</SiteLink
-            >
-          </li>
-        </ul>
-      </section>
-      <section>
-        <Heading level="2">Table of contents</Heading>
-        <ol class="flex flex-col gap-2" &foreach="(get context chapters)">
-          <li>
-            <div class="flex flex-col gap-1">
-              <SiteLink
-                &href="(urlJoin (get props data.slug) /)"
-                &children="(get props data.title)"
-              />
-              <span &children="(get props data.description)" />
-            </div>
+      <section
+        id="table-of-contents"
+        class="mt-8 grid scroll-mt-24 gap-3 border-t border-[var(--editorial-rule)] pt-5 sm:mt-12 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"
+      >
+        <h2 class="font-display font-normal text-3xl leading-tight">
+          Table of contents
+        </h2>
+        <ol
+          class="list-decimal pl-6 marker:text-[var(--editorial-teal)]"
+          &foreach="(get context chapters)"
+        >
+          <li
+            class="border-b border-[var(--editorial-rule)] pb-4 pl-1 mb-4 last:mb-0"
+          >
+            <SiteLink
+              class="text-xl underline-offset-4"
+              &href="(urlJoin (get props data.slug) /)"
+              &children="(get props data.title)"
+            />
+            <p
+              class="mt-1 leading-relaxed"
+              &children="(get props data.description)"
+            ></p>
           </li>
         </ol>
       </section>
-    </div>
+    </article>
   </slot>
 </BaseLayout>
