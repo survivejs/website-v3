@@ -21,7 +21,10 @@
 ## Machine-Readable Resources
 
 - [Sitemap](https://survivejs.com/sitemap.xml)
-- [Atom Feed](https://survivejs.com/atom.xml)
+- [Research RSS feed (papers and advised theses)](https://survivejs.com/research/rss.xml)
+- [Papers RSS feed](https://survivejs.com/research/papers.xml)
+- [Advised theses RSS feed](https://survivejs.com/research/advisory.xml)
+- [Blog Atom feed](https://survivejs.com/atom.xml)
 - [Agent Skills](https://survivejs.com/.well-known/agent-skills/index.json)
 
 ## Notes For Agents

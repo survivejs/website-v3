@@ -74,7 +74,13 @@ function asNodePluginDefinitions() {
       module: sitemapPlugin,
       options: {
         excludeNoindex: true,
-        exclude: ["/atom.xml", "/google6292307d9ca2fc8d.html"],
+        exclude: [
+          "/atom.xml",
+          "/research/rss.xml",
+          "/research/papers.xml",
+          "/research/advisory.xml",
+          "/google6292307d9ca2fc8d.html",
+        ],
       },
     },
     { module: statsPlugin, options: {} },

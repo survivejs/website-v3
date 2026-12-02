@@ -105,12 +105,15 @@ Page metadata is rendered centrally by `site/utilities/metadata.ts`. Every conte
 page must have a title and description; a missing value fails the build. Book
 chapters derive these from the manuscript, and topic archives get a description
 from their topic name. Canonical and Open Graph URLs use the production site URL
-and match sitemap paths. The error page is `noindex`; the feed and verification
+and match sitemap paths. The error page is `noindex`; the feeds and verification
 file are excluded from the sitemap.
 
 JSON-LD describes pages, blog posts, the site, and the author profile. Blog dates
 come from frontmatter; book modification dates come from Git, with no build-date
 fallback. Atom entries use the same canonical URLs, authors, and source dates.
+The [combined research RSS feed](https://survivejs.com/research/rss.xml) draws
+papers from `pages/papers/` and completed advised theses from `pages/theses.json`.
+The research page also links to separate feeds for each collection.
 The shared 1200×630 social preview is bundled at `/images/social.png`; regenerate
 it with `npm run generate:social-image` (requires Playwright Chromium).
 

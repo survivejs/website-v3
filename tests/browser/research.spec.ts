@@ -1,5 +1,80 @@
 import { expect, test } from "@playwright/test";
 
+test("research feeds offer all updates or just papers or advised theses", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/research/");
+  const master = "/research/rss.xml";
+  const alternate = page.locator(
+    'head link[rel="alternate"]:is([type="application/rss+xml"], [type="application/atom+xml"])'
+  );
+  await expect(alternate.first()).toHaveAttribute("href", master);
+
+  const listedItems = (selector: string) =>
+    page.locator(selector).evaluateAll((links) =>
+      links.map((link) => {
+        const url = new URL(link.getAttribute("href")!, "https://survivejs.com")
+          .href;
+        return {
+          title: link.textContent?.trim().replace(/\s+/g, " "),
+          link: url,
+          guid: url,
+        };
+      })
+    );
+  const papers = await listedItems("#paper-results summary a");
+  const theses = await listedItems("#thesis-results summary a");
+  expect(papers.length).toBeGreaterThan(0);
+  expect(theses.length).toBeGreaterThan(0);
+
+  for (const [path, items] of [
+    [master, [...papers, ...theses]],
+    ["/research/papers.xml", papers],
+    ["/research/advisory.xml", theses],
+  ] as const) {
+    const subscription = page
+      .locator(`.research-page a[href="${path}"]`)
+      .first();
+    await expect(subscription).toBeVisible();
+    await expect(subscription).toHaveAccessibleName(/\S/);
+    await expect(
+      page.locator(
+        `head link[rel="alternate"][type="application/rss+xml"][href="${path}"]`
+      )
+    ).toHaveCount(1);
+
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    const feed = await page.evaluate(
+      (source) => {
+        const xml = new DOMParser().parseFromString(source, "application/xml");
+        return {
+          parseError: xml.querySelector("parsererror")?.textContent,
+          version: xml.querySelector("rss")?.getAttribute("version"),
+          items: Array.from(xml.querySelectorAll("channel > item"), (item) => ({
+            title: item
+              .querySelector("title")
+              ?.textContent?.trim()
+              .replace(/\s+/g, " "),
+            link: item.querySelector("link")?.textContent,
+            guid: item.querySelector("guid")?.textContent,
+          })),
+        };
+      },
+      await response.text()
+    );
+    expect(feed.parseError).toBeUndefined();
+    expect(feed.version).toBe("2.0");
+    expect(feed.items).toHaveLength(items.length);
+    expect(feed.items).toEqual(expect.arrayContaining(items));
+  }
+
+  await page.locator("#paper-results summary a").first().click();
+  await expect(page).toHaveURL(new URL(papers[0].link).pathname);
+  await expect(alternate.first()).toHaveAttribute("href", master);
+});
+
 test("filtered papers link to their summaries and original publications", async ({
   page,
 }) => {

@@ -126,6 +126,10 @@ The book content was developed during many years with the help of the community 
     };
   }
 
+  function getTheses() {
+    return load.json({ path: "./pages/theses.json", type: "theses" });
+  }
+
   async function indexPapers(directory: string) {
     const files = await load.dir({ path: directory, extension: ".md", type: "" });
     const papers = await Promise.all(files.map((file) => loadPaper(file.path)));
@@ -402,6 +406,7 @@ The book content was developed during many years with the help of the community 
     getBookSourceUpdate,
     getBookDescription,
     getHomeResearch,
+    getTheses,
     indexBlog,
     indexBook,
     indexMarkdown,

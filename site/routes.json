@@ -387,7 +387,8 @@
       "papers": {
         "operation": "indexPapers",
         "parameters": ["./pages/papers"]
-      }
+      },
+      "theses": { "operation": "getTheses" }
     },
     "expand": {
       "matchBy": {
@@ -412,6 +413,51 @@
             "utility": "get",
             "parameters": ["context", "paper.description"]
           }
+        }
+      }
+    },
+    "routes": {
+      "rss.xml": {
+        "layout": "researchFeed",
+        "context": {
+          "meta": {
+            "title": "SurviveJS Research",
+            "description": "Research papers by Juho Vepsäläinen and completed student theses he advised."
+          }
+        },
+        "dataSources": {
+          "papers": {
+            "operation": "indexPapers",
+            "parameters": ["./pages/papers"]
+          },
+          "theses": { "operation": "getTheses" }
+        }
+      },
+      "papers.xml": {
+        "layout": "researchFeed",
+        "context": {
+          "meta": {
+            "title": "SurviveJS Research Papers",
+            "description": "Selected research papers and preprints by Juho Vepsäläinen, with plain-language summaries."
+          }
+        },
+        "dataSources": {
+          "papers": {
+            "operation": "indexPapers",
+            "parameters": ["./pages/papers"]
+          }
+        }
+      },
+      "advisory.xml": {
+        "layout": "researchFeed",
+        "context": {
+          "meta": {
+            "title": "SurviveJS Advisory Work",
+            "description": "Completed BSc and MSc theses advised by Juho Vepsäläinen, with student authors, abstracts and publication links."
+          }
+        },
+        "dataSources": {
+          "theses": { "operation": "getTheses" }
         }
       }
     }

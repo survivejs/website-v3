@@ -2,6 +2,26 @@
 <html &lang="(get context meta.language)">
   <head>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <noop &visibleIf="(get context papers)">
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href="/research/rss.xml"
+        title="SurviveJS research papers and advised theses"
+      />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href="/research/papers.xml"
+        title="SurviveJS research papers"
+      />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href="/research/advisory.xml"
+        title="SurviveJS advisory work"
+      />
+    </noop>
     <link
       rel="alternate"
       type="application/atom+xml"
