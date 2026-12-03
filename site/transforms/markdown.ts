@@ -5,6 +5,7 @@ import type { Element, Root } from "hast";
 import type { DataSourcesApi } from "gustwind";
 import { highlight } from "./utilities/highlight.ts";
 import { getEnv } from "../utilities/getEnv.ts";
+import { omitBookSignup } from "../utilities/omitBookSignup.ts";
 import { urlJoin } from "../utilities/urlJoin.ts";
 
 type MarkdownOptions = {
@@ -33,7 +34,8 @@ function getTransformMarkdown({ load, renderSync }: DataSourcesApi) {
 
     const tableOfContents: TableOfContentsEntry[] = [];
     const headingAnchors: HeadingAnchor[] = [];
-    const result = markdownToHtml(input.replace(/-# /g, "# "), {
+    const markdown = options.book ? omitBookSignup(input) : input;
+    const result = markdownToHtml(markdown.replace(/-# /g, "# "), {
       features: {
         frontmatter: false,
         gfm: true,

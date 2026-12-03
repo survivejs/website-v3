@@ -1,5 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { omitBookSignup } from "../site/utilities/omitBookSignup.ts";
 
 const books = [
   {
@@ -48,7 +49,10 @@ async function generateBookMarkdown() {
       const content = await readFile(sourcePath, "utf8");
       const slug = cleanChapterName(chapterPath);
 
-      await writeMarkdown(`${book.target}/${slug}/index.md`, content);
+      await writeMarkdown(
+        `${book.target}/${slug}/index.md`,
+        omitBookSignup(content),
+      );
     }
   }
 }
