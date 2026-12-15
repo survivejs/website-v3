@@ -7,7 +7,7 @@ for (const [slug, language, firstWord] of [
 ]) {
   test(`the ${language} menu waits for the game module`, async ({ page }) => {
     const { promise, resolve } = Promise.withResolvers<void>();
-    await page.route("**/game.js", async (route) => {
+    await page.route(/\/game(?:\.[a-f0-9]{16})?\.js$/, async (route) => {
       await promise;
       await route.continue();
     });
@@ -143,4 +143,29 @@ test("Dictée speaks the target in French and waits for the spelling", async ({
     "data-spoken",
     "fr-FR le corbeau"
   );
+});
+
+test("returning visitors get the French flag and keyboard with old files cached", async ({
+  page,
+}) => {
+  // A pre-Fables browser can serve a two-card stylesheet and a keyboard
+  // without French support until those unversioned URLs expire.
+  await page.route("**/games/chooser.css", (route) =>
+    route.fulfill({
+      contentType: "text/css",
+      body: ".fr { background: none; }",
+    })
+  );
+  await page.route("**/games/shared/touch.js", (route) => route.abort());
+  await page.setViewportSize({ width: 844, height: 320 });
+  await page.goto("/games/");
+  const flag = page.locator(".fr");
+  await expect(flag).toBeVisible();
+  await expect(flag).toHaveCSS("background-image", /linear-gradient/);
+  await page.getByRole("link", { name: /French/ }).click();
+  await page.getByRole("button", { name: "Start game" }).click();
+  await expect(
+    page.getByRole("group", { name: "French keyboard" })
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Accents" })).toBeVisible();
 });

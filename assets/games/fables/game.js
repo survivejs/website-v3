@@ -8,7 +8,7 @@ const chapters = [
   {
     name: 'The crow',
     complete: 'Chapter one complete',
-    art: 'cheese',
+    art: './cheese.svg',
     title: 'Le Corbeau et le Renard',
     text: 'Sur une branche, le corbeau tient un fromage dans son bec. Le renard lui demande de chanter. Le corbeau ouvre le bec et le renard attrape le fromage !',
     en: 'On a branch, the crow holds a cheese in his beak. The fox asks him to sing. The crow opens his beak and the fox catches the cheese!',
@@ -16,14 +16,14 @@ const chapters = [
   {
     name: 'The race',
     complete: 'Chapter two complete',
-    art: 'race',
+    art: './race.svg',
     title: 'Le Lièvre et la Tortue',
     text: 'Le lièvre et la tortue font la course. Le lièvre prend son temps. La tortue avance pas à pas et arrive la première.',
     en: 'The hare and the tortoise race. The hare takes his time. The tortoise moves forward step by step and finishes first.',
   },
   {
     name: 'The lion',
-    art: 'net',
+    art: './net.svg',
     title: 'Le Lion et le Rat',
     text: 'Dans la forêt, le lion laisse partir un petit rat. Un jour, le lion tombe dans un filet. Le rat ronge les cordes et libère son ami.',
     en: 'In the forest, the lion lets a little rat go. One day, the lion gets caught in a net. The rat gnaws through the ropes and frees his friend.',
@@ -32,7 +32,7 @@ const chapters = [
 function storyLine(index) {
   const c = chapters[index];
   return `<article class="fable">
-    <img alt="" src="${c.art}.svg" width="118" height="118">
+    <img alt="" src="${c.art}" width="118" height="118">
     <div><h3 lang="fr">${c.title}</h3>
       <p lang="fr">${c.text}</p>
       <button class="narrate" data-go="narrate" data-id="${index}" aria-label="Listen to ${c.title}">${icon('sound')} Listen</button>
