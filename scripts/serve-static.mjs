@@ -15,6 +15,7 @@ const mimeTypes = new Map([
   [".json", "application/json; charset=utf-8"],
   [".png", "image/png"],
   [".svg", "image/svg+xml"],
+  [".webp", "image/webp"],
   [".txt", "text/plain; charset=utf-8"],
   [".woff2", "font/woff2"],
   [".xml", "application/xml; charset=utf-8"],

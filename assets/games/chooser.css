@@ -1,0 +1,204 @@
+@font-face {
+  font-family: Lilita;
+  src: url("./vendor/lilita.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("./vendor/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  --gutter: clamp(16px, 5vw, 68px);
+  padding: max(24px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 18% 45%, #302566 0, transparent 58%),
+    radial-gradient(ellipse at 87% 45%, #103c4a 0, transparent 55%), #0c1026;
+  color: #fff6dd;
+  font-family: Nunito, system-ui, sans-serif;
+  color-scheme: dark;
+}
+main {
+  width: min(100%, 1080px);
+}
+h1,
+h2 {
+  margin: 0;
+  font:
+    400 clamp(34px, 4.4vw, 55px) / 1 Lilita,
+    system-ui,
+    sans-serif;
+  text-shadow: 0 0.075em #070924;
+}
+h1 {
+  margin: 0 auto clamp(24px, 5vh, 52px);
+  font-size: clamp(42px, 6.6vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+}
+h1::before,
+h1::after {
+  content: "";
+  background: #ffd278;
+  width: 0.34em;
+  height: 0.48em;
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 63%, 50% 100%, 35% 63%, 0 50%, 35% 35%);
+}
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 34px);
+}
+a {
+  --bg: #24204c;
+  --edge: #7870b3;
+  --text: #d5d1ff;
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg);
+  border: 2px solid var(--edge);
+  border-radius: clamp(18px, 2.4vw, 32px);
+  overflow: hidden;
+  box-shadow:
+    0 6px #060f2599,
+    0 16px 40px #06091b6b;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+  touch-action: manipulation;
+}
+a:last-child {
+  --bg: #0e3744;
+  --edge: #4f929c;
+  --text: #b0e8e4;
+}
+a:focus-visible {
+  outline: 3px solid #fff9d0;
+  outline-offset: 6px;
+}
+@media (hover: hover) {
+  a:hover {
+    transform: translateY(-5px);
+    border-color: #ffdb83;
+  }
+}
+a:active {
+  transform: translateY(3px);
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 2.6vw, 30px);
+  gap: 8px;
+  border-top: 1px solid #fff2;
+}
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 0.56em;
+  color: var(--text);
+  font-size: clamp(14px, 1.56vw, 18px);
+  font-weight: 850;
+  margin-bottom: 0.3em;
+}
+i {
+  width: 1.28em;
+  height: 0.84em;
+  border-radius: 0.13em;
+  box-shadow: 0 0 0 1px #fff3;
+}
+.de {
+  background: linear-gradient(#151524 33%, #ef454c 33% 66%, #ffcd49 66%);
+}
+.fi {
+  background:
+    linear-gradient(90deg, transparent 28%, #2252a0 28% 46%, transparent 46%),
+    linear-gradient(white 36%, #2252a0 36% 64%, white 64%);
+}
+.play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(44px, 5.1vw, 64px);
+  aspect-ratio: 1;
+  background: linear-gradient(#ffe69d, #ffc050);
+  box-shadow:
+    0 4px #b4702a,
+    0 6px #0004;
+  border-radius: 50%;
+}
+.play::after {
+  content: "";
+  width: 33%;
+  height: 39%;
+  background: var(--bg);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  margin-left: 8%;
+}
+@media (max-width: 680px) and (orientation: portrait), (max-width: 550px) {
+  main {
+    max-width: 420px;
+  }
+  .games {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  h2 {
+    font-size: clamp(29px, 9vw, 38px);
+  }
+  .info {
+    padding: 14px 18px 17px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  body {
+    padding-top: 12px;
+    padding-bottom: 18px;
+  }
+  main {
+    width: min(100%, 167svh);
+  }
+  .games {
+    gap: 16px;
+  }
+  h1 {
+    font-size: clamp(26px, 9svh, 42px);
+    margin-bottom: 4svh;
+  }
+  h2 {
+    font-size: clamp(24px, 7.8svh, 40px);
+  }
+  .lang {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .info {
+    padding: 10px 14px 13px;
+  }
+  .play {
+    width: 39px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}

@@ -1,0 +1,1380 @@
+/* The menu can paint before the game module has installed its input handlers. */
+#game[inert] button,
+#game[inert] .game-links,
+#game[inert] .record,
+#game:not([inert]) + #startup {
+  display: none;
+}
+@media (scripting: none) {
+  #startup span {
+    display: none;
+  }
+}
+#startup {
+  position: fixed;
+  inset: 74% 0 auto;
+  text-align: center;
+  font: 400 clamp(20px, 3.5vh, 30px) / 1.2 var(--display);
+}
+
+/* The on-screen keys live inside the play area and leave the dialogs alone. */
+#game {
+  height: 100dvh;
+}
+#keypad {
+  --key-gap: clamp(3px, 0.95vw, 7px);
+  --key-h: clamp(35px, 6.7dvh, 58px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--key-gap);
+  width: 100%;
+  padding: 7px max(3px, env(safe-area-inset-right)) max(8px, calc(env(safe-area-inset-bottom) + 4px))
+    max(3px, env(safe-area-inset-left));
+  background: linear-gradient(180deg, var(--pad-bg), var(--pad-base));
+  border-top: 1px solid #c1e6ff47;
+  box-shadow: 0 -4px 20px #0001;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.key-row {
+  display: flex;
+  gap: var(--key-gap);
+  height: var(--key-h);
+  width: min(100%, 850px);
+  margin: 0 auto;
+}
+.key-row button {
+  margin: 0;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  color: var(--key-ink);
+  height: calc(100% - 2px);
+  background: linear-gradient(to bottom, #ffffff, var(--key-bottom));
+  border-radius: clamp(5px, 1.3vw, 10px);
+  font:
+    800 clamp(18px, 5.2vw, 25px) / 1 Nunito,
+    sans-serif;
+  box-shadow:
+    0 2px 0 var(--key-shadow),
+    0 3px 4px #0003;
+  touch-action: none;
+  -webkit-user-select: none;
+  transition: none;
+}
+#keypad:not(.short) .key-row:nth-child(2) {
+  width: min(90%, 765px);
+}
+#keypad:not(.short) .key-row:nth-child(3) {
+  width: min(90%, 765px);
+}
+#keypad:not(.short).finnish .key-row:last-child {
+  width: min(72%, 600px);
+}
+.key-row .command,
+.key-row .special {
+  background: var(--command-color);
+  box-shadow: 0 2px 0 var(--command-shadow);
+  color: #fff;
+  font-weight: 900;
+}
+.key-row .special {
+  color: #ffdf88;
+}
+.key-row .command {
+  flex-grow: 1.75;
+  font-size: 17px;
+}
+.key-row [data-key='Backspace'] {
+  font-size: 22px;
+}
+.key-row [data-key=' '] {
+  flex-grow: 4;
+}
+.key-row [data-key='?'] {
+  flex-grow: 2.2;
+}
+.key-row [data-key='?']:disabled {
+  opacity: 0.55;
+}
+#keypad .key-row button.pressed,
+#keypad .key-row button:active {
+  transform: translateY(2px);
+  background: #ffd36c;
+  box-shadow: 0 0 12px #ffd36c8a;
+  color: #32242c;
+}
+#keypad.short {
+  --key-h: clamp(27px, 11.8dvh, 49px);
+  --key-gap: clamp(3px, 1.23dvh, 6px);
+  padding-top: 4px;
+  padding-bottom: max(4px, calc(env(safe-area-inset-bottom) + 2px));
+  padding-inline: max(7px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+#keypad.short .key-row button {
+  font-size: clamp(16px, 5.6dvh, 22px);
+}
+#keypad.short .key-row .command {
+  font-size: 16px;
+}
+#keypad.short .key-row [data-key='Backspace'] {
+  flex-grow: 1.3;
+  font-size: 20px;
+}
+#keypad.short .key-row:nth-child(2) {
+  width: min(94%, 800px);
+}
+#keypad.short .key-row:last-child {
+  width: min(91%, 780px);
+}
+#keypad.short.finnish .key-row:last-child {
+  width: min(80%, 700px);
+}
+#keypad.short [data-key=' '] {
+  flex-grow: 2.6;
+}
+#keypad.short [data-key='?'] {
+  flex-grow: 1.67;
+}
+#game.compact #typing {
+  width: 100%;
+  bottom: 0;
+  font-size: 19px;
+  --line: clamp(36px, 6.1dvh, 48px);
+}
+.compact #input-line {
+  height: var(--line);
+  min-height: 0;
+  border-radius: 16px;
+  margin: 0 auto 6px;
+  width: min(94%, 550px);
+  font-size: clamp(16px, 4.7vw, 21px);
+}
+.compact #input-line > i,
+.compact #key-guide,
+.pad-on #input-help,
+.pad-on #erase {
+  display: none;
+}
+.compact #typed {
+  min-width: 0;
+  font-size: 1em;
+  line-height: 1.1;
+}
+.compact #typed.empty {
+  font-size: 0.9em;
+}
+.compact #typing #message {
+  white-space: normal;
+  background: none;
+  width: 92%;
+  max-width: 540px;
+  padding: 0;
+  line-height: 1.1;
+  font-size: clamp(13px, 3.8vw, 16px);
+  text-align: center;
+  top: calc(var(--line) / 2);
+  z-index: 1;
+}
+.compact #typing #message:not(:empty) ~ #input-line .empty {
+  visibility: hidden;
+}
+.compact #typing:has(#typed:not(.empty)) #message {
+  visibility: hidden;
+}
+.compact:not(.pad-on) #typing {
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+.compact:not(.pad-on) #input-help {
+  margin: 0;
+}
+.compact:not(.pad-on) #hint {
+  height: 36px;
+}
+.compact #tags {
+  width: calc(100% - 2 * max(env(safe-area-inset-left), env(safe-area-inset-right)));
+  left: 50%;
+  transform: translateX(-50%);
+}
+#game.compact #tags .tag {
+  padding: 0.23em 0.65em 0.52em;
+  min-width: min(6.6em, 40%);
+  max-width: 31.3%;
+  font-size: clamp(16px, min(2.85vw, 4.6dvh), 26px);
+  line-height: 1.06;
+  border-radius: 0.64em;
+  border-width: 1.5px;
+  box-shadow: 0 3px 5px #01051975;
+}
+#game.compact #tags .tag.long {
+  font-size: clamp(14px, min(2.48vw, 4.45dvh), 24px);
+  padding-inline: 0.42em;
+}
+#game.compact #tags .tag .en,
+#game.compact #tags .tag .masked {
+  font-size: 0.78em;
+}
+#game.compact #tags .tag .timer {
+  height: 3px;
+  bottom: 0.18em;
+}
+#game.compact .tag.target {
+  background: var(--command-color);
+}
+#game.compact #wave {
+  top: max(9px, calc(env(safe-area-inset-top) + 3px));
+  font-size: clamp(16px, 3.3dvh, 24px);
+  width: min(30vw, 320px);
+}
+.compact #wave .track {
+  height: 6px;
+  top: calc(100% + 2px);
+}
+.compact #wave #count {
+  font-size: 0.78em;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.compact #home[hidden] ~ .controls,
+.compact #vitals {
+  top: max(6px, calc(env(safe-area-inset-top) + 2px));
+  gap: 6px;
+}
+.compact #home[hidden] ~ .controls {
+  right: max(7px, env(safe-area-inset-right));
+}
+.compact #vitals {
+  left: max(7px, env(safe-area-inset-left));
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.compact #home[hidden] ~ .controls .round {
+  height: 40px;
+  width: 40px;
+  font-size: 16px;
+}
+.compact #score {
+  font-size: 19px;
+}
+@media (max-width: 599px) {
+  #game.compact #wave {
+    width: 40%;
+    font-size: clamp(14px, 4vw, 18px);
+    top: max(11px, calc(env(safe-area-inset-top) + 6px));
+  }
+  #game.compact #wave #tale-mark {
+    display: none;
+  }
+  .compact #wave .track {
+    height: 6px;
+  }
+  .compact #vitals {
+    padding: 5px 9px;
+    min-width: 21%;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1;
+  }
+  .compact #vitals .score-box {
+    padding: 0;
+    border: 0;
+    text-align: center;
+    min-width: 0;
+  }
+  .compact #vitals .score-box span {
+    display: none;
+  }
+  .compact #hearts {
+    font-size: 12px;
+  }
+  .compact #score {
+    font-size: 16px;
+  }
+  .compact #home[hidden] ~ .controls {
+    gap: 4px;
+  }
+  .compact #home[hidden] ~ .controls .round {
+    width: clamp(34px, 10.4vw, 43px);
+    height: clamp(34px, 10.4vw, 43px);
+    font-size: 16px;
+  }
+  #game.compact #tags .tag {
+    max-width: 47%;
+    font-size: clamp(16px, 5.1vw, 22px);
+    padding-inline: 0.38em;
+  }
+  #game.compact #tags .tag.long {
+    font-size: clamp(14px, 4.52vw, 20px);
+  }
+  #game.compact #tags .tag.solo {
+    max-width: 94%;
+    min-width: 34%;
+    font-size: clamp(19px, 6vw, 27px);
+    padding-inline: 0.65em;
+  }
+  #game.compact #tags .tag.long.solo {
+    font-size: clamp(18px, 5.55vw, 25px);
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .compact #home[hidden] ~ .controls .round {
+    width: 35px;
+    height: 35px;
+    font-size: 15px;
+  }
+  .compact #vitals {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .compact #vitals .score-box {
+    padding-left: 9px;
+    min-width: 50px;
+  }
+  .compact #vitals .score-box span {
+    display: none;
+  }
+  #game.compact #wave {
+    top: max(5px, env(safe-area-inset-top));
+    font-size: 17px;
+  }
+  #game.compact #typing {
+    --line: clamp(25px, 8.3dvh, 36px);
+  }
+  .compact #input-line {
+    margin-bottom: 3px;
+    width: 64%;
+    font-size: 17px;
+    border-radius: 12px;
+    border-width: 1px;
+  }
+  .compact #typing #message {
+    max-width: 62%;
+    font-size: 14px;
+  }
+  .compact #erase {
+    height: 100%;
+    font-size: 15px;
+  }
+  #game.compact #tags .tag {
+    font-size: clamp(15px, 4.6dvh, 21px);
+    line-height: 1.01;
+  }
+  #game.compact #tags .tag.long {
+    font-size: clamp(14px, min(2.43vw, 4.6dvh), 20px);
+  }
+}
+
+/* Phone menus. Keep gameplay and the tablet layout independent. */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  #home,
+  #home:not([hidden]) ~ .controls {
+    --menu-top: max(10px, calc(env(safe-area-inset-top, 0px) + 5px));
+    --menu-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 3px));
+    --menu-left: max(14px, calc(env(safe-area-inset-left, 0px) + 8px));
+    --menu-right: max(14px, calc(env(safe-area-inset-right, 0px) + 8px));
+    --round: 44px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  #home .top,
+  #home:not([hidden]) ~ .controls {
+    top: var(--menu-top);
+    gap: 8px;
+  }
+  #home .bottom {
+    bottom: var(--menu-bottom);
+  }
+  #home .left {
+    left: var(--menu-left);
+  }
+  #home .right,
+  #home:not([hidden]) ~ .controls {
+    right: var(--menu-right);
+  }
+  #home .pill {
+    font-size: 15px;
+    padding-inline: 0.88em;
+    gap: 0.45em;
+    white-space: nowrap;
+  }
+  #home .record {
+    font-size: 14px;
+    gap: 0.52em;
+    min-height: var(--round);
+  }
+  #home .strap {
+    top: 89%;
+    font-size: clamp(11px, 3.2vw, 15px);
+    letter-spacing: 0.17em;
+    gap: 0.62em;
+    white-space: nowrap;
+  }
+  #home .strap b {
+    width: 1.75em;
+    flex-shrink: 1;
+  }
+  #home #main-buttons {
+    justify-content: center;
+    width: 100%;
+  }
+  #home .help {
+    padding: 0 0.56em;
+    font-size: clamp(14px, 4vw, 17px);
+    min-height: 40px;
+    height: auto;
+    white-space: nowrap;
+  }
+  #home .game-links {
+    gap: 0.2em;
+    padding: 0 0.32em;
+  }
+  #home #main-buttons > .help {
+    background: #070a246b;
+    padding-inline: 1.1em;
+    border-radius: 100px;
+  }
+
+  /* Keep the actions in view even with a long list or a short viewport. */
+  #shade {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(9px, calc(env(safe-area-inset-right, 0px) + 5px))
+      max(13px, env(safe-area-inset-bottom, 0px)) max(9px, calc(env(safe-area-inset-left, 0px) + 5px));
+  }
+  #shade #dialog[data-page] {
+    width: min(100%, 590px);
+    min-width: 0;
+    max-height: 100%;
+    border-radius: 22px;
+    padding: 14px clamp(12px, 4vw, 20px);
+    font-size: 16px;
+  }
+  #shade #dialog[data-page='book'] {
+    width: min(100%, 680px);
+    height: 100%;
+  }
+  #shade #dialog[data-page='pause'] {
+    width: min(100%, 430px);
+  }
+  #shade #dialog .dialog-head {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  #shade #dialog h2 {
+    font-size: clamp(25px, 7.65vw, 34px);
+  }
+  #dialog .close {
+    width: 40px;
+    height: 40px;
+  }
+  #dialog #content {
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+  }
+  #dialog #content .option,
+  #dialog #content .lesson,
+  #dialog .myth {
+    gap: 0.6em;
+  }
+  #dialog .myth {
+    padding-block: 0.75em;
+  }
+  #dialog .lesson > i:first-child,
+  #dialog .myth i {
+    width: 2.2em;
+    height: 2.2em;
+    font-size: 1em;
+    border-radius: 12px;
+  }
+  #dialog #content .choice {
+    padding: 0.74em 0.65em;
+    border-radius: 16px;
+  }
+  #dialog .source {
+    font-size: 15px;
+  }
+  #dialog select,
+  #dialog input[type='search'] {
+    font-size: 16px;
+    padding: 0.45em 0.6em;
+    min-height: 41px;
+    border-radius: 11px;
+  }
+  #dialog select {
+    padding-right: 1.9em;
+    background-position: calc(100% - 0.44em) center;
+  }
+  #dialog .filter {
+    gap: 7px;
+    padding: 5px 0 8px;
+  }
+  #dialog .wordrow {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 21px auto;
+    gap: 7px;
+    font-size: 15px;
+    min-height: 46px;
+  }
+  #dialog .wordrow .mini {
+    width: 40px;
+    height: 39px;
+  }
+  #dialog .scores {
+    padding: 0.68em 0.1em;
+  }
+  #dialog .scores > div {
+    font-size: 0.84em;
+  }
+  #dialog .summary-title {
+    margin-top: 0.68em;
+  }
+  #shade #dialog #footer {
+    margin-top: 12px;
+    gap: 9px;
+    padding-bottom: 5px;
+  }
+  #shade #dialog #footer button {
+    min-height: 44px;
+    padding: 0.36em 0.72em;
+  }
+  #shade #dialog #footer .secondary {
+    font-size: 15px;
+  }
+  #shade #dialog #footer .primary {
+    font-size: 20px;
+  }
+  #shade #dialog[data-page='book'] #footer button {
+    padding-inline: 0.42em;
+    flex: 1 1 auto;
+  }
+  #shade #dialog[data-page='book'] #footer .book-note {
+    font-size: 13px;
+    margin: 3px 0 0;
+    flex-basis: 100%;
+  }
+  #shade #dialog #footer #voice-note {
+    display: block;
+    font-size: 13px;
+    line-height: 1.15;
+    margin-top: 0;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  /* The title sits between the device insets, toolbar and characters. */
+  #home .logo {
+    --title-y: max(calc(var(--menu-top) + 51px), 13dvh);
+    top: var(--title-y);
+    width: min(96vw, max(223px, calc((30dvh - var(--title-y) - 15px) * 4.5)));
+  }
+  #home #main-buttons {
+    top: 60%;
+    bottom: calc(var(--menu-bottom) + var(--round) + 5px);
+    gap: clamp(11px, 2.4dvh, 23px);
+  }
+  #home #start {
+    height: clamp(45px, 9.2dvh, 72px);
+    width: min(73vw, 300px);
+    font-size: clamp(25px, 4.8dvh, 36px);
+    padding-block: 0.16em;
+  }
+  #dialog .wordrow {
+    grid-template-columns: minmax(0, 1fr) 24px auto;
+    grid-template-rows: auto auto;
+    gap: 0 8px;
+    line-height: 1.28;
+    padding: 7px 0;
+  }
+  #dialog .wordrow > b {
+    grid-area: 1 / 1;
+    font-size: 17px;
+  }
+  #dialog .wordrow > span:nth-child(2) {
+    grid-area: 2 / 1;
+  }
+  #dialog .wordrow > :nth-child(3) {
+    grid-area: 1 / 2 / 3;
+  }
+  #dialog .wordrow > button {
+    grid-area: 1 / 3 / 3;
+  }
+  #shade #dialog:is([data-page='won'], [data-page='lost'], [data-page='between']) #footer button {
+    flex: 1 1 auto;
+  }
+  #shade #dialog #footer .primary:nth-child(3) {
+    flex-basis: 100%;
+  }
+  #shade #dialog[data-page='book'] #footer .primary {
+    font-size: clamp(16px, 4.85vw, 20px);
+  }
+}
+@media (max-width: 395px) and (orientation: portrait) {
+  #dialog .filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dialog .filter input {
+    width: 100%;
+  }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  #home .pill,
+  #shade #dialog[data-page='book'] #footer .secondary {
+    font-size: 14px;
+  }
+  #shade #dialog[data-page='book'] #footer {
+    gap: 6px;
+  }
+  #dialog .option select {
+    max-width: 49%;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #home,
+  #home:not([hidden]) ~ .controls {
+    --menu-top: max(7px, env(safe-area-inset-top, 0px));
+    --menu-bottom: max(7px, env(safe-area-inset-bottom, 0px));
+    --round: clamp(39px, 11.6dvh, 45px);
+  }
+  #home .pill,
+  #home .record {
+    font-size: 14px;
+  }
+  #home .logo {
+    top: var(--menu-top);
+    width: min(100dvh, calc(100% - 2 * max(var(--menu-left), var(--menu-right)) - 258px));
+  }
+  #home .strap {
+    top: 85%;
+    font-size: clamp(10px, 3.15dvh, 13px);
+    letter-spacing: 0.13em;
+    gap: 0.5em;
+  }
+  #home #main-buttons {
+    top: 63%;
+    bottom: var(--menu-bottom);
+    gap: clamp(8px, 2.75dvh, 14px);
+  }
+  #home #start {
+    font-size: clamp(22px, 6.7dvh, 30px);
+    width: clamp(188px, 56dvh, 255px);
+    min-height: 40px;
+    height: clamp(40px, 13.35dvh, 58px);
+    padding-block: 0.14em;
+    flex-shrink: 0;
+  }
+  #home .help {
+    font-size: clamp(14px, 4dvh, 16px);
+    min-height: clamp(33px, 11.6dvh, 44px);
+  }
+  #shade {
+    padding-top: max(5px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+  #shade #dialog[data-page] {
+    padding: 8px 16px;
+    font-size: 15px;
+    border-radius: 18px;
+  }
+  #shade #dialog h2 {
+    font-size: clamp(24px, 7.3dvh, 31px);
+  }
+  #shade #dialog .dialog-head {
+    margin-bottom: 6px;
+  }
+  #dialog .close {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+  #dialog .pause-list {
+    gap: 7px;
+  }
+  #dialog .pause-list .secondary {
+    min-height: 40px;
+  }
+  #shade #dialog #footer {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  #shade #dialog #footer button {
+    min-height: 40px;
+    font-size: 15px;
+  }
+  #shade #dialog #footer .primary {
+    font-size: 18px;
+  }
+  #dialog .filter {
+    padding-block: 4px;
+  }
+  #dialog select,
+  #dialog input[type='search'] {
+    min-height: 38px;
+    padding-block: 0.31em;
+  }
+  #dialog #word-count {
+    margin: 0;
+    padding-block: 0.26em;
+  }
+  #dialog .scores {
+    padding-block: 0.48em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 740px) {
+  #home .game-links i {
+    display: none;
+  }
+  #home .game-links .help {
+    padding-inline: 0.46em;
+    font-size: 14px;
+  }
+}
+/* Don't draw a disabled eraser underneath introductory feedback on phones. */
+.compact #erase:disabled {
+  visibility: hidden;
+}
+@media (max-width: 600px) {
+  #game.compact:not(.pad-on) #input-line {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+}
+
+/* A one-answer mic and on-demand playback share the typing bar. */
+#input-line .talk {
+  width: clamp(42px, 5.75vh, 60px);
+  height: clamp(42px, 5.75vh, 60px);
+  flex: none;
+  border-radius: 50%;
+  font-size: clamp(18px, 2.52vh, 26px);
+  color: var(--gold);
+  background: #ffffff0e;
+  border: 1.5px solid #fff3;
+}
+#input-line #mic {
+  background: var(--gold);
+  color: var(--key-ink);
+  border-color: #fff8;
+}
+#input-line #mic[aria-pressed='true'] {
+  background: #d94857;
+  color: white;
+  box-shadow: 0 0 0 4px #ff79803d;
+}
+#input-line .talk:disabled {
+  opacity: 0.52;
+}
+#voice-status {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+  font-size: 0.75em;
+  font-weight: 900;
+  color: var(--cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#input-line.has-status #typed {
+  display: none;
+}
+#game.compact:not(.pad-on) #input-line:has(#typed:not(.empty)) #pronounce {
+  display: none;
+}
+#game #input-line #erase:disabled {
+  display: none;
+}
+#game .tag {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -100%);
+  color: var(--cream);
+}
+#game .tag:active {
+  filter: brightness(1.17);
+}
+#game .tag:focus-visible {
+  outline: 3px solid var(--gold);
+}
+.voice-help {
+  line-height: 1.38;
+  margin: 0.65em 0;
+  font-weight: 700;
+}
+#voice-choices {
+  color: var(--gold);
+  font-size: 1.13em;
+  margin: 0.55em 0;
+}
+#dictate {
+  width: 100%;
+  min-height: 46px;
+  color: var(--cream);
+  font: inherit;
+  font-size: 18px;
+  border: 1px solid #fff5;
+  border-radius: 12px;
+  background: #0003;
+  padding: 0.58em 0.76em;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#game.compact #input-line {
+  gap: 4px;
+  padding-inline: 3px;
+}
+#game.compact #input-line .talk {
+  width: calc(var(--line) - 6px);
+  height: calc(var(--line) - 6px);
+  min-width: 32px;
+  min-height: 28px;
+  font-size: clamp(15px, 2.8dvh, 21px);
+  border: 0;
+  border-radius: 12px;
+}
+#game.compact #typing #message {
+  pointer-events: none;
+  max-width: min(445px, calc(93% - 86px));
+  font-size: clamp(12px, 3.55vw, 16px);
+}
+#game.compact #typing:has(.has-status) #message {
+  visibility: hidden;
+}
+#game.compact #typed.empty {
+  font-size: clamp(13px, 3.3vw, 16px);
+  white-space: normal;
+}
+#game.compact #voice-status {
+  font-size: clamp(13px, 3.6vw, 16px);
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #game.compact #typing #message {
+    max-width: calc(64% - 92px);
+    font-size: 13px;
+  }
+  #game.compact #input-line {
+    width: 70%;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  #game.compact #input-line .talk {
+    width: 42px;
+    height: calc(var(--line) + 2px);
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  #game.compact #typed:not(.empty) {
+    font-size: min(4.15vw, 19px);
+  }
+  #game.compact #typing #message {
+    line-height: 1.05;
+  }
+}
+
+/* Only the optional voice debugger creates these elements. */
+button.vd-launch {
+  color: var(--gold);
+  font-size: 15px;
+  padding-inline: 0.86em;
+  white-space: nowrap;
+}
+.dialog-head .vd-launch {
+  margin-left: auto;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+.dialog-head .vd-launch span {
+  display: none;
+}
+.dialog-head:has(.vd-launch) {
+  gap: 8px;
+}
+@media (max-width: 930px), (max-height: 500px) {
+  .controls .vd-launch {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  .controls .vd-launch span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  #home[hidden] ~ .controls .vd-launch {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+  }
+}
+#voice-debug {
+  --panel: #211f45;
+  --deep: #151434;
+  --line: #b6baff42;
+  --muted: #c3c5ef;
+  --positive: #7be6cb;
+  --alert: #ffaea1;
+  background: linear-gradient(130deg, #ffffff06, transparent), var(--panel);
+  border: 1.5px solid #cacbff68;
+  border-radius: 26px;
+  color: var(--cream);
+  box-shadow:
+    0 6px 0 #07091b80,
+    0 12px 50px #01021980;
+  width: min(896px, calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  max-height: calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: hidden;
+  font:
+    750 16px/1.35 Nunito,
+    system-ui,
+    sans-serif;
+  --pad: clamp(16px, 2.4vw, 27px);
+}
+#voice-debug.vd-fi {
+  --panel: #0d3443;
+  --deep: #072534;
+  --line: #9ae6dd45;
+  --muted: #bbe2e7;
+}
+#voice-debug::backdrop {
+  background: #040b22af;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+#voice-debug[open] {
+  display: flex;
+  flex-direction: column;
+}
+#voice-debug header,
+#voice-debug footer,
+.vd-row,
+.vd-events {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#voice-debug header,
+#voice-debug footer {
+  flex: none;
+  padding: 15px var(--pad);
+}
+#voice-debug header {
+  border-bottom: 1px solid var(--line);
+}
+#voice-debug h2 {
+  font-size: clamp(28px, 3.8vw, 40px);
+  margin: 0;
+}
+#voice-debug .vd-locale {
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--gold);
+  background: var(--deep);
+  padding: 4px 10px;
+}
+#voice-debug #vd-close {
+  margin-left: auto;
+  background: var(--deep);
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: 17px;
+}
+#voice-debug .vd-body {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.vd-tests,
+.vd-output {
+  min-width: 0;
+  padding: var(--pad);
+}
+.vd-tests {
+  grid-area: 1 / 1 / 3 / 2;
+  border-right: 1px solid var(--line);
+}
+.vd-output {
+  grid-area: 2 / 2;
+}
+.vd-meter {
+  grid-area: 1 / 2;
+  min-width: 0;
+  align-self: start;
+  padding: var(--pad) var(--pad) 14px;
+  border-bottom: 1px solid var(--line);
+}
+#voice-debug #vd-check {
+  color: var(--positive);
+  font-size: 16px;
+}
+#vd-check.active {
+  background: var(--deep);
+}
+.vd-reading {
+  flex: 1;
+  text-align: right;
+  min-width: 0;
+}
+.vd-track {
+  background: var(--deep);
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#vd-bar {
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 55ms linear;
+  background: var(--positive);
+}
+#vd-peak,
+#vd-device {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#vd-device {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#voice-debug #vd-listen.active {
+  font-size: 18px;
+}
+#voice-debug #vd-listen.active:disabled {
+  opacity: 1;
+}
+#voice-debug #vd-listen:disabled:not(.active),
+#voice-debug .vd-minor:disabled {
+  opacity: 0.5;
+}
+#voice-debug .vd-actions .vd-minor {
+  padding-inline: 10px;
+}
+@media (max-width: 740px) {
+  #voice-debug .vd-actions {
+    gap: 4px;
+  }
+  #voice-debug #vd-listen.active {
+    font-size: 15px;
+    padding-inline: 0;
+  }
+  #voice-debug .vd-actions .vd-minor {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+}
+
+#voice-debug label,
+.vd-events {
+  display: block;
+  font-weight: 900;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+#voice-debug p,
+#vd-info {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 10px 0 0;
+}
+#vd-privacy {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px !important;
+}
+#voice-debug input[type='text'],
+#voice-debug select,
+#vd-manual {
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  height: 46px;
+  font: inherit;
+  color: var(--cream);
+  background-color: var(--deep);
+  user-select: text;
+  -webkit-user-select: text;
+}
+#voice-debug select {
+  padding-block: 0;
+  font-size: 21px;
+  height: 52px;
+  font-weight: 900;
+  padding-right: 2em;
+}
+#voice-debug input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+#voice-debug .vd-minor {
+  flex: none;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 16px;
+  background: #ffffff0b;
+  font-weight: 900;
+}
+#voice-debug #vd-hear {
+  height: 52px;
+  width: 52px;
+  color: var(--gold);
+  font-size: 19px;
+}
+#voice-debug #vd-cue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+#vd-cue {
+  flex: none;
+}
+#voice-debug .vd-actions {
+  gap: 8px;
+}
+#vd-listen {
+  background: var(--gold);
+  border-radius: 14px;
+  color: var(--ink);
+  font: 20px/1 var(--display);
+  width: 100%;
+  min-height: 50px;
+  min-width: 0;
+  box-shadow: 0 3px #bb742c;
+}
+#vd-listen.active {
+  background: var(--positive);
+  color: var(--ink);
+  box-shadow: 0 3px #458d85;
+}
+#voice-debug #vd-listen:disabled {
+  opacity: 0.85;
+}
+@media (max-width: 740px) {
+  #voice-debug #vd-check {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+}
+#vd-listen i {
+  font-size: 17px;
+}
+.vd-output {
+  display: flex;
+  flex-direction: column;
+}
+#vd-status {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: 950;
+  overflow-wrap: anywhere;
+}
+#vd-status[data-state='match'] {
+  color: var(--positive);
+}
+#vd-status[data-state='issue'] {
+  color: var(--alert);
+}
+#voice-debug #vd-note {
+  margin: 3px 0 12px;
+  overflow-wrap: anywhere;
+}
+#voice-debug dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+}
+#voice-debug dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+#voice-debug dd {
+  margin: 0;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: 4.2em;
+  overflow: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#voice-debug .vd-events {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 4px;
+}
+#voice-debug .vd-summary .vd-events {
+  margin: 0 0 3px;
+}
+#vd-api,
+#vd-source {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+#vd-log {
+  background: var(--deep);
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 12px;
+  flex: 1 0 152px;
+  min-height: 152px;
+  height: 152px;
+  font:
+    13px/1.65 ui-monospace,
+    Menlo,
+    monospace;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--ice);
+  user-select: text;
+  -webkit-user-select: text;
+}
+#vd-log time {
+  display: inline-block;
+  min-width: 7ch;
+  margin-right: 1ch;
+  color: var(--muted);
+  opacity: 0.85;
+}
+#vd-log b {
+  color: var(--positive);
+}
+#voice-debug footer {
+  border-top: 1px solid var(--line);
+}
+#voice-debug #vd-info {
+  margin: 0 auto 0 0;
+  font-size: 14px;
+}
+#voice-debug #vd-copy {
+  color: var(--gold);
+}
+#voice-debug #vd-manual {
+  font:
+    13px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  min-height: 55px;
+  resize: none;
+}
+@media (max-width: 720px) and (orientation: portrait), (max-width: 570px) {
+  #voice-debug {
+    width: 96vw;
+    --pad: 15px;
+    border-radius: 20px;
+  }
+  #voice-debug .vd-body {
+    display: block;
+  }
+  #voice-debug .vd-tests {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #voice-debug #vd-info {
+    font-size: 13px;
+  }
+  #voice-debug header,
+  #voice-debug footer {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  #voice-debug h2 {
+    font-size: clamp(22px, 6.6vw, 32px);
+  }
+  #voice-debug .vd-minor {
+    min-height: 42px;
+    padding: 0 11px;
+    font-size: 15px;
+  }
+  #voice-debug .vd-locale {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 610px) {
+  #voice-debug {
+    --pad: 14px;
+    max-height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius: 16px;
+  }
+  #voice-debug header,
+  #voice-debug footer {
+    padding: 6px var(--pad);
+  }
+  #voice-debug h2 {
+    font-size: 26px;
+  }
+  #voice-debug .vd-minor,
+  #voice-debug #vd-close {
+    min-height: 36px;
+    height: 36px;
+  }
+  #voice-debug #vd-info {
+    font-size: 13px;
+  }
+  #voice-debug p {
+    font-size: 14px;
+  }
+  #vd-privacy {
+    padding-bottom: 10px;
+    margin-bottom: 10px !important;
+  }
+  #voice-debug #vd-sample,
+  #voice-debug #vd-hear,
+  #voice-debug #vd-listen {
+    height: 42px;
+    min-height: 42px;
+  }
+  #voice-debug .vd-events {
+    margin-top: 9px;
+  }
+}
+
+@media (max-height: 310px) and (orientation: landscape) {
+  #voice-debug .vd-tests {
+    padding-top: 8px;
+  }
+  #voice-debug #vd-cue-row {
+    margin: 6px 0;
+  }
+  #voice-debug label {
+    margin-bottom: 4px;
+  }
+  #voice-debug #vd-sample,
+  #voice-debug #vd-hear,
+  #voice-debug #vd-listen {
+    height: 38px;
+    min-height: 38px;
+  }
+}

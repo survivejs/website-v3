@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-pagefind-ignore="all">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14163b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Nachtwache · German Typing Game</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Type German words to save a moonlit village from friendly ghosts." />
+    <link rel="canonical" href="https://survivejs.com/games/nachtwache/" />
+    <meta property="og:title" content="Nachtwache · German Typing Game" />
+    <meta property="og:description" content="Type German words to save a moonlit village from friendly ghosts." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://survivejs.com/games/nachtwache/" />
+    <meta property="og:image" content="https://survivejs.com/games/nachtwache.webp" />
+    <meta property="og:image:alt" content="Three ghosts on a moonlit street lined with half-timbered houses." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://survivejs.com/games/nachtwache.webp" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Nachtwache · German Typing Game", "url": "https://survivejs.com/games/nachtwache/", "description": "Type German words to save a moonlit village from friendly ghosts.", "image": "https://survivejs.com/games/nachtwache.webp"}]}
+    </script>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../vendor/lilita.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../shared/controls.css" />
+  </head>
+  <body>
+    <main id="game" inert>
+      <canvas aria-hidden="true" id="village"></canvas>
+      <canvas aria-hidden="true" id="lights"></canvas>
+      <canvas aria-hidden="true" id="ghosts"></canvas>
+      <canvas aria-hidden="true" id="effects"></canvas>
+      <div id="damage" aria-hidden="true"></div>
+      <section id="home" aria-label="Main menu">
+        <div class="top left">
+          <button data-go="book" class="pill" id="book"><i data-icon="book"></i>Wordbook</button>
+        </div>
+        <div class="logo">
+          <h1 aria-label="Nachtwache">
+            <svg aria-hidden="true" viewBox="0 0 1000 244">
+              <defs>
+                <path id="arc" d="M5 193 Q500 67 995 193" />
+                <linearGradient id="gold" x2="0" y2="1">
+                  <stop offset=".18" stop-color="#fffdec" />
+                  <stop offset="1" stop-color="#ffe2a1" />
+                </linearGradient>
+                <text id="name" text-anchor="middle" textLength="920" lengthAdjust="spacingAndGlyphs">
+                  <textPath href="#arc" startOffset="50%">NACHTWACHE</textPath>
+                </text>
+              </defs>
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <use href="#name" stroke="#11102b" stroke-width="31" y="13" />
+                <use href="#name" stroke="#241541" stroke-width="25" y="7" />
+                <use href="#name" stroke="#231336" stroke-width="22" />
+                <use href="#name" fill="#b25742" stroke="#b25742" stroke-width="4" y="10" />
+                <use href="#name" fill="#ef9a56" stroke="#f5a85a" stroke-width="3" y="6" />
+                <use href="#name" fill="url(#gold)" stroke="#fff9d6" stroke-width="2" />
+              </g>
+            </svg>
+          </h1>
+          <div class="strap"><b></b>German typing game<b></b></div>
+        </div>
+        <div id="main-buttons">
+          <button data-go="start" class="primary" id="start"><i data-icon="play"></i>Start game</button>
+          <button data-go="help" class="help"><i data-icon="help"></i>How to play</button>
+        </div>
+        <div class="bottom left record">
+          <i data-icon="trophy"></i>
+          <div><span>Best score</span><strong id="best">0</strong></div>
+        </div>
+        <button data-go="mode" class="bottom right pill">
+          <i data-icon="cap"></i><span id="mode-label">Learn mode</span><i data-icon="chev"></i>
+        </button>
+      </section>
+      <div class="top right controls">
+        <button
+          class="round"
+          data-go="sound"
+          id="sound"
+          title="Sound"
+          aria-label="Sound"
+          aria-pressed="true"
+        >
+          <i data-icon="sound"></i>
+        </button>
+        <button class="round" data-go="settings" id="settings" aria-label="Settings" title="Settings">
+          <i data-icon="settings"></i>
+        </button>
+        <button
+          class="round"
+          data-go="pause"
+          id="pause"
+          aria-label="Pause"
+          title="Pause (Return or Esc)"
+          hidden
+        >
+          <i data-icon="pause"></i>
+        </button>
+      </div>
+      <section id="play" aria-label="Typing game" hidden>
+        <div class="top left" id="vitals">
+          <div id="hearts"></div>
+          <div class="score-box"><span>Score</span><strong id="score">0</strong></div>
+        </div>
+        <div id="wave">
+          <span id="wave-name"></span><b id="count"></b>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+        <div id="tags"></div>
+        <div id="message" aria-live="polite"></div>
+        <div id="typing">
+          <div id="input-line">
+            <button
+              type="button"
+              class="talk"
+              data-go="mic"
+              id="mic"
+              aria-pressed="false"
+              aria-label="Speak in German"
+              title="Speak in German (/)"
+            >
+              <i data-icon="mic"></i>
+            </button>
+            <div id="voice-status" role="status" hidden></div>
+            <div id="typed" role="status" aria-label="Typed letters"></div>
+            <button
+              type="button"
+              class="talk"
+              data-go="pronounce"
+              id="pronounce"
+              aria-label="Listen to current word"
+              title="Listen to current word (.)"
+            >
+              <i data-icon="sound"></i>
+            </button>
+            <button
+              data-go="clear"
+              class="mini"
+              id="erase"
+              title="Delete one letter (Backspace)"
+              aria-label="Delete one letter"
+            >
+              <i data-icon="erase"></i>
+            </button>
+          </div>
+          <div id="input-help">
+            <button data-go="hint" id="hint"><i data-icon="bulb"></i>Reveal word <kbd>?</kbd></button>
+            <span id="key-guide">ä = ae &nbsp; ö = oe &nbsp; ü = ue &nbsp; ß = ss</span>
+          </div>
+        </div>
+      </section>
+      <div id="shade" hidden>
+        <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-head">
+            <h2 id="dialog-title"></h2>
+            <button data-go="close" class="round close" aria-label="Close"><i data-icon="x"></i></button>
+          </div>
+          <div id="content"></div>
+          <div id="footer"></div>
+        </section>
+      </div>
+    </main>
+    <div id="startup" role="status">
+      <noscript>Enable JavaScript to play Nachtwache.</noscript>
+      <span>Loading game…</span>
+    </div>
+    <script src="words.js"></script>
+    <script src="audio.js"></script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

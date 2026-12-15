@@ -119,3 +119,16 @@ it with `npm run generate:social-image` (requires Playwright Chromium).
 
 Run `npm test`, `npm run build:site:validate`, then `npm run check:metadata` to
 check the rendered metadata and sitemap together.
+
+### Unlisted typing games
+
+Gustwind copies `assets/games/` into the static build. Open `/games/` locally
+to choose Nachtwache (German) or Sampo (Finnish). Both games run in the
+browser, share their keyboard and speech modules, and save progress under
+separate local storage keys. Append `?debug=voice` to a game URL for the
+optional microphone diagnostics.
+
+Keep these pages out of navigation, Pagefind and the sitemap. Anyone with
+the URL can play. The robots directives discourage indexing and provide no
+access control. The local Three.js 0.160.1 module and Lilita One and Nunito
+fonts have their licenses in `assets/games/vendor/`.
