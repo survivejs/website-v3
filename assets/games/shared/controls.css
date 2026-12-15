@@ -1,3 +1,22 @@
+/* The menu can paint before the game module has installed its input handlers. */
+#game[inert] button,
+#game[inert] .game-links,
+#game[inert] .record,
+#game:not([inert]) + #startup {
+  display: none;
+}
+@media (scripting: none) {
+  #startup span {
+    display: none;
+  }
+}
+#startup {
+  position: fixed;
+  inset: 74% 0 auto;
+  text-align: center;
+  font: 400 clamp(20px, 3.5vh, 30px) / 1.2 var(--display);
+}
+
 /* The on-screen keys live inside the play area and leave the dialogs alone. */
 #game {
   height: 100dvh;

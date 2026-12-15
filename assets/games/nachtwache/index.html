@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="../shared/controls.css" />
   </head>
   <body>
-    <main id="game">
+    <main id="game" inert>
       <canvas aria-hidden="true" id="village"></canvas>
       <canvas aria-hidden="true" id="lights"></canvas>
       <canvas aria-hidden="true" id="ghosts"></canvas>
@@ -160,8 +160,11 @@
           <div id="footer"></div>
         </section>
       </div>
-      <noscript>Enable JavaScript to play Nachtwache.</noscript>
     </main>
+    <div id="startup" role="status">
+      <noscript>Enable JavaScript to play Nachtwache.</noscript>
+      <span>Loading game…</span>
+    </div>
     <script src="words.js"></script>
     <script src="audio.js"></script>
     <script type="module" src="game.js"></script>

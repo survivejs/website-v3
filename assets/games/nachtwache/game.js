@@ -826,6 +826,7 @@ window.addEventListener('blur', () => {
   if (!startingMic) autoPause();
 });
 window.addEventListener('pagehide', autoPause);
+$('game').inert = false;
 
 function frame(now) {
   requestAnimationFrame(frame);
