@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Le Lion et le Rat</title>
+  <path fill="#94d5cc" d="M15 102C14 47 44 12 96 14Q159 12 179 78C198 142 154 178 98 181Q17 180 15 102Z"/>
+  <circle cx="142" cy="58" r="29" fill="#ffdb6c"/>
+  <path fill="#fff5ce" d="M13 68q1-6 7-5 8-11 20-5 8-5 15 5Zm103 8q9-4 16-5 8-12 17-3 6-2 14 6l12 1Z"/>
+  <path fill="#4a9d8a" d="M19 93Q86 110 175 78l6 54-23 23H32Z"/>
+  <path fill="#1e5b55" d="M141 126q-17-24-9-39l14 18q-3-18 10-29 10 5 5 25 6-12 24-17 1 16-16 29l23-7q-1 19-30 30ZM24 132Q8 124 5 105l14 4q-12-19-4-35 14 10 12 27 4-24 13-27l9 54Z"/>
+  <path fill="#68a95c" d="M157 128q8-11 33-14-2 17-22 20ZM8 122q15-1 25 12l-18 1Z"/>
+  <path fill="#ffcc65" d="M17 141Q130 109 180 138l-7 20q-74 56-153-6Z"/>
+  <!-- A tail and haunches -->
+  <path fill="none" stroke="#ef9123" stroke-width="7" stroke-linecap="round" d="M65 154q-48 12-39-21c3-14 3-27-5-40"/>
+  <path fill="#a7351b" d="M22 104Q0 91 12 68q23 20 10 36Z"/>
+  <path fill="#df7527" d="M28 144q-4-35 26-44 32-21 75-7l10 53-61 16H49Z"/>
+  <path fill="#ffb535" d="M54 115q28 10 7 28 24 0 21 16l-37 1c-29-1-18-54 9-45ZM93 109l13 39q19 1 13 13H92l-15-49Zm16-12 10 35 15 3-6-44Z"/>
+  <!-- A windblown mane and ears -->
+  <path fill="#b53a1a" d="M46 118Q21 104 34 85L19 83q14-18 11-27Q37 35 54 35l-4-12q17 8 25-8 9-9 24 4l16-9-1 16q17 4 25 28l12-3-13 22q22 19 1 34l5 8q-8 0-19-5-6 8-18 9l8 13-21-3-11 9-11-8q-25 7-26-12Z"/>
+  <path fill="#e85720" d="M54 117q4-8-4-18L35 96l9-15-17-1q17-9 12-22 13-8 24-8L58 29l18 3 12-16 10 12 12-11 1 17q30 10 22 44l9 6q-8 11-21 10l12 17-36-2-2 14-18-7-8 11Z"/>
+  <path fill="#ff9d26" d="M58 107Q30 94 60 68C20 68 43 23 66 44q13-19 47 3c22-17 35 18 11 22l1 21-70 2Z"/>
+  <path fill="#a24229" d="M61 54q-7-12-12-4-4 9 10 10ZM118 55q6-10 12-4 4 7-7 10Z"/>
+  <path fill="#ffca41" d="M59 60Q77 28 99 45q27-5 24 27l9 15q-7 28-33 29-20-1-26-13L56 93Z"/>
+  <path fill="#da671d" d="m66 54 17-20-1 15 25-12q-10 18-21 19l2-7Z"/>
+  <path fill="#ffac29" d="m86 82 14-20 8 22-10 11Z"/>
+  <path fill="#fff1d2" d="M72 96Q57 80 81 80l19 5q20-11 31 1 9 12-7 16-10 26-38 9Z"/>
+  <path fill="#3f302c" d="M91 82q3-6 20-1 6 3-9 11-9-4-11-10Z"/>
+  <path stroke="#6b382e" stroke-width="2.6" stroke-linecap="round" fill="none" d="M101 90q-1 12-13 7m13-3q10 10 16 1M71 62l7-3m33 1 8 4"/>
+  <g fill="#203634"><ellipse cx="81" cy="70" rx="4" ry="5"/><ellipse cx="115" cy="70" rx="4" ry="5"/></g>
+  <g fill="#fff8d8"><circle cx="82" cy="69" r="1.5"/><circle cx="116" cy="69" r="1.5"/></g>
+  <!-- Loosened cords, with a break at the rat's teeth -->
+  <g stroke="#643e30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M16 156Q35 125 48 59Q57 133 132 126m-14-8 14 8-11 9M92 162l-55-53m79 52-74-76m22 76-35-32m12 29 59-33m-37 38 59-37M26 148l52-29M31 128l31-23m-24 1 15-15"/>
+    <path d="m19 158 54 5 45-3 15-23-1 9m1-9-9 4"/>
+  </g>
+  <path fill="none" stroke="#e6ab55" stroke-width="1.1" d="M18 155Q35 125 48 62Q57 133 132 126M92 162l-55-53m79 52-74-76m22 76-35-32m12 29 59-33m-37 38 59-37M26 148l52-29M31 128l31-23m-24 1 15-15"/>
+  <!-- The rat -->
+  <path stroke="#ad513b" stroke-width="4" stroke-linecap="round" fill="none" d="M156 162c36 11 43-27 30-28q-6 0-3 9"/>
+  <path fill="#653b31" d="M154 126q-25-3-19-20 8-12 17 4Z"/>
+  <path fill="#915037" d="M129 127q7-16 27-16l5 20q28 33 4 37l-26 1q-2-6 12-9l-7-18-9 5-6-3 11-10Z"/>
+  <path fill="#d08a54" d="M128 127q11 6 24 0l-4 8q-8 1-20-8Z"/>
+  <path fill="#704032" d="M152 165q-5-11 2-17 17-8 13 15l-1 6h-23Z"/>
+  <circle cx="162" cy="115" r="12" fill="#874430"/>
+  <circle cx="163" cy="115" r="7" fill="#f59078"/>
+  <circle cx="143" cy="121" r="3" fill="#182f39"/>
+  <circle cx="144" cy="120" r="1" fill="#fff5df"/>
+  <circle cx="128" cy="126" r="3.2" fill="#2c2831"/>
+  <path fill="#175753" d="M47 176Q27 163 8 169l15 5-9 4q14 10 42 3l14 10q5-8-11-10ZM145 178q16 5 22-9l10-17-2 16q11-6 18-5-8 12-21 12l9 4q-14 7-36-1Z"/>
+  <path fill="#f0593f" d="M39 180q-21-4-8-16 6-3 8 5 12-6 9 6Z"/>
+  <path fill="#fffbd8" d="m155 24 2 6 6 1-6 2-2 6-2-6-5-2 5-1ZM107 170l2 5 6 1-6 2-2 6-2-6-5-2 5-1Z"/>
+</svg>

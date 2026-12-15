@@ -75,6 +75,9 @@
 #keypad:not(.short).finnish .key-row:last-child {
   width: min(72%, 600px);
 }
+#keypad:not(.short).french .key-row:nth-child(2) {
+  width: min(100%, 850px);
+}
 .key-row .command,
 .key-row .special {
   background: var(--command-color);
@@ -945,6 +948,12 @@ button.vd-launch {
   --deep: #072534;
   --line: #9ae6dd45;
   --muted: #bbe2e7;
+}
+#voice-debug.vd-fr {
+  --panel: #183848;
+  --deep: #102a38;
+  --line: #dfc79c45;
+  --muted: #edddbf;
 }
 #voice-debug::backdrop {
   background: #040b22af;

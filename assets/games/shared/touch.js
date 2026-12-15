@@ -1,3 +1,33 @@
+// Keep the two French layers the same height so the targets never jump.
+export function frenchRows(short, accents = false) {
+  if (accents) {
+    return short
+      ? [
+          [...'àâäæéèêëç', 'Backspace'],
+          [...'îïôöœùûüÿ'],
+          ['Letters', "'", '-', ' ', '?'],
+        ]
+      : [
+          [...'àâäæç'],
+          [...'éèêëîï'],
+          [...'ôöœùûüÿ', 'Backspace'],
+          ['Letters', ' ', '?'],
+        ];
+  }
+  return short
+    ? [
+        [...'azertyuiop', 'Backspace'],
+        [...'qsdfghjklm', "'"],
+        ['Accents', ...'wxcvbn', '-', ' ', '?'],
+      ]
+    : [
+        [...'azertyuiop'],
+        [...'qsdfghjklm'],
+        [...'wxcvbn', "'", '-', 'Backspace'],
+        ['Accents', ' ', '?'],
+      ];
+}
+
 // The letter pad uses the same key handler as physical keys. It never needs a
 // focused text input, so it leaves the whole game visible in mobile Safari.
 export function makeKeyboard(language, settings, accept) {
@@ -8,13 +38,15 @@ export function makeKeyboard(language, settings, accept) {
   const pad = document.createElement('div');
   pad.id = 'keypad';
   pad.setAttribute('role', 'group');
-  pad.setAttribute('aria-label', language === 'de' ? 'German keyboard' : 'Finnish keyboard');
+  const name = { de: 'German', fi: 'Finnish', fr: 'French' }[language];
+  pad.setAttribute('aria-label', name + ' keyboard');
   typing.append(pad);
   const isPhone = matchMedia('(max-width: 600px), (max-width: 1000px) and (max-height: 500px)');
   const isShort = matchMedia('(orientation: landscape) and (max-height: 600px)');
   const german = language === 'de';
   let lastKind = '';
-  const names = { Backspace: 'Backspace', ' ': 'Space', '?': 'Hint' };
+  const labels = { Backspace: '⌫', ' ': 'space', '?': '?  Hint', Accents: 'éç', Letters: 'ABC' };
+  const names = { ' ': 'Space', '?': 'Hint' };
   function configure() {
     const visible = settings.keypad === 'on' || (settings.keypad !== 'off' && isPhone.matches);
     const compact = visible || isPhone.matches;
@@ -27,8 +59,9 @@ export function makeKeyboard(language, settings, accept) {
     pad.hidden = !visible;
     if (compact) typing.prepend(message);
     else typing.before(message);
-    pad.replaceChildren();
-    if (!visible) return;
+    if (!visible) return pad.replaceChildren();
+    pad.className = name.toLowerCase() + (short ? ' short' : '');
+    if (language === 'fr') return drawKeys(frenchRows(short));
     const rows = short
       ? [
           [...'qwertyuiop', ...(german ? ['ü'] : []), 'Backspace'],
@@ -41,7 +74,10 @@ export function makeKeyboard(language, settings, accept) {
           [...'zxcvbnm', 'Backspace'],
           [...(german ? 'üöäß' : 'öä'), ...(german ? [' '] : []), '?'],
         ];
-    pad.className = (german ? 'german' : 'finnish') + (short ? ' short' : '');
+    drawKeys(rows);
+  }
+  function drawKeys(rows) {
+    pad.replaceChildren();
     for (const keys of rows) {
       const row = document.createElement('div');
       row.className = 'key-row';
@@ -50,10 +86,9 @@ export function makeKeyboard(language, settings, accept) {
         button.type = 'button';
         button.dataset.key = key;
         button.setAttribute('aria-label', names[key] || key);
-        button.textContent =
-          key === 'Backspace' ? '⌫' : key === ' ' ? 'space' : key === '?' ? '?  Hint' : key;
-        if (names[key]) button.classList.add('command');
-        if ('äöüß'.includes(key)) button.classList.add('special');
+        button.textContent = labels[key] || key;
+        if (labels[key]) button.classList.add('command');
+        if (language === 'fr' ? key === 'Accents' : 'äöüß'.includes(key)) button.classList.add('special');
         row.append(button);
       }
       pad.append(row);
@@ -71,6 +106,15 @@ export function makeKeyboard(language, settings, accept) {
     const button = event.target.closest('button');
     if (!button || button.disabled || button.hidden || pad.hidden) return;
     const key = button.dataset.key;
+    if (language === 'fr' && (key === 'Accents' || key === 'Letters' || /^[à-ÿœ]$/.test(key))) {
+      // One accented character returns to AZERTY, just like a single Shift.
+      const focused = document.activeElement === button;
+      const accents = key === 'Accents';
+      drawKeys(frenchRows(isShort.matches, accents));
+      if (focused) pad.querySelector(accents ? '[data-key="Letters"]' : '[data-key="Accents"]').focus();
+      if (!labels[key]) accept(key);
+      return;
+    }
     // Each finger fires independently, including quick double letters.
     button.classList.add('pressed');
     clearTimeout(button.flash);
