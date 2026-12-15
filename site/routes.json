@@ -114,7 +114,7 @@
     "context": {
       "meta": {
         "title": "SurviveJS - Books",
-        "description": "Earlier books by Juho Vepsäläinen on webpack, React, and JavaScript maintenance, with notes on their scope and outdated material."
+        "description": "Read Juho Vepsäläinen’s books on scientific writing, scalable web development, webpack, React, and JavaScript project maintenance online for free."
       }
     },
     "routes": {

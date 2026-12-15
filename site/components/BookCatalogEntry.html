@@ -7,7 +7,7 @@
   >
     <img
       &src="(get props cover)"
-      &alt="(concat 'Cover of SurviveJS – ' (get props title))"
+      &alt="(concat 'Cover of ' (get props title))"
       width="255"
       height="330"
       class="w-20 md:w-36 h-auto shadow-md"
@@ -20,11 +20,15 @@
         class="hover:underline underline-offset-4"
         &children="(get props title)"
       ></a>
+      <span
+        class="text-xl text-muted"
+        &children="(concat ' (' (get props year) ')')"
+      ></span>
     </h3>
     <a
       class="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 text-[var(--editorial-teal)]"
       &href="(urlJoin (get props href) introduction /)"
-      &aria-label="(concat 'Start reading SurviveJS – ' (get props title))"
+      &aria-label="(concat 'Start reading ' (get props title))"
       >Start reading <span aria-hidden="true">→</span></a
     >
   </div>

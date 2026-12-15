@@ -13,14 +13,14 @@
             Books
           </h1>
           <p class="mt-4 max-w-xl text-xl md:text-2xl leading-snug">
-            Earlier work on webpack, React, and JavaScript project maintenance.
+            My books on scientific writing, scalable web applications, and
+            JavaScript.
           </p>
         </div>
         <div class="max-w-prose">
           <p class="leading-relaxed">
-            The books are free to read online. My focus has shifted toward
-            research, and parts of the material are outdated. Each overview
-            explains the scope of its edition.
+            You can read all the books online for free. The years refer to
+            the online editions.
           </p>
           <SiteLink
             class="inline-flex min-h-11 items-center underline-offset-4"
@@ -31,11 +31,44 @@
       </header>
       <section
         id="book-catalog"
-        aria-label="Book catalog"
-        class="mt-5 grid gap-7 scroll-mt-16 md:mt-10 md:grid-cols-3 md:gap-8"
+        aria-label="Recent books"
+        class="mt-5 grid gap-7 md:mt-10 md:grid-cols-2 md:gap-8"
       >
-        <h2 class="sr-only">Book catalog</h2>
-        <Books />
+        <RecentBook
+          title="Learn scientific writing"
+          year="2026"
+          href="https://learnscientificwriting.com/"
+        >
+          A short guide to writing your first scientific paper and getting
+          started with academic publishing.
+        </RecentBook>
+        <RecentBook
+          title="Elements of Scalable Web Development"
+          year="2026"
+          href="https://scalableweb.dev/"
+        >
+          In this Aalto University textbook, you build and test a web
+          application to learn how to keep it responsive as demand grows
+          and easy to change as requirements evolve.
+        </RecentBook>
+      </section>
+      <section
+        aria-labelledby="earlier-books"
+        class="mt-8 border-t border-[var(--editorial-rule)] pt-5 md:mt-12"
+      >
+        <h2
+          id="earlier-books"
+          class="font-display font-normal text-3xl leading-tight"
+        >
+          Earlier JavaScript books
+        </h2>
+        <p class="mt-2 max-w-prose leading-relaxed">
+          Some examples are outdated. Each book’s overview explains which
+          versions and practices it covers.
+        </p>
+        <div class="mt-5 grid gap-7 md:grid-cols-3 md:gap-8">
+          <Books />
+        </div>
       </section>
       <section
         class="mt-8 border-t border-[var(--editorial-rule)] pt-5 md:mt-12"
