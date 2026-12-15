@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-pagefind-ignore="all">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#062e41" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Sampo · Finnish Typing Game</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Learn Finnish words and recover the Sampo with a fox, a bear and an owl." />
+    <link rel="canonical" href="https://survivejs.com/games/sampo/" />
+    <meta property="og:title" content="Sampo · Finnish Typing Game" />
+    <meta property="og:description" content="Learn Finnish words and recover the Sampo with a fox, a bear and an owl." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://survivejs.com/games/sampo/" />
+    <meta property="og:image" content="https://survivejs.com/games/sampo.webp" />
+    <meta property="og:image:alt" content="A bear, a fox and an owl on a Finnish lake under the northern lights." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://survivejs.com/games/sampo.webp" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Sampo · Finnish Typing Game", "url": "https://survivejs.com/games/sampo/", "description": "Learn Finnish words and recover the Sampo with a fox, a bear and an owl.", "image": "https://survivejs.com/games/sampo.webp"}]}
+    </script>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../vendor/lilita.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../shared/controls.css" />
+  </head>
+  <body>
+    <main id="game">
+      <img id="lake" src="lakeland.webp" alt="" draggable="false" fetchpriority="high" />
+      <div id="twilight"></div>
+      <canvas aria-hidden="true" id="lights"></canvas>
+      <canvas aria-hidden="true" id="spirits"></canvas>
+      <canvas aria-hidden="true" id="effects"></canvas>
+      <div id="damage" aria-hidden="true"></div>
+      <section id="home" aria-label="Main menu">
+        <div class="top left">
+          <button data-go="book" class="pill" id="book"><i data-icon="book"></i>Wordbook</button>
+        </div>
+        <div class="logo">
+          <h1 aria-label="Sampo">
+            <svg aria-hidden="true" viewBox="0 0 1000 248">
+              <defs>
+                <linearGradient id="gold" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fffde1" />
+                  <stop offset=".37" stop-color="#fff2b0" />
+                  <stop offset=".68" stop-color="#ffce67" />
+                  <stop offset="1" stop-color="#ffb02d" />
+                </linearGradient>
+                <g id="letters" fill-rule="evenodd">
+                  <path
+                    d="M258 39 252 83 234 68 189 74 181 85 191 95 240 102 263 121 263 162 236 185 142 201 149 155 168 169 214 161 222 148 211 137 164 132 140 113 140 75 165 51Z"
+                  />
+                  <path
+                    d="M269 181 280 164 317 51 309 37 376 30 370 44 411 152 418 166 364 170 371 155 363 136 322 139 316 159 325 174ZM329 113 354 111 340 72Z"
+                  />
+                  <path
+                    d="M420 27 478 25 506 82 534 25 591 28 582 44 582 151 591 167 532 164 541 149 542 85 506 147 470 85 470 148 480 164 428 166 436 151 432 43Z"
+                  />
+                  <path
+                    d="M600 29 696 36 724 61 724 106 694 132 651 128 651 154 663 172 601 168 610 152 611 45ZM651 59 651 100 673 102 684 94 684 72 675 62Z"
+                  />
+                  <path
+                    d="M731 68 761 42 836 53 864 82 864 169 833 194 759 184 731 153ZM773 82 773 140 786 155 811 159 823 147 823 93 811 79 785 74Z"
+                  />
+                </g>
+                <g id="sprig" fill="#ffd46c">
+                  <path
+                    d="M122 146Q79 146 37 94Q84 134 122 137ZM111 131Q76 119 74 74Q111 96 111 131ZM52 106Q22 101 12 70Q46 73 52 106ZM81 138Q50 145 31 130Q60 119 81 138ZM116 154Q91 180 65 166Q85 146 116 154Z"
+                  />
+                  <path
+                    d="M104 21Q107 44 123 47Q107 51 104 73Q101 51 85 47Q101 44 104 21Z"
+                    fill="#ffebac"
+                  />
+                  <circle cx="54" cy="58" r="5" />
+                  <circle cx="40" cy="164" r="4" />
+                </g>
+              </defs>
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <g stroke="#0a222d" stroke-width="8">
+                  <use href="#sprig" />
+                  <use href="#sprig" transform="translate(1000 0) scale(-1 1)" />
+                </g>
+                <use href="#sprig" />
+                <use href="#sprig" transform="translate(1000 0) scale(-1 1)" />
+                <use href="#letters" stroke="#041729" stroke-width="25" y="12" />
+                <use href="#letters" stroke="#062135" stroke-width="24" y="6" />
+                <use href="#letters" stroke="#153345" stroke-width="20" />
+                <use href="#letters" fill="#9b451e" stroke="#9b451e" stroke-width="5" y="10" />
+                <use href="#letters" fill="#de7826" stroke="#ed912a" stroke-width="4" y="6" />
+                <use href="#letters" fill="url(#gold)" stroke="#ffefaf" stroke-width="2.6" />
+              </g>
+            </svg>
+          </h1>
+          <div class="strap"><b></b>Finnish typing game<b></b></div>
+        </div>
+        <div id="main-buttons">
+          <button data-go="start" class="primary" id="start"><i data-icon="play"></i>Start game</button>
+          <div class="game-links">
+            <button data-go="help" class="help"><i data-icon="help"></i>How to play</button><span></span
+            ><button data-go="story" class="help"><i data-icon="emblem"></i>The Kalevala</button>
+          </div>
+        </div>
+        <div class="bottom left record">
+          <i data-icon="trophy"></i>
+          <div><span>Best score</span><strong id="best">0</strong></div>
+        </div>
+        <button data-go="mode" class="bottom right pill">
+          <i data-icon="cap"></i><span id="mode-label">Learn mode</span><i data-icon="chev"></i>
+        </button>
+      </section>
+      <div class="top right controls">
+        <button
+          class="round"
+          data-go="sound"
+          id="sound"
+          title="Sound"
+          aria-label="Sound"
+          aria-pressed="true"
+        >
+          <i data-icon="sound"></i>
+        </button>
+        <button class="round" data-go="settings" id="settings" aria-label="Settings" title="Settings">
+          <i data-icon="settings"></i>
+        </button>
+        <button
+          class="round"
+          data-go="pause"
+          id="pause"
+          aria-label="Pause"
+          title="Pause (Return or Esc)"
+          hidden
+        >
+          <i data-icon="pause"></i>
+        </button>
+      </div>
+      <section id="play" aria-label="Typing game" hidden>
+        <div class="top left" id="vitals">
+          <div id="hearts"></div>
+          <div class="score-box"><span>Score</span><strong id="score">0</strong></div>
+        </div>
+        <div id="wave">
+          <i data-icon="emblem" id="tale-mark"></i><span id="wave-name"></span><b id="count"></b>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+        <div id="tags"></div>
+        <div id="message" aria-live="polite"></div>
+        <div id="typing">
+          <div id="input-line">
+            <button
+              type="button"
+              class="talk"
+              data-go="mic"
+              id="mic"
+              aria-pressed="false"
+              aria-label="Speak in Finnish"
+              title="Speak in Finnish (/)"
+            >
+              <i data-icon="mic"></i>
+            </button>
+            <div id="voice-status" role="status" hidden></div>
+            <div id="typed" role="status" aria-label="Typed letters"></div>
+            <button
+              type="button"
+              class="talk"
+              data-go="pronounce"
+              id="pronounce"
+              aria-label="Listen to current word"
+              title="Listen to current word (.)"
+            >
+              <i data-icon="sound"></i>
+            </button>
+            <button
+              data-go="clear"
+              class="mini"
+              id="erase"
+              title="Delete one letter (Backspace)"
+              aria-label="Delete one letter"
+            >
+              <i data-icon="erase"></i>
+            </button>
+          </div>
+          <div id="input-help">
+            <button data-go="hint" id="hint"><i data-icon="bulb"></i>Reveal word <kbd>?</kbd></button>
+            <span id="key-guide">ä = ae &nbsp; ö = oe</span>
+          </div>
+        </div>
+      </section>
+      <div id="shade" hidden>
+        <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-head">
+            <h2 id="dialog-title"></h2>
+            <button data-go="close" class="round close" aria-label="Close"><i data-icon="x"></i></button>
+          </div>
+          <div id="content"></div>
+          <div id="footer"></div>
+        </section>
+      </div>
+      <noscript>Enable JavaScript to play Sampo.</noscript>
+    </main>
+    <script src="words.js"></script>
+    <script src="audio.js"></script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

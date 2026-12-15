@@ -16,3 +16,7 @@
 
 /fonts/newsreader/latin-regular-opsz18-*
   Cache-Control: public, max-age=31536000, immutable
+
+/games/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer

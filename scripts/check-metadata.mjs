@@ -45,8 +45,15 @@ for (const file of files.filter(
     head.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1]
   );
   assert.equal(graph["@graph"][0].url, canonical);
-  if (file === "404.html") assert.match(metas.robots, /noindex/);
-  else canonicalUrls.add(canonical);
+  const gamePage = expectedPath.startsWith("/games/");
+  if (file === "404.html" || gamePage) {
+    assert.match(metas.robots, /noindex/, `${file}: must stay unlisted`);
+    if (gamePage) {
+      assert.match(head, /<html[^>]+data-pagefind-ignore="all"/, file);
+    }
+  } else {
+    canonicalUrls.add(canonical);
+  }
   const image = new URL(metas["og:image"]);
   assert.equal(image.origin, "https://survivejs.com");
   await access(path.join("build", image.pathname));
