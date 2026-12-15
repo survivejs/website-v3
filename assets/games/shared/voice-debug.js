@@ -10,17 +10,28 @@ const wave =
   '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg></i>';
 export function installVoiceDebug({ locale, beforeOpen, afterClose }) {
   const language = locale.slice(0, 2);
-  const cueWord = language === 'de' ? 'Bereit' : 'Valmis';
-  const german = language === 'de';
-  const samples = german
-    ? ['danke', 'die Katze', 'die Tür', 'die Straße', 'das Mädchen', 'grün']
-    : ['kiitos', 'pöytä', 'pöllö', 'jääkaappi', 'keskiyö', 'syödä'];
+  const { cueWord, displayName, samples } = {
+    de: {
+      displayName: 'German',
+      cueWord: 'Bereit',
+      samples: ['danke', 'die Katze', 'die Tür', 'die Straße', 'das Mädchen', 'grün'],
+    },
+    fi: {
+      displayName: 'Finnish',
+      cueWord: 'Valmis',
+      samples: ['kiitos', 'pöytä', 'pöllö', 'jääkaappi', 'keskiyö', 'syödä'],
+    },
+    fr: {
+      displayName: 'French',
+      cueWord: 'Prêt',
+      samples: ['merci', 'le renard', 'l’école', 'le cœur', 'la forêt', 's’il vous plaît'],
+    },
+  }[language];
   const api = window.SpeechRecognition
     ? 'SpeechRecognition'
     : window.webkitSpeechRecognition
       ? 'webkitSpeechRecognition'
       : 'SpeechRecognition unavailable';
-  const displayName = german ? 'German' : 'Finnish';
   const modal = document.createElement('dialog');
   modal.id = 'voice-debug';
   modal.className = 'vd-' + language;

@@ -29,7 +29,7 @@ body {
   color-scheme: dark;
 }
 main {
-  width: min(100%, 1080px);
+  width: min(100%, 1320px);
 }
 h1,
 h2 {
@@ -58,7 +58,7 @@ h1::after {
 }
 .games {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 34px);
 }
 a {
@@ -79,10 +79,18 @@ a {
     border-color 180ms ease;
   touch-action: manipulation;
 }
-a:last-child {
+a:nth-child(2) {
   --bg: #0e3744;
   --edge: #4f929c;
   --text: #b0e8e4;
+}
+a:last-child {
+  --bg: #562836;
+  --edge: #c77654;
+  --text: #ffddad;
+}
+.fr {
+  background: linear-gradient(90deg, #224bab 33%, #fff 33% 66%, #df4141 66%);
 }
 a:focus-visible {
   outline: 3px solid #fff9d0;
@@ -201,4 +209,17 @@ i {
   a {
     transition: none;
   }
+}
+
+@media (min-width: 681px), (min-width: 551px) and (orientation: landscape) {
+  h2 { font-size: clamp(18px, 2.85vw, 43px); }
+  .games { gap: clamp(10px, 1.8vw, 28px); }
+  .info { padding: clamp(9px, 1.6vw, 25px); gap: 4px; }
+  .play { width: clamp(28px, 4vw, 56px); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  main { width: min(100%, 224svh); }
+  .info { padding-block: 9px 12px; }
+  h2 { font-size: min(2.85vw, 6.35svh); }
+  .play { width: min(4vw, 10svh); }
 }

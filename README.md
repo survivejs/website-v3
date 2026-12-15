@@ -123,8 +123,8 @@ check the rendered metadata and sitemap together.
 ### Unlisted typing games
 
 Gustwind copies `assets/games/` into the static build. Open `/games/` locally
-to choose Nachtwache (German) or Sampo (Finnish). Both games run in the
-browser, share their keyboard and speech modules, and save progress under
+to choose Nachtwache (German), Sampo (Finnish) or Fables en fuite (French).
+All three run in the browser, share keyboard and speech modules, and save progress under
 separate local storage keys. Append `?debug=voice` to a game URL for the
 optional microphone diagnostics.
 

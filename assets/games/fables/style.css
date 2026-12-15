@@ -1,0 +1,357 @@
+:root {
+  --pad-bg: #244b4b;
+  --pad-base: #143036;
+  --key-ink: #163438;
+  --key-bottom: #ffe6b7;
+  --key-shadow: #c29d6b;
+  --command-color: #376362;
+  --command-shadow: #102931;
+}
+#valley,
+#light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#valley {
+  object-fit: fill;
+}
+#light {
+  background: linear-gradient(180deg, #0d464713, transparent 42%, transparent 84%, #4b22182c);
+}
+#startup {
+  color: #143741;
+}
+.masthead {
+  position: absolute;
+  top: 5.7%;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+h1 {
+  font: 400 min(12.6dvh, 8.8vw)/1.08 var(--display);
+  transform: rotate(-3deg);
+  color: #fff5ce;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 0.077em #163544;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.043em #de8736,
+    0 0.085em #133243,
+    0 0.115em #133243;
+  filter: drop-shadow(0 0.035em 0 #0924335c);
+}
+h1 em {
+  font-style: normal;
+  color: #ffce5c;
+}
+.banner {
+  margin-top: min(3.1dvh, 2vw);
+  position: relative;
+  transform: rotate(-2deg);
+  font:
+    1000 min(2.15dvh, 1.56vw)/1 Nunito,
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0.18em 0.03em #52211352);
+}
+.banner span {
+  position: relative;
+  display: block;
+  padding: 0.55em 1.2em;
+  background: #a72e24;
+  border-block: 2px solid #ffc460;
+  color: #fff3cb;
+}
+.banner:before,
+.banner:after {
+  content: '';
+  width: 3.1em;
+  height: 96%;
+  position: absolute;
+  top: 25%;
+  right: 92%;
+  background: #83221e;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
+}
+.banner:after {
+  right: auto;
+  left: 92%;
+  transform: scaleX(-1);
+  z-index: -1;
+}
+#home .pill,
+.controls .round,
+#vitals,
+.game-links,
+#input-line {
+  color: #fff6d8;
+  background: #103a40f5;
+  border: 1.5px solid #f6c972;
+  box-shadow:
+    0 3px 0 #592e1d78,
+    inset 0 0 0 2px #ffffff0f;
+}
+#home .pill i:first-child,
+.help i {
+  color: #ffd27b;
+}
+#home .record {
+  background: #122f38e8;
+  border-radius: 1em;
+  padding: 0.54em 0.93em;
+  font-size: clamp(14px, 1.95vh, 21px);
+  text-shadow: none;
+}
+.record span,
+.score-box span {
+  color: #fff4d8;
+}
+#main-buttons {
+  top: 72%;
+  gap: 2.6dvh;
+}
+#start {
+  border-radius: 0.58em;
+  background: linear-gradient(#ffea8d, #ffc03a 90%);
+  border: 2px solid #fff4bb;
+  box-shadow:
+    0 0.13em #bf581f,
+    0 0.18em 0 0.065em #662d1a,
+    0 0.32em 0.45em #2e150f77;
+  color: #482618;
+}
+.game-links {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 3em;
+  padding-inline: 0.48em;
+}
+.game-links span {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #ffd584;
+}
+.game-links .help {
+  font-size: clamp(16px, 2.1dvh, 23px);
+  text-shadow: none;
+}
+.game-links .help svg {
+  filter: none;
+}
+#game #wave {
+  padding: 0.18em 0.54em;
+  border-radius: 0.55em;
+  background: #113840ef;
+  text-shadow: none;
+  font-size: clamp(18px, 2.75dvh, 29px);
+}
+#tale-mark {
+  color: #ffdc75;
+  font-size: 0.92em;
+  margin-right: 0.39em;
+}
+#wave-name {
+  margin-right: auto;
+}
+#count {
+  color: #ffeac4;
+}
+#game #wave .track {
+  width: 100%;
+  left: 0;
+}
+#game:not(.compact) #input-help {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  color: #fff5da;
+  font-size: clamp(14px, 1.9vh, 19px);
+  text-shadow: none;
+  background: #113840ef;
+  padding: 0.25em 0.9em;
+  border-radius: 1em;
+}
+#game:not(.compact) #hint {
+  color: #ffd36c;
+}
+#game:not(.compact) #typing {
+  bottom: 5.3%;
+}
+#game:not(.compact) #message {
+  top: 72.4%;
+}
+#game:not(.compact) .tag {
+  max-width: 28vw;
+}
+#game .tag {
+  display: block;
+  color: #173943;
+  background: linear-gradient(180deg, #fffceb, #ffe6b2);
+  border: 2px solid #814628;
+  box-shadow:
+    0 0.13em #5026199c,
+    0 0.27em 0.42em #532a1e45;
+}
+.tag:after {
+  background: #ffe6b2;
+}
+.tag .en,
+.tag .masked {
+  color: #5d4434;
+}
+.tag .clue {
+  color: #233745;
+}
+#game .tag.target,
+#game.compact .tag.target,
+.tag.target:after {
+  background: #fff5d5;
+  border-color: #87381a;
+}
+.tag .hit {
+  color: #b82b1c;
+}
+.tag .timer {
+  background: #b3774240;
+}
+.tag .timer b {
+  background: #16847f;
+}
+.tag.urgent .timer b {
+  background: #bf3020;
+}
+#game .tag div[lang],
+.tag .clue,
+.tag .en {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#game .tag div[lang] {
+  display: block;
+}
+#game .tag div[lang] .hit {
+  display: inline;
+}
+#game .tag .en {
+  line-height: 1.2;
+}
+.tag .masked {
+  word-break: break-all;
+}
+#dialog:is([data-page='story'], [data-page='between'], [data-page='won']) {
+  width: min(720px, 90vw);
+}
+.fable {
+  display: grid;
+  grid-template-columns: clamp(85px, 15vw, 136px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1em;
+  border-radius: 1em;
+  margin-top: 0.85em;
+  padding: 1em;
+  background: linear-gradient(105deg, #ffedc5, #fff9e9);
+  color: #183e44;
+}
+.fable img {
+  width: 100%;
+  height: auto;
+}
+.fable h3 {
+  font: 400 1.3em/1.1 var(--display);
+  margin: 0 0 0.3em;
+  color: #9b3720;
+}
+.fable p {
+  font-weight: 750;
+  line-height: 1.36;
+}
+.fable button {
+  font-weight: 900;
+  color: #86351e;
+  margin-top: 0.36em;
+  min-height: 36px;
+}
+.fable details {
+  margin-top: 0.1em;
+  color: #374949;
+}
+.fable summary {
+  cursor: pointer;
+  font-size: 0.92em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  min-height: 30px;
+}
+.wordrow .gender {
+  font-size: 0.77em;
+  font-weight: 800;
+  color: #ffce80;
+}
+@media (max-height: 580px) {
+  #game:not(.compact) #typing {
+    bottom: 4%;
+  }
+  #game:not(.compact) #message {
+    top: 69%;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .masthead {
+    top: 3.5%;
+  }
+  h1 {
+    font-size: min(12.3dvh, 7.1vw);
+  }
+  .banner {
+    font-size: 3.2dvh;
+    margin-top: 3dvh;
+  }
+  #home .record {
+    padding: 0.33em 0.67em;
+  }
+  #home .game-links .help {
+    font-size: 14px;
+  }
+}
+@media (orientation: portrait) {
+  #valley {
+    object-fit: cover;
+  }
+  .masthead {
+    top: 17%;
+  }
+  h1 {
+    font-size: 13vw;
+  }
+  .banner {
+    font-size: 3vw;
+    margin-top: 3.1vw;
+  }
+  .fable {
+    grid-template-columns: 1fr;
+  }
+  .fable img {
+    width: 100px;
+    margin: auto;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #game.compact #tags .tag.solo {
+    font-size: clamp(18px, 6.6dvh, 26px);
+    max-width: 45%;
+  }
+  #game.compact #tags .tag.solo:after {
+    left: 0;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(135deg);
+  }
+}

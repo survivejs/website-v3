@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-pagefind-ignore="all">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d3941" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Fables en fuite · French Typing Game</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Learn French with the fox, the crow and their friends in three illustrated fables by La Fontaine." />
+    <link rel="canonical" href="https://survivejs.com/games/fables/" />
+    <meta property="og:title" content="Fables en fuite · French Typing Game" />
+    <meta property="og:description" content="Learn French with the fox, the crow and their friends in three illustrated fables by La Fontaine." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://survivejs.com/games/fables/" />
+    <meta property="og:image" content="https://survivejs.com/games/fables.webp" />
+    <meta property="og:image:alt" content="A fox, a crow and a tortoise in a pop-up book overlooking the Loire Valley." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://survivejs.com/games/fables.webp" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Fables en fuite · French Typing Game", "url": "https://survivejs.com/games/fables/", "description": "Learn French with the fox, the crow and their friends in three illustrated fables by La Fontaine.", "image": "https://survivejs.com/games/fables.webp"}]}
+    </script>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../vendor/lilita.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../shared/story.css" />
+    <link rel="stylesheet" href="../shared/controls.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game" inert>
+      <img id="valley" src="loire.webp" alt="" draggable="false" fetchpriority="high" />
+      <div id="light"></div>
+      <canvas aria-hidden="true" id="lights"></canvas>
+      <canvas aria-hidden="true" id="cast"></canvas>
+      <canvas aria-hidden="true" id="effects"></canvas>
+      <div id="damage" aria-hidden="true"></div>
+      <section id="home" aria-label="Main menu">
+        <div class="top left">
+          <button data-go="book" class="pill" id="book"><i data-icon="book"></i>Wordbook</button>
+        </div>
+        <header class="masthead">
+          <h1 lang="fr">Fables <em>en fuite</em></h1>
+          <div class="banner"><span>French typing game</span></div>
+        </header>
+        <div id="main-buttons">
+          <button data-go="start" class="primary" id="start"><i data-icon="play"></i>Start game</button>
+          <div class="game-links">
+            <button data-go="help" class="help"><i data-icon="help"></i>How to play</button><span></span
+            ><button data-go="story" class="help"><i data-icon="book"></i>The fables</button>
+          </div>
+        </div>
+        <div class="bottom left record">
+          <i data-icon="trophy"></i>
+          <div><span>Best score</span><strong id="best">0</strong></div>
+        </div>
+        <button data-go="mode" class="bottom right pill">
+          <i data-icon="cap"></i><span id="mode-label">Learn mode</span><i data-icon="chev"></i>
+        </button>
+      </section>
+      <div class="top right controls">
+        <button
+          class="round"
+          data-go="sound"
+          id="sound"
+          title="Sound"
+          aria-label="Sound"
+          aria-pressed="true"
+        >
+          <i data-icon="sound"></i>
+        </button>
+        <button class="round" data-go="settings" id="settings" aria-label="Settings" title="Settings">
+          <i data-icon="settings"></i>
+        </button>
+        <button
+          class="round"
+          data-go="pause"
+          id="pause"
+          aria-label="Pause"
+          title="Pause (Return or Esc)"
+          hidden
+        >
+          <i data-icon="pause"></i>
+        </button>
+      </div>
+      <section id="play" aria-label="Typing game" hidden>
+        <div class="top left" id="vitals">
+          <div id="hearts"></div>
+          <div class="score-box"><span>Score</span><strong id="score">0</strong></div>
+        </div>
+        <div id="wave">
+          <i data-icon="book" id="tale-mark"></i><span id="wave-name"></span><b id="count"></b>
+          <div class="track"><div id="bar"></div></div>
+        </div>
+        <div id="tags"></div>
+        <div id="message" aria-live="polite"></div>
+        <div id="typing">
+          <div id="input-line">
+            <button
+              type="button"
+              class="talk"
+              data-go="mic"
+              id="mic"
+              aria-pressed="false"
+              aria-label="Speak in French"
+              title="Speak in French (/)"
+            >
+              <i data-icon="mic"></i>
+            </button>
+            <div id="voice-status" role="status" hidden></div>
+            <div id="typed" role="status" aria-label="Typed letters"></div>
+            <button
+              type="button"
+              class="talk"
+              data-go="pronounce"
+              id="pronounce"
+              aria-label="Listen to current word"
+              title="Listen to current word (.)"
+            >
+              <i data-icon="sound"></i>
+            </button>
+            <button
+              data-go="clear"
+              class="mini"
+              id="erase"
+              title="Delete one letter (Backspace)"
+              aria-label="Delete one letter"
+            >
+              <i data-icon="erase"></i>
+            </button>
+          </div>
+          <div id="input-help">
+            <button data-go="hint" id="hint"><i data-icon="bulb"></i>Reveal word <kbd>?</kbd></button>
+            <span id="key-guide">Accents optional</span>
+          </div>
+        </div>
+      </section>
+      <div id="shade" hidden>
+        <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div class="dialog-head">
+            <h2 id="dialog-title"></h2>
+            <button data-go="close" class="round close" aria-label="Close"><i data-icon="x"></i></button>
+          </div>
+          <div id="content"></div>
+          <div id="footer"></div>
+        </section>
+      </div>
+    </main>
+    <div id="startup" role="status">
+      <noscript>Enable JavaScript to play Fables en fuite.</noscript>
+      <span>Loading game…</span>
+    </div>
+    <script src="words.js"></script>
+    <script src="audio.js"></script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
