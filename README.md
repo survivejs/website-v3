@@ -132,3 +132,10 @@ Keep these pages out of navigation, Pagefind and the sitemap. Anyone with
 the URL can play. The robots directives discourage indexing and provide no
 access control. The local Three.js 0.160.1 module and Lilita One and Nunito
 fonts have their licenses in `assets/games/vendor/`.
+
+The site build writes the games' CSS, modules, scripts, fonts and illustrations
+to `build/games/static/` with the first 16 hex digits of SHA-256 in each
+filename. Each hash includes the rewritten paths of its dependencies.
+Use quoted file paths and explicit relative imports in the games, including
+for lazy modules and images used by scripts. Only hashed assets receive the
+one-year immutable cache policy. The HTML pages keep their shareable URLs.

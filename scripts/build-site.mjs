@@ -1,5 +1,6 @@
 import { buildNode } from "gustwind";
 import { asNodePluginDefinitions } from "../site/gustwind.config.mjs";
+import { versionGameAssets } from "./version-game-assets.mjs";
 
 const outputDirectory = "./build";
 
@@ -11,3 +12,5 @@ await buildNode({
   incremental: !process.argv.includes("--no-incremental"),
   cacheFrom: outputDirectory,
 });
+
+versionGameAssets("./assets/games", `${outputDirectory}/games`);
