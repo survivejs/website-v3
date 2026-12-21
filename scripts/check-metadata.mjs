@@ -33,6 +33,16 @@ for (const file of files.filter(
     assert.ok(metas[field]?.trim(), `${file}: missing ${field}`);
   }
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.doesNotMatch(
+    metas.description,
+    /&(?:amp;)?lt;span class=/,
+    `${file}: escaped link decoration in description`
+  );
+  assert.doesNotMatch(
+    html,
+    /<a [^>]*href="#[^"]+"[^>]*>[^<]*&amp;lt;/,
+    `${file}: double-escaped heading in table of contents`
+  );
   const expectedPath =
     file === "index.html" ? "/" : `/${file.replace(/index\.html$/, "")}`;
   assert.equal(

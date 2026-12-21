@@ -16,17 +16,8 @@ const init: GlobalUtilities["init"] = function init(
     return url.startsWith(href);
   }
 
-  function getLinkSuffix(url: string, children: string) {
-    if (!url) {
-      return;
-    }
-
-    if (url.startsWith("http")) {
-      return children +
-        `<span class="inline-block -mt-1 ml-0.5 text-xs align-text-top">↗</span>`;
-    }
-
-    return children;
+  function isExternal(url?: string) {
+    return url?.startsWith("http");
   }
 
   function validateUrl(url: string) {
@@ -71,7 +62,7 @@ const init: GlobalUtilities["init"] = function init(
     */
   }
 
-  return { getLinkSuffix, isActive, validateUrl };
+  return { isExternal, isActive, validateUrl };
 };
 
 function resolveUrl(root: string, fragment: string) {

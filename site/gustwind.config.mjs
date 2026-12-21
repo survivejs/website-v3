@@ -49,7 +49,14 @@ function asNodePluginDefinitions() {
         globalUtilitiesPath: "./site/globalUtilities.ts",
       },
     },
-    ...copyTargets.map((options) => ({ module: copyPlugin, options })),
+    // Give each destination a stable plugin name on both Gustwind 0.x and 1.x.
+    ...copyTargets.map((options) => ({
+      module: {
+        ...copyPlugin,
+        meta: { ...copyPlugin.meta, name: `copy:${options.outputPath}` },
+      },
+      options,
+    })),
     {
       module: scriptPlugin,
       options: {

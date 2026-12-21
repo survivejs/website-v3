@@ -3,5 +3,10 @@
   &class="(concat underline ' ' text-muted ' ' hover:text-primary ' ' (get props class ' ') ' ' (pick (isActive (get props href) (get context url)) font-semibold))"
   &title="(get props title)"
   &href="(validateUrl (get props href))"
-  &children="(getLinkSuffix (get props href) (get props children))"
-/>
+  &children="(get props children)"
+>
+  <span
+    &visibleIf="(isExternal (get props href))"
+    class="inline-block -mt-1 ml-0.5 text-xs align-text-top"
+  >↗</span>
+</a>
