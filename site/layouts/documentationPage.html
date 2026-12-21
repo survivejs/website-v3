@@ -15,7 +15,7 @@
         </div>
         <div
           class="prose lg:prose-xl"
-          &children="(get context document.content)"
+          &children="(raw (get context document.content))"
         ></div>
       </article>
       <section class="flex flex-col gap-8 print:hidden">
