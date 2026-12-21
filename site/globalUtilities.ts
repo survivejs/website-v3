@@ -60,6 +60,7 @@ function init() {
   // Add your global page utilities here.
   // Alternatively they can be defined per component.
   return {
+    jsonString: (value: string) => JSON.stringify(value),
     dateToString,
     escapeAttribute,
     getDate,

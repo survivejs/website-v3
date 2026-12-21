@@ -3,6 +3,10 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 
 const files = await readdir("build", { recursive: true });
+for (const file of ["atom.xml", "research/rss.xml", "research/advisory.xml", "research/papers.xml"]) {
+  const xml = await readFile(path.join("build", file), "utf8");
+  assert.match(xml, /^<\?xml[^>]+>\s*<(feed|rss)\s/, `${file}: expected XML markup`);
+}
 const titles = new Set();
 const canonicalUrls = new Set();
 let count = 0;
@@ -10,6 +14,7 @@ for (const file of files.filter(
   (f) => f.endsWith(".html") && !f.startsWith("google")
 )) {
   const html = await readFile(path.join("build", file), "utf8");
+  assert.doesNotMatch(html, /&amp;nbsp;<\/span>|x-intersect="[^"]*&amp;quot;|href="[^"]*&amp;amp;/, `${file}: double-escaped markup`);
   const head = html.split("</head>")[0];
   const title = head.match(/<title>(.*?)<\/title>/s)?.[1];
   assert.ok(title?.trim(), `${file}: missing title`);

@@ -1,6 +1,7 @@
 import { imageSource } from "../utilities/imageSource.ts";
 import { defineHastPlugin, defineMdastPlugin, markdownToHtml } from "satteri";
 import { toHtml } from "hast-util-to-html";
+import { raw } from "gustwind/htmlisp";
 import type { Element, Root } from "hast";
 import type { DataSourcesApi } from "gustwind";
 import { highlight } from "./utilities/highlight.ts";
@@ -186,9 +187,8 @@ function createSurviveJsHastPlugin({
           ctx.replaceNode(node, {
             type: "raw",
             value: renderSync({
-              htmlInput: `<SiteLink href="${escapeAttribute(
-                chapterHref
-              )}">${children}</SiteLink>`,
+              htmlInput: `<SiteLink &href="(get context href)" &children="(get context children)" />`,
+              context: { href: chapterHref, children: raw(children) },
             }),
           });
         },
@@ -211,9 +211,8 @@ function createSurviveJsHastPlugin({
           ctx.replaceNode(node, {
             type: "raw",
             value: renderSync({
-              htmlInput: `<SiteLink href="${escapeAttribute(href)}" title="${escapeAttribute(
-                title || ""
-              )}">${children}</SiteLink>`,
+              htmlInput: `<SiteLink &href="(get context href)" &title="(get context title)" &children="(get context children)" />`,
+              context: { href, title: title || undefined, children: raw(children) },
             }),
           });
         },

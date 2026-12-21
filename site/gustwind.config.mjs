@@ -1,12 +1,7 @@
-import { plugin as configRouterPlugin } from "gustwind/routers/config-router";
-import { plugin as copyPlugin } from "gustwind/plugins/copy";
-import { plugin as htmlispRendererPlugin } from "gustwind/plugins/htmlisp-renderer";
-import { plugin as metaPlugin } from "gustwind/plugins/meta";
-import { plugin as pagefindPlugin } from "gustwind/plugins/pagefind";
-import { plugin as scriptPlugin } from "gustwind/plugins/script";
-import { plugin as sitemapPlugin } from "gustwind/plugins/sitemap";
-import { plugin as statsPlugin } from "gustwind/plugins/stats";
-import { plugin as tailwindPlugin } from "gustwind/plugins/tailwind";
+import { fileURLToPath } from "node:url";
+
+// File-backed plugins let Gustwind fingerprint the configuration for rebuilds.
+const pluginPath = (name) => fileURLToPath(import.meta.resolve(`gustwind/${name}`));
 
 const componentPaths = [
   { path: "./site/components" },
@@ -32,33 +27,26 @@ const copyTargets = [
 function asNodePluginDefinitions() {
   return [
     {
-      module: configRouterPlugin,
+      path: pluginPath("routers/config-router"),
       options: {
         dataSourcesPath: "./site/dataSources.ts",
         routesPath: "./site/routes.json",
       },
     },
     {
-      module: metaPlugin,
+      path: pluginPath("plugins/meta"),
       options: { inputPath: "./site/meta.json" },
     },
     {
-      module: htmlispRendererPlugin,
+      path: pluginPath("plugins/htmlisp-renderer"),
       options: {
         components: componentPaths,
         globalUtilitiesPath: "./site/globalUtilities.ts",
       },
     },
-    // Give each destination a stable plugin name on both Gustwind 0.x and 1.x.
-    ...copyTargets.map((options) => ({
-      module: {
-        ...copyPlugin,
-        meta: { ...copyPlugin.meta, name: `copy:${options.outputPath}` },
-      },
-      options,
-    })),
+    { path: pluginPath("plugins/copy"), options: { targets: copyTargets } },
     {
-      module: scriptPlugin,
+      path: pluginPath("plugins/script"),
       options: {
         scripts: [
           {
@@ -70,15 +58,15 @@ function asNodePluginDefinitions() {
       },
     },
     {
-      module: tailwindPlugin,
+      path: pluginPath("plugins/tailwind"),
       options: {
         cssPath: "./site/styles.css",
         setupPath: "./tailwind.config.mjs",
       },
     },
-    { module: pagefindPlugin, options: {} },
+    { path: pluginPath("plugins/pagefind"), options: {} },
     {
-      module: sitemapPlugin,
+      path: pluginPath("plugins/sitemap"),
       options: {
         excludeNoindex: true,
         exclude: [
@@ -90,7 +78,7 @@ function asNodePluginDefinitions() {
         ],
       },
     },
-    { module: statsPlugin, options: {} },
+    { path: pluginPath("plugins/stats"), options: {} },
   ];
 }
 

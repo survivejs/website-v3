@@ -11,6 +11,6 @@
     class="bg-[var(--editorial-teal)] inline-block h-1 absolute top-0 z-50"
     x-attr
     @style="'width:' + state.scrollRatio * 100 + '%;'"
-    >&nbsp;</span
-  >
+    &children="(raw '&nbsp;')"
+  ></span>
 </div>
