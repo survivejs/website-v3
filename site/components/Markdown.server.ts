@@ -7,7 +7,10 @@ function init({ load, render, renderSync }: DataSourcesApi) {
 
   return {
     processMarkdown: async (input: string) =>
-      (await markdown({ input: unwrapRawHtml(input) })).content,
+      (await markdown({
+        // Restore punctuation for Markdown's smart quote transformation.
+        input: unwrapRawHtml(input).replaceAll("&#39;", "'").replaceAll("&quot;", '"'),
+      })).content,
   };
 }
 

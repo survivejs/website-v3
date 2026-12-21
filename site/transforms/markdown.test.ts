@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { DataSourcesApi } from "gustwind";
+import { unwrapRawHtml } from "gustwind/htmlisp";
 import getMarkdown from "./markdown.ts";
 
 function createMarkdown() {
@@ -8,7 +9,12 @@ function createMarkdown() {
     load: {
       textFileSync: () => "const answer = 42;\n",
     },
-    renderSync: ({ htmlInput }: { htmlInput: string }) => htmlInput,
+    renderSync: ({ htmlInput, context: props }: Parameters<DataSourcesApi["renderSync"]>[0]) => {
+      assert.match(htmlInput || "", /^<SiteLink /);
+      assert.ok(props);
+      const title = props.title === undefined ? "" : ` title="${props.title}"`;
+      return `<SiteLink href="${props.href}"${title}>${unwrapRawHtml(props.children)}</SiteLink>`;
+    },
   } as unknown as DataSourcesApi);
 }
 
@@ -71,7 +77,7 @@ test("keeps chapter references and formatted links inline", () => {
   );
   assert.match(
     result.content,
-    /<SiteLink href="https:\/\/example\.com" title=""><code>code<\/code><\/SiteLink>/
+    /<SiteLink href="https:\/\/example\.com"><code>code<\/code><\/SiteLink>/
   );
   assert.doesNotMatch(result.content, /<p><SiteLink[^>]*>Automation/);
 });
