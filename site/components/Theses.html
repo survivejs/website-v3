@@ -1,5 +1,9 @@
 <noop &foreach="(get context theses)">
-  <details class="thesis-entry research-entry" &data-degree="(get props degree)">
+  <details
+    class="thesis-entry research-entry scroll-mt-16"
+    &id="(get props anchor)"
+    &data-degree="(get props degree)"
+  >
     <summary
       class="cursor-pointer py-4 px-2 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-primary"
     >
@@ -8,6 +12,7 @@
         &href="(get props website)"
         &children="(get props title)"
       />
+      <HeadingPermalink &anchor="(get props anchor)" &title="(get props title)" />
       <span
         class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"
       >

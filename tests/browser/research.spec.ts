@@ -24,7 +24,7 @@ test("research feeds offer all updates or just papers or advised theses", async 
       })
     );
   const papers = await listedItems("#paper-results summary a");
-  const theses = await listedItems("#thesis-results summary a");
+  const theses = await listedItems('#thesis-results summary a[href^="https:"]');
   expect(papers.length).toBeGreaterThan(0);
   expect(theses.length).toBeGreaterThan(0);
 
@@ -176,6 +176,30 @@ test("related papers link to distinct local studies on the same topic on mobile"
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     /Apple chips/
   );
+});
+
+test("thesis permalinks reveal the abstract and preserve PDF links", async ({ page }) => {
+  await page.goto("/research/");
+  const entries = page.locator(".thesis-entry");
+  for (const entry of await entries.all()) {
+    const id = await entry.getAttribute("id");
+    expect(id).toMatch(/^thesis-[a-z0-9-]+$/);
+    await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+    await expect(entry.getByRole("link", { name: /^Link to / })).toHaveAttribute(
+      "href", `#${id}`
+    );
+  }
+
+  const entry = entries.filter({ hasText: "Joar Svanberg" });
+  const url = "/research/#thesis-defining-cognitive-complexity-in-software-engineering-a-literature-review";
+  await entry.getByRole("link", { name: /^Link to / }).click();
+  await expect(page).toHaveURL(url);
+  await expect(entry.locator("p").first()).toBeVisible();
+  await page.goto("about:blank");
+  await page.goto(url);
+  await expect(entry.locator("summary")).toBeInViewport();
+  await expect(entry.locator("p").first()).toBeVisible();
+  await expect(entry.locator("summary a").first()).toHaveAttribute("href", /^https:/);
 });
 
 test("research headings have shareable permalinks", async ({ page }) => {

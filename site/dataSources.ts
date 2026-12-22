@@ -126,8 +126,15 @@ The book content was developed during many years with the help of the community 
     };
   }
 
-  function getTheses() {
-    return load.json({ path: "./pages/theses.json", type: "theses" });
+  async function getTheses() {
+    const theses = await load.json<{ title: string }[]>({
+      path: "./pages/theses.json",
+      type: "theses",
+    });
+    return theses.map((thesis) => ({
+      ...thesis,
+      anchor: `thesis-${thesis.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`,
+    }));
   }
 
   async function indexPapers(directory: string) {

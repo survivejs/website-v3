@@ -90,5 +90,19 @@
     });
     filter();
     form.hidden = false;
+
+    if (results.id === "thesis-results") {
+      function revealThesis() {
+        const thesis = entries.find(
+          ({ element }) => element.id === location.hash.slice(1)
+        )?.element;
+        if (!thesis) return;
+        if (thesis.hidden) form.reset();
+        thesis.open = true;
+        thesis.scrollIntoView();
+      }
+      window.addEventListener("hashchange", revealThesis);
+      revealThesis();
+    }
   }
 </script>
