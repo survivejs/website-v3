@@ -1,5 +1,15 @@
 [
   {
+    "degree": "BSc",
+    "title": "Defining Cognitive Complexity in Software Engineering: A Literature Review",
+    "author": "Joar Svanberg",
+    "year": 2026,
+    "topic": "Software engineering",
+    "websiteLabel": "Read about cognitive complexity",
+    "website": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/4f873d7d-ce5b-49a3-9432-18e2c16a48e0/content",
+    "abstract": "Code comprehension is an essential part of software development, as developers continuously need to understand, maintain and evolve existing software. Understanding the mental effort behind code comprehension is important for assessing software understandability and identifying the factors that make source code difficult to understand. Cognitive complexity lacks a universally accepted definition in software engineering, and existing approaches often focus on measurable characteristics of source code instead of the cognitive effort experienced by developers.\n\nThis thesis examines what constitutes cognitive complexity in software engineering through a literature review. Research on Cognitive Load Theory, code comprehension, mental models of programmers and software complexity metrics is reviewed and synthesized to create a broader conceptual understanding of cognitive complexity.\n\nThe findings suggest that cognitive complexity can be understood as the mental effort required by a developer to understand and reason about source code and the codebase in which it exists. This effort is influenced by several interacting factors, such as the characteristics and presentation of source code, relationship between components, the prior knowledge and experience of the developer and the context in which the code is examined. As a result, cognitive complexity cannot be accurately represented by a single source code metric, and should instead be considered a multifaceted concept involving both the implementation and the developer interpreting it."
+  },
+  {
     "degree": "MSc",
     "title": "Interaction Design and User Experience of Mobile Photo-to-3D Generation — A User-Centred Evaluation of a HarmonyOS Prototype",
     "author": "Aerman Huofuer",
