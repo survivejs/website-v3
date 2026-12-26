@@ -163,6 +163,73 @@ one stays at the top. Link to a specific version using the edition’s `#trends`
 anchor. Do not copy private notes into the repository or PR description.
 Run `node --test site/utilities/shortlist.test.ts` before sending a change.
 
+#### The shared bibliography
+
+The dated files own the reading notes. Keep the original URL stable. The
+build derives one ID per work from its arXiv identifier, DOI or source URL.
+The ID survives a change in position within an edition. Check the
+[archive JSON](https://survivejs.com/research/shortlist/archive.json) for
+existing IDs, links, related readings and citations. To get an ID for a
+new source, run this from the repository root with its URL.
+
+```sh
+node --input-type=module -e 'import {readingId} from "./site/utilities/bibliography.ts"; console.log(readingId(process.argv[1]))' https://arxiv.org/abs/2609.19125
+```
+
+Readings have permanent pages under `readings/`. The [bibliography](https://survivejs.com/research/shortlist/readings/)
+links to the five topic feeds. Individual readings, topics, editions, threads,
+exercises and reviews have BibTeX and RIS downloads. In the archive, filter
+the readings and choose a format to export just the matches. ScholarMark
+resolves the reference links, validates BibTeX in tests and supplies author
+names for RIS. Some archived bylines are abbreviated. Check the original
+source before using an export in a publication.
+
+#### Friday editorial work
+
+Review the four arrays in `pages/shortlist-library/` alongside each new
+edition. Only edit a collection when the evidence warrants a change.
+Use a single paragraph with inline references such as
+`[the Affora control study][arxiv-2609.19125]` in the fields described
+below. ScholarMark links the text directly to the source. Keep all other
+fields plain. Preserve slugs so that links from earlier editions still work.
+
+- **threads.json** follows one question across weeks. Revise `summary` and
+  `limits` as new evidence changes the answer. Append one dated `history`
+  entry per relevant edition in chronological order. Each `text` cites
+  work already available that Friday. Keep a proposed `question`, `method`
+  and `scope` alongside it. Each `lesson.task` pairs at least two readings.
+  Give students something to try and a way to check their reasoning in
+  `lesson.discussion`. These entries also supply the research questions and
+  teaching collections.
+- **connections.json** links a newer reading (`from`) with an earlier one
+  (`to`). Choose `Extends`, `Qualifies`, `Contrasts with` or `Supports` and
+  justify that comparison in `note`. The site adds the reverse link.
+  Other suggestions name a shared discussion or topic.
+- **reviews.json** covers each calendar quarter through its last Friday.
+  On that Friday, add the quarter's review once. On a delayed run, check
+  the preceding quarter for a missing review. Use `YYYY-qN` as the slug
+  and the last covered Friday as `through`. Compare evidence across weeks
+  in two or more sections. Each section's `text` cites at least two studies.
+  State the actual coverage dates and explain gaps in the selected material.
+  Preserve earlier reviews.
+- **publications.json** records later versions without changing old notes.
+  Run `npm run --silent shortlist:check-publications` and inspect the
+  JSON report. It checks arXiv in batches and exits nonzero when coverage
+  is incomplete. Treat comments, DOIs and version numbers as leads. Check
+  the publisher and proceedings by title and authors as well. Compare
+  versions and record only verified material changes, acceptances or
+  publications. Supply the original `id`, source `date` (YYYY-MM-DD or
+  YYYY-MM when only the month is known), `status` (`Revision`, `Accepted`,
+  `Published`), `link` to the version or publisher, exact `title` and
+  a short `note` explaining what changed. A preprint DOI alone does not
+  establish peer review.
+
+Run `npm test`, `npm run build`, `npm run check:metadata` and
+`npm run test:browser`. Check the latest reading and its exports, the
+affected topic feed, new inline citations and any updated collection on
+the preview. Keep generated files under `build/` out of the commit.
+
+
 ### Unlisted typing games
 
 Gustwind copies `assets/games/` into the static build. Open `/games/` locally

@@ -6,6 +6,8 @@
 
 - [Home](https://survivejs.com/)
 - [Research](https://survivejs.com/research/)
+- [Friday Research Shortlist](https://survivejs.com/research/shortlist/)
+- [Research threads](https://survivejs.com/research/shortlist/threads/)
 - [Presentations](https://survivejs.com/presentations/)
 - [Open Source](https://survivejs.com/open-source/)
 - [Consulting](https://survivejs.com/consulting/)
@@ -21,6 +23,8 @@
 ## Machine-Readable Resources
 
 - [Sitemap](https://survivejs.com/sitemap.xml)
+- [Shortlist JSON with source links, reading identifiers, citations and related work](https://survivejs.com/research/shortlist/archive.json)
+- [Friday Research Shortlist RSS](https://survivejs.com/research/shortlist/rss.xml)
 - [Research RSS feed (papers and advised theses)](https://survivejs.com/research/rss.xml)
 - [Papers RSS feed](https://survivejs.com/research/papers.xml)
 - [Advised theses RSS feed](https://survivejs.com/research/advisory.xml)

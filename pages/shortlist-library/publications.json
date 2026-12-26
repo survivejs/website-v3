@@ -1,0 +1,146 @@
+[
+  {
+    "id": "arxiv-2612.26760",
+    "date": "2026-12-22",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2612.26760v2",
+    "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+    "note": "Table 9 now compares changes and cancellations on tasks each agent had already completed independently. UI-Venus-2 handled 78 of 145 changes successfully but undid the task correctly in only 25 of 157 cancellation trials."
+  },
+  {
+    "id": "arxiv-2609.14992",
+    "date": "2026-12-19",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2609.14992v2",
+    "title": "MTAC-IFBench: Benchmarking Instruction-Following in Multi-Turn Agentic Coding",
+    "note": "The revised paper separates two kinds of instructions across 11 models. Agents followed new requirements more reliably than changes to earlier ones."
+  },
+  {
+    "id": "arxiv-2611.23142",
+    "date": "2026-12-18",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2611.23142v3",
+    "title": "Mind the Gap: A Deployed Multi-Agent System for Documentation Maintenance",
+    "note": "Judges still preferred the later answer on 71.4% of 35 tickets. The authors clarify that the agent also had the full ticket history 8 to 15 weeks later. The comparison cannot isolate the effect of the documentation fixes."
+  },
+  {
+    "id": "arxiv-2610.36589",
+    "date": "2026-12-11",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2610.36589v2",
+    "title": "InfraDev: Can Coding Agents Develop AI Infrastructure, and How Can We Tell?",
+    "note": "The authors restricted hidden checks to requirements in the prompt. Of the runs that passed every official test, 22.8% failed those checks, down from 32% in the first version."
+  },
+  {
+    "id": "arxiv-2610.01618",
+    "date": "2026-12-01",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2610.01618v2",
+    "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation",
+    "note": "The revised analysis asks how often a repeat run changes whether the agent finishes. That happened in 42% of configurations. On these four tasks, the authors needed about five runs per configuration for a reliable comparison."
+  },
+  {
+    "id": "arxiv-2610.32891",
+    "date": "2026-11-30",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2610.32891v2",
+    "title": "Green Code or Costly Code? Evaluating the Energy Costs of Iterative LLM-Based Code Optimizations",
+    "note": "The count of configurations whose code used more energy than the human reference fell from 42 to 38 out of 44. For the six that saved energy, the authors now estimate a median of about 200,000 runs per problem to recover the energy spent on optimization."
+  },
+  {
+    "id": "arxiv-2610.20673",
+    "date": "2026-11-23",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2610.20673v2",
+    "title": "HPCAgent-Bench: A Framework for Sound Benchmarking of Code-Optimizing Agents, Harnesses, and Skills",
+    "note": "The benchmark grew from 689 to 722 routines. Tools or skills changed speed significantly in six of 48 comparisons in the revised study, up from two of 40 in the original."
+  },
+  {
+    "id": "arxiv-2609.19140",
+    "date": "2026-11-14",
+    "status": "Published",
+    "link": "https://doi.org/10.1145/3847352.3848111",
+    "title": "AgentLSD: Evaluating AI Security Agents Under Adversarial Task Contamination",
+    "note": "ACM published the study in the proceedings of the 19th Workshop on Artificial Intelligence and Security, pages 327–338."
+  },
+  {
+    "id": "arxiv-2609.27461",
+    "date": "2026-11-09",
+    "status": "Published",
+    "link": "https://doi.org/10.1145/3767308.3835234",
+    "title": "Invisible in Space, Visible in Time: Motion Vision CAPTCHA against GUI Agents",
+    "note": "ACM published the study in the proceedings of the 34th International Conference on Multimedia, pages 15118–15127."
+  },
+  {
+    "id": "arxiv-2608.11965",
+    "date": "2026-11-03",
+    "status": "Published",
+    "link": "https://doi.org/10.1007/s10664-026-10955-8",
+    "title": "Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report",
+    "note": "Empirical Software Engineering published the study online in November 2026. Its citation lists volume 32, article 72, in the 2027 issue."
+  },
+  {
+    "id": "arxiv-2609.01271",
+    "date": "2026-10-27",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2609.01271v2",
+    "title": "Choosing Coding-Agent Benchmarks for Practice: Lessons from Task Demands and Agent Behaviour",
+    "note": "The authors retitled the study and describe how to compare a team’s past changes with 2,487 benchmark tasks. Even for resolved tasks, patch size relative to the reference varied with the model and benchmark."
+  },
+  {
+    "id": "arxiv-2608.25241",
+    "date": "2026-10-07",
+    "status": "Published",
+    "link": "https://doi.org/10.1145/3832783.3837546",
+    "title": "A Few Pages of Markdown: Committed AI Configuration and Lower Quality Cost after Coding-Agent Adoption",
+    "note": "ACM published the study in the proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering, pages 3176–3187."
+  },
+  {
+    "id": "arxiv-2609.24972",
+    "date": "2026-10-04",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2609.24972v3",
+    "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+    "note": "The revised abstract lowers the largest gain on familiar tasks from 14.1 to 6.0 points. It gives 4.3 points as the largest gain on unfamiliar benchmarks, although Table 6 still lists 4.7 for JobBench."
+  },
+  {
+    "id": "arxiv-2608.26991",
+    "date": "2026-10",
+    "status": "Published",
+    "link": "https://doi.org/10.18653/2026.findings-emnlp.1855",
+    "title": "ASIL: Replacing Screenshot-and-Click with Structured State and Semantic Actions",
+    "note": "The Association for Computational Linguistics published the study in Findings of EMNLP 2026, pages 39611–39629."
+  },
+  {
+    "id": "arxiv-2609.04061",
+    "date": "2026-10",
+    "status": "Published",
+    "link": "https://doi.org/10.18653/2026.emnlp-main.2092",
+    "title": "When Models Edit Too Much: On the Fidelity of Minimal Code Edits",
+    "note": "The paper appeared in the main proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 47646–47667."
+  },
+  {
+    "id": "arxiv-2610.04981",
+    "date": "2026-10",
+    "status": "Published",
+    "link": "https://doi.org/10.18653/2026.findings-emnlp.1860",
+    "title": "TeleGen: Improving LLM-Based Web Application Generation via Runtime Telemetry",
+    "note": "The Association for Computational Linguistics published TeleGen in Findings of EMNLP 2026, pages 39697–39715."
+  },
+  {
+    "id": "arxiv-2609.20812",
+    "date": "2026-09-22",
+    "status": "Revision",
+    "link": "https://arxiv.org/abs/2609.20812v3",
+    "title": "Quantifying Overclaiming Propensity in Frontier LLM Agents",
+    "note": "Appendix G now compares 17 runs across five scenarios, up from four examples of a single task. Each example pairs the agent’s report with a record of what it read. The overall rates of incomplete and misleading reviews stayed the same."
+  },
+  {
+    "id": "arxiv-2609.03861",
+    "date": "2026-09",
+    "status": "Published",
+    "link": "https://doi.org/10.1109/ICSME67971.2026.00067",
+    "title": "No One Left Behind: Cross-Level Analysis for Sustainable Software Engineering",
+    "note": "IEEE published the study in the proceedings of the International Conference on Software Maintenance and Evolution, pages 670–674."
+  }
+]

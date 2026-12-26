@@ -75,6 +75,8 @@ function asNodePluginDefinitions() {
           "/research/papers.xml",
           "/research/advisory.xml",
           "/research/shortlist/rss.xml",
+          ...["agents", "hypermedia", "software-engineering", "energy", "teaching"]
+            .map(topic => `/research/shortlist/topics/${topic}/rss.xml`),
           "/google6292307d9ca2fc8d.html",
         ],
       },

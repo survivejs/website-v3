@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { archiveBody, editions, issuePage as renderIssuePage, trendsBody } from "./utilities/shortlist.ts";
+import { archiveBody, editions, trendsBody } from "./utilities/shortlist.ts";
+import { createLibrary, readCollections } from "./utilities/shortlistLibrary.ts";
+import { libraryPages } from "./utilities/shortlistPages.ts";
 import { createGitHistoryReader } from "./utilities/gitHistory.ts";
 import removeMarkdown from "remove-markdown";
 import getMarkdown from "./transforms/markdown.ts";
@@ -148,18 +150,44 @@ The book content was developed during many years with the help of the community 
     return editions(data);
   }
 
-  async function shortlistStylesheet() {
-    const css = await load.textFile("./assets/shortlist/archive.css");
-    const version = createHash("sha256").update(css).digest("hex").slice(0, 16);
-    return `/shortlist/archive.css?v=${version}`;
+  async function shortlistAsset(name: string) {
+    const file = await load.textFile("./assets/shortlist/" + name);
+    return `/shortlist/${name}?v=${createHash("sha256").update(file).digest("hex").slice(0, 16)}`;
+  }
+
+  // Scope the shared model to this build. The route index contains only small
+  // descriptors, so each reading doesn't inherit every other page's HTML.
+  async function compileShortlist() {
+    const [issues, collections, stylesheet, filterScript] = await Promise.all([
+      indexShortlist(), readCollections(file => load.textFile(file)),
+      shortlistAsset("archive.css"), shortlistAsset("filter.js"),
+    ]);
+    const library = createLibrary(issues, collections);
+    return { library, pages: libraryPages(library), stylesheet, filterScript };
+  }
+  let compiled: ReturnType<typeof compileShortlist> | undefined;
+  const shortlist = () => compiled ??= compileShortlist();
+
+  async function indexShortlistPages() {
+    const { pages, stylesheet } = await shortlist();
+    return [...pages].map(([slug, page]) => ({
+      slug, version: createHash("sha256").update(JSON.stringify(page)).update(stylesheet).digest("hex"),
+    }));
+  }
+
+  async function shortlistPage({ slug }: { slug: string }) {
+    const { pages, stylesheet } = await shortlist();
+    return { ...pages.get(slug), stylesheet };
   }
 
   async function shortlistArchive() {
-    return { body: archiveBody(await indexShortlist()), stylesheet: await shortlistStylesheet() };
+    const { library, stylesheet, filterScript } = await shortlist();
+    return { body: archiveBody(library.issues, library.latest), stylesheet, filterScript };
   }
 
   async function shortlistTrends() {
-    return { body: trendsBody(await indexShortlist()), stylesheet: await shortlistStylesheet() };
+    const { library, stylesheet } = await shortlist();
+    return { body: trendsBody(library.issues), stylesheet };
   }
 
   async function indexPapers(directory: string) {
@@ -446,9 +474,8 @@ The book content was developed during many years with the help of the community 
     indexShortlist,
     shortlistArchive,
     shortlistTrends,
-    async issuePage(issue: Parameters<typeof renderIssuePage>[0]) {
-      return { ...renderIssuePage(issue), stylesheet: await shortlistStylesheet() };
-    },
+    indexShortlistPages,
+    shortlistPage,
     indexTopics,
     processBlogPost,
     processChapter,

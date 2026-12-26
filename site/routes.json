@@ -429,14 +429,15 @@
           "shortlist": { "operation": "shortlistArchive" }
         },
         "expand": {
+          "inheritDataSources": false,
           "matchBy": {
-            "name": "issues",
-            "indexer": { "operation": "indexShortlist" },
+            "name": "shortlistPages",
+            "indexer": { "operation": "indexShortlistPages" },
             "slug": "slug"
           },
           "layout": "shortlistPage",
           "dataSources": {
-            "shortlist": { "operation": "issuePage" }
+            "shortlist": { "operation": "shortlistPage" }
           },
           "context": {
             "meta": {

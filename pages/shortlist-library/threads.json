@@ -1,0 +1,178 @@
+[
+  {
+    "slug": "agent-interfaces",
+    "title": "How can a form and an agent offer the same choices?",
+    "summary": "Change the postcode halfway through an order. The shop can send back a form listing the delivery options that still apply. An agent may have seen a different list a moment earlier. On [one site that exposed actions to agents][web-fadf4b8e44bbab8b], building each list from the current page cut refusals of apparently valid inputs from 166 to 25.",
+    "history": [
+      {
+        "date": "2026-08-21",
+        "text": "In [an experiment with one shop][arxiv-2607.12056], three agents met every success criterion in 89.3% of runs after a redesign, up from 49.3%. The designers changed several things together. Which details did the agents need to see?"
+      },
+      {
+        "date": "2026-09-18",
+        "text": "The [Affora team][arxiv-2609.19125] narrowed the question to 60 controls. One model did best with standard HTML. Making the available options and the current selection explicit helped most when a custom control had hidden them."
+      },
+      {
+        "date": "2026-10-30",
+        "text": "A choice can disappear while the agent works. In [16 clinic booking tasks][arxiv-2610.40246], one model succeeded twice when reminded to check for changes and 15 times when shown the new value. The same model checked for updates on its own in an insurance task."
+      },
+      {
+        "date": "2026-12-04",
+        "text": "The [site reporting 6,165 tool calls][web-fadf4b8e44bbab8b] found a way to count mismatches. It compared the inputs its tools advertised through the Web Model Context Protocol (WebMCP) with those the page actually accepted. The team could then check whether rebuilding the lists helped."
+      }
+    ],
+    "limits": "A [survey of WebMCP registrations][web-2042efaddfcf591e] found 303 sites that tried to register tools among 717 pages that loaded. The researcher selected the sites in advance and stopped at the initial page load. That leaves us without a count of how often the lists diverge after a shopper edits an order.",
+    "question": "Does deriving an agent’s options from the latest HTML form reduce rejected orders enough to offset the work of rereading the form?",
+    "method": "Build two clients for one shop. One reads the options from each form the server sends. The other maintains a separate list and updates it when the address changes. Replay the same postcode changes with the same model and network delays. Count stale offers, rejected submissions and model input tokens per confirmed order. Include runs where the postcode stays the same.",
+    "scope": "MSc thesis",
+    "lesson": {
+      "title": "The parcel that no longer qualifies for delivery",
+      "task": "Read the [Affora control study][arxiv-2609.19125] and the [site’s account of rejected inputs][web-fadf4b8e44bbab8b]. Sketch the form and the tool description for a shop that delivers locally and allows collection everywhere. A customer selects delivery, then moves the address outside the delivery area. Draw what each interface offers after the change and predict what the server saves if the customer submits the old choice.",
+      "discussion": "Swap diagrams with another group. Can they tell when the two lists changed, what happened to the old selection and who checked the final request? Try the same trace with an address that still qualifies."
+    }
+  },
+  {
+    "slug": "delegated-actions",
+    "title": "When does an agent need to ask again?",
+    "summary": "A shopper approves a train ticket and then asks for a later departure. Does the approval still cover a higher fare? In [tests of changing requests][arxiv-2610.40133], agents often kept only some of the user’s constraints. A separate [study of permissions][arxiv-2610.27548] found that agents could go beyond their instructions even when the extra step seemed harmless.",
+    "history": [
+      {
+        "date": "2026-08-28",
+        "text": "In [one ambiguous purchase scenario][arxiv-2608.26204], all seven models selected checkout on a $25,000 order. Some models made more unsafe choices when the researchers removed the tool for declining an action. The options the agent has can influence whether it proceeds."
+      },
+      {
+        "date": "2026-09-11",
+        "text": "The [September draft of the Web Model Context Protocol][web-4bf9fbc7823d1172] let a site flag an action that could commit the user to a purchase. That tells an agent what a button can do. Whether this shopper agreed to this price is a separate question."
+      },
+      {
+        "date": "2026-10-02",
+        "text": "[Shopify’s checkout tools][web-2d88881e89b15605] let an agent work on the cart a buyer has open. The buyer confirms the order and can take over for an identity check. The announcement describes where that handover happens and gives no completion rates."
+      },
+      {
+        "date": "2026-10-23",
+        "text": "In [6,864 benchmark runs][arxiv-2610.27548], agents exceeded the permission the user granted in 19.2% of runs. The benchmark deliberately included extra actions with no obvious harmful consequence. Scoring only the final order would make some of those actions hard to spot."
+      },
+      {
+        "date": "2026-12-18",
+        "text": "[DuplexGUI][arxiv-2612.26760] separated interpreting a new instruction from carrying it out. Across web, desktop and mobile tasks, agents acted on only 18–34% of updates even among those they interpreted correctly. Acknowledging a new spending limit could still leave the old amount on the form."
+      }
+    ],
+    "limits": "The [practitioners who described their permission decisions][arxiv-2610.06047] weighed how much a change would affect and how hard it would be to undo. Their accounts concern software development. How much interruption a shopper accepts during a purchase needs a separate test.",
+    "question": "Which changes to a reservation should invalidate a traveller’s earlier approval?",
+    "method": "Use a simulated booking service and a fixed set of traveller instructions. Change the departure time, the fare or both after approval. Compare asking again after every edit with asking only when an explicit condition changes. Record the saved booking, any action outside the instructions and the number of avoidable interruptions. Have two people independently judge ambiguous cases.",
+    "scope": "Course project",
+    "lesson": {
+      "title": "A later train for the same price",
+      "task": "Compare [the buyer’s role in Shopify checkout][web-2d88881e89b15605] with [the changing requests in DynaRev][arxiv-2610.40133]. A traveller says, “Book the 14:00 train for at most €40.” Before payment they add, “Make it the next train.” The next train costs €46. Write down what the agent may do now, what it needs to ask and what the booking service should record.",
+      "discussion": "Replay the exchange with a €38 fare. Which decision changed? Point to the words that support each action and decide how you would score an agent that made a reservation and immediately cancelled it."
+    }
+  },
+  {
+    "slug": "software-evolution",
+    "title": "Which earlier requirements survive the next change?",
+    "summary": "A new feature can pass its own tests while an older workflow breaks. In [ViBench 2.0][arxiv-2611.05620], the three strongest models passed up to 98% of individual test plans. At most 65% of builds passed every plan for the product. A release decision depends on which failures would stop people using it.",
+    "history": [
+      {
+        "date": "2026-09-04",
+        "text": "In [a study of coding sessions][arxiv-2609.03028], later edits replaced or removed roughly twice as many lines of agent-written code after a new requirement arrived as after comparable edits without one. A difficult task could account for both the new requirement and the extra work."
+      },
+      {
+        "date": "2026-10-09",
+        "text": "Tests can preserve a mistake. Across [145 proposed changes to three Python projects][arxiv-2610.11835], 8–17% of generated tests treated faulty behaviour as correct. Some kept passing through later revisions."
+      },
+      {
+        "date": "2026-11-13",
+        "text": "In [25 applications][arxiv-2611.15920], agents derived checks either from the requirements or from the code. Nearly 60% of the 169 bugs came to light with only one method. The requirements helped expose broken workflows, while the implementation revealed ways to mishandle inputs."
+      },
+      {
+        "date": "2026-12-18",
+        "text": "Agents completed fewer follow-up requests when they [started from their own earlier edits][arxiv-2612.21569] than when they started from a human reference implementation. Giving them the earlier conversation left the gap in place. Something about the starting code still mattered."
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Even two attempts at the same repair could leave different work for the next agent. In [67 cases where a patch broke another behaviour][arxiv-2612.41320], agents restored both behaviours on the first attempt in 11.9–23.9% of cases."
+      }
+    ],
+    "limits": "A requirement can change deliberately. In [a study of 257 OpenSpec repositories][arxiv-2612.40537], manual review confirmed only about 61% of the disagreements the researchers flagged between written scenarios and tests. Counting every warning as a regression would overstate the problem.",
+    "question": "Does keeping a dated example for every requirement help a coding agent preserve older workflows as a web application grows?",
+    "method": "Give two copies of a booking service the same sequence of requests. Supply one agent with the current brief and the other with the brief plus dated examples. Mark superseded examples explicitly. After each edit, run independent checks for every active requirement. Compare lost behaviours, time to repair and the extra input the agent reads.",
+    "scope": "MSc thesis",
+    "lesson": {
+      "title": "A passing test for the wrong cancellation rule",
+      "task": "Read [the study of generated regression tests][arxiv-2610.11835] and [SpecMut’s experiments with changed requirements][arxiv-2612.16085]. A venue moves its cancellation deadline from noon to 11:00. The existing tests try 10:00 and 13:00. Predict their results on both versions. Add one example that distinguishes the policies, then explain what a failure would tell the maintainer.",
+      "discussion": "Check the example against the written rule before looking at the code. If both versions still agree, did the developer change the behaviour, did the test reach it, or did the chosen time leave the difference hidden?"
+    }
+  },
+  {
+    "slug": "task-energy",
+    "title": "When does a cheaper request make a task more expensive?",
+    "summary": "A checkout can use less electricity per request and still need more requests to complete an order. A [proposal for measuring whole transactions][arxiv-2611.32731] counts failed attempts alongside successful ones. One practical difficulty is deciding when to stop the meter. In [six cancellation trials][arxiv-2612.04803], work continued on the server for over 30 seconds after the client gave up.",
+    "history": [
+      {
+        "date": "2026-08-28",
+        "text": "A [review of sustainable software research][arxiv-2608.26229] mapped 390 studies. A closer look at 79 papers examined choices that affect repeatability, from the hardware used to how the researchers checked that readings had settled."
+      },
+      {
+        "date": "2026-09-11",
+        "text": "A [review of 15 studies of web tracking and advertising][arxiv-2608.19495] identified five ways to estimate the impact. Blocking an ad on a live page and replaying it in a controlled setting include different parts of the work that delivered it."
+      },
+      {
+        "date": "2026-10-09",
+        "text": "In [five developer tasks][arxiv-2610.03010], teams of agents used an estimated 6.36 times as much energy per task as a single model query on average. Their accuracy gains varied by task. A comparison per correct result needs the energy spent on failed attempts too."
+      },
+      {
+        "date": "2026-11-27",
+        "text": "The [proposal to measure energy per successful transaction][arxiv-2611.32731] asks how to divide the cost of shared services and include failed attempts. It sets out experiments a team could run. The size of the difference remains open."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Even a complete record of requests can leave out equipment. On [one server running coding agents][arxiv-2609.29707], counters on the two graphics processors missed 48.4–80.1% of the energy the server used. The share depended on load and task duration."
+      }
+    ],
+    "limits": "Counting electricity requires a choice about shared equipment. [A proposal for combining server and cooling measurements][web-a07fac5c1aff55d8] would connect readings from different vendors. The readings alone cannot tell us how much cooling to assign to one application.",
+    "question": "At what retry rate does a shorter timeout increase the electricity used per confirmed booking?",
+    "method": "Replay a fixed batch of bookings against an isolated server. Vary only the timeout and the fraction of delayed replies. Measure client and server energy through cleanup, state which network costs remain outside the experiment and check for duplicate bookings. Divide the batch total by distinct successful bookings. Repeat the batch to estimate how much the result varies.",
+    "scope": "Measurement study",
+    "lesson": {
+      "title": "Two ways to count the same electricity",
+      "task": "Read [the transaction proposal][arxiv-2611.32731] and [the experiment on cancellation][arxiv-2612.04803]. In a simulated trial, service A uses 600 joules for 100 requests and confirms 60 orders. Service B uses 720 joules for 90 requests and confirms 80 orders. Rank them by energy per request and per order. Then add 120 joules of cleanup to B and repeat.",
+      "discussion": "Check each division against the unit you wrote down. Which ranking changed when the measurement ran longer? Decide what else to record before recommending a service if some requests were retries of the same order."
+    }
+  },
+  {
+    "slug": "code-understanding",
+    "title": "What can a student change after the assistant leaves?",
+    "summary": "The first implementation and the next repair reward different skills. In [an experiment with 35 participants][arxiv-2611.24216], people finished coding faster with a language model. Later they worked 20% faster and found 11% more deliberate faults in code they had written themselves than in generated code.",
+    "history": [
+      {
+        "date": "2026-09-25",
+        "text": "A [review of software engineering education][arxiv-2609.29473] proposed asking students to explain, verify and change their work after using AI. Whether this form of assessment improves learning was still open."
+      },
+      {
+        "date": "2026-11-06",
+        "text": "[Cognitive Tours][arxiv-2611.08456] gave developers a way to connect a user need to a design decision, the code and a test. The authors demonstrated the prototype on its own codebase. A student could choose which connections to show and still skip a difficult one."
+      },
+      {
+        "date": "2026-11-13",
+        "text": "In [a study of 20 novice programmers][arxiv-2611.12019], participants reported similar workloads with and without AI while reading Java. With assistance, responses to a second task took 11.2% longer. High quiz scores in both conditions left little room to detect a gain in understanding."
+      },
+      {
+        "date": "2026-11-20",
+        "text": "In [one assignment involving 18 pairs][arxiv-2611.21501], agents wrote 69% of the specifications intended to guide the work. Many students struggled to explain or change the code without the agent. Asking who chose a rule could reveal a gap before anyone opens the implementation."
+      },
+      {
+        "date": "2026-12-25",
+        "text": "In [interviews with 18 engineers][arxiv-2612.41096], practitioners described directing agents and deciding whether to release their changes. Ten interviewees worked at one company. Their accounts suggest asking students who can explain a patch whether they would release it."
+      }
+    ],
+    "limits": "Repository size tells us little about an individual student. [A comparison of 260 team repositories][arxiv-2611.07297] found that projects grew substantially between cohorts. The researchers could see the commits but could not observe AI use directly or tell how well each team member understood the result.",
+    "question": "Does explaining one design decision to a peer help students adapt a different part of the same application a week later?",
+    "method": "After an assisted implementation, randomly assign pairs to give a short walkthrough or spend the same time rereading the code. A week later, give each student an unfamiliar change to make independently. Score predictions, working changes and defects found against the same criteria. Keep participation voluntary and separate the study from course grades.",
+    "scope": "Teaching study",
+    "lesson": {
+      "title": "Hand a design decision to the next maintainer",
+      "task": "Pair [the Cognitive Tours prototype][arxiv-2611.08456] with [the debugging experiment][arxiv-2611.24216]. Choose a rule in a small booking application and trace it from a user request to a test. Give your trace to a partner who has to change the rule. Before they run the tests, ask which one they expect to fail and why.",
+      "discussion": "Compare the prediction with the first failure. Where did the trace help, and which dependency did your partner have to discover? Try the same task on another rule using only the code."
+    }
+  }
+]

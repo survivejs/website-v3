@@ -1,3 +1,4 @@
+import { writeShortlistAssets } from "./build-shortlist-assets.mjs";
 import { buildNode } from "gustwind";
 import { asNodePluginDefinitions } from "../site/gustwind.config.mjs";
 import { versionGameAssets } from "./version-game-assets.mjs";
@@ -14,3 +15,4 @@ await buildNode({
 });
 
 versionGameAssets("./assets/games", `${outputDirectory}/games`);
+await writeShortlistAssets(outputDirectory);

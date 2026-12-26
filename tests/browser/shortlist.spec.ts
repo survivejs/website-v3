@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 const path = "/research/shortlist/";
@@ -92,5 +93,55 @@ test("research trends link studies in context and preserve earlier syntheses wit
   await august.locator(".fr-source").click();
   await expect(page).toHaveURL(path + "2026-08-28/#trends");
   await expect(page.locator("#trends a.fr-source")).toHaveAttribute("href", trends);
+  await page.close();
+});
+
+test("export only the filtered reading and follow its permanent link", async ({ page }) => {
+  await page.route("https://cdn.jsdelivr.net/**", route => route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(path);
+  await expect(page.locator("#content")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await page.getByRole("searchbox", { name: "Search readings" }).fill("Spec Decay in OpenSpec");
+  await expect(page.locator(".fr-week li:visible")).toHaveCount(1);
+  for (const format of ["BibTeX", "RIS"]) {
+    const promise = page.waitForEvent("download");
+    await page.getByRole("button", { name: format }).click();
+    const file = await promise;
+    const content = await readFile(await file.path(), "utf8");
+    expect(content.match(/^(?:@misc\{|TY  - )/gm)).toHaveLength(1);
+    expect(content).toContain("arxiv-2612.40537");
+  }
+  const reading = page.locator(".fr-week li:visible");
+  await reading.locator("summary").click();
+  await reading.getByText("Cite & explore").click();
+  await expect(page).toHaveURL(path + "readings/arxiv-2612-40537/");
+  await expect(page.locator("h1")).toContainText("Spec Decay in OpenSpec");
+  await expect(page.getByRole("link", { name: "RIS", exact: true })).toHaveAttribute("href", /40537\.ris$/);
+});
+
+test("follow a thread by keyboard to its study design and lesson without scripting", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  await page.route("https://cdn.jsdelivr.net/**", route => route.abort());
+  await page.goto(path);
+  const thread = path + "threads/agent-interfaces/";
+  await page.getByRole("link", { name: "Threads", exact: true }).click();
+  await expect(page).toHaveURL(path + "threads/");
+  await page.locator(`.fr-library h2 a[href="${thread}"]`).press("Enter");
+  await expect(page).toHaveURL(thread);
+  await expect(page.locator(".fr-step p a").first()).toHaveAttribute("href", /^https:/);
+  await page.getByText("Study design →").press("Enter");
+  await expect(page).toHaveURL(path + "questions/#agent-interfaces");
+  // Check that the fragment lands below the sticky site navigation.
+  await expect.poll(() => page.locator("#agent-interfaces h2").evaluate(heading => {
+    const box = heading.getBoundingClientRect();
+    const masthead = document.querySelector(".site-masthead")!.getBoundingClientRect();
+    return box.top >= masthead.bottom && box.top < window.innerHeight;
+  })).toBe(true);
+  await page.locator(`#agent-interfaces a[href="${thread}"]`).press("Enter");
+  await expect(page).toHaveURL(thread);
+  await page.getByText("Teaching exercise →").press("Enter");
+  await expect(page).toHaveURL(path + "teaching/#agent-interfaces");
+  await expect(page.locator("#agent-interfaces .fr-prompt")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.close();
 });

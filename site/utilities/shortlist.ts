@@ -1,10 +1,11 @@
+import { readingId } from "./bibliography.ts";
 import { renderTreeSync, toHtml } from "scholarmark";
 import { escapeHtml as esc } from "./metadata.ts";
 
 export const archive = "/research/shortlist/";
 const trendsUrl = archive + "trends/";
-const topics = ["Agents", "Hypermedia", "Software engineering", "Energy", "Teaching"];
-type Reading = {
+export const topics = ["Agents", "Hypermedia", "Software engineering", "Energy", "Teaching"];
+export type Reading = {
   title: string; link: string; authors: string; date: string; type: string;
   topic: string; must: boolean; summary: string; why: string;
 };
@@ -16,22 +17,22 @@ type Issue = {
 };
 type Link = { url: string; date: string };
 type PublishedTrend = Trend & { summaryHtml: string };
-type Edition = Omit<Issue, "trends"> & {
+export type Edition = Omit<Issue, "trends"> & {
   trends?: PublishedTrend[]; url: string; date: string; older?: Link; newer?: Link;
 };
 
-function validDate(value: string) {
+export function validDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value))
     && new Date(value).toISOString().slice(0, 10) === value;
 }
 
-function displayDate(date: string) {
-  return new Date(date).toLocaleDateString("en-GB", {
-    timeZone: "UTC", day: "numeric", month: "long", year: "numeric",
+export function displayDate(date: string) {
+  return new Date(date.length === 7 ? date + "-01" : date).toLocaleDateString("en-GB", {
+    timeZone: "UTC", day: date.length === 7 ? undefined : "numeric", month: "long", year: "numeric",
   });
 }
 
-function fields(data: object, strings: string[], other: string[]) {
+export function fields(data: object, strings: string[], other: string[] = []) {
   const values = data as Record<string, unknown>;
   const keys = new Set([...strings, ...other]);
   return Object.keys(data).every((key) => keys.has(key)) &&
@@ -40,8 +41,7 @@ function fields(data: object, strings: string[], other: string[]) {
 
 // ScholarMark resolves Markdown reference links. Check the sanitized result against
 // the edition's source list before sharing the same paragraph across HTML and RSS.
-function renderTrend(trend: Trend): PublishedTrend {
-  const { summary, sources, title } = trend;
+export function renderParagraph(summary: string, sources: Record<string, string>, title: string) {
   const definitions = Object.entries(sources).map(([key, url]) => `[${key}]: <${url}>`);
   const { tree, diagnostics } = renderTreeSync([summary, "", ...definitions].join("\n"), "");
   const error = diagnostics.find(item => item.severity === "error");
@@ -70,8 +70,14 @@ function renderTrend(trend: Trend): PublishedTrend {
     cited.add(node.properties.href);
     node.properties = { href: node.properties.href, rel: ["external"] };
   }
-  if (cited.size !== urls.length) throw new Error("Missing inline references in " + title);
-  return { ...trend, summaryHtml: toHtml(tree) };
+  return { html: toHtml(tree), links: [...cited] };
+}
+
+function renderTrend(trend: Trend): PublishedTrend {
+  const { summary, sources, title } = trend;
+  const { html, links } = renderParagraph(summary, sources, title);
+  if (links.length !== Object.keys(sources).length) throw new Error("Missing inline references in " + title);
+  return { ...trend, summaryHtml: html };
 }
 
 export function editions(input: Issue[]): Edition[] {
@@ -100,8 +106,9 @@ export function editions(input: Issue[]): Edition[] {
       if (url.protocol !== "https:" || url.username || url.password || /(^|\.)chatgpt\.com$/.test(url.hostname)) {
         throw new Error("Expected a public HTTPS source: " + item.title);
       }
-      if (seen.has(url.href)) throw new Error("Repeated shortlist source: " + item.link);
-      seen.add(url.href);
+      const id = readingId(item.link);
+      if (seen.has(id)) throw new Error("Repeated shortlist source: " + item.link);
+      seen.add(id);
     }
     const trends = issue.trends?.map(trend => {
       const sources = Object.values(trend.sources);
@@ -120,7 +127,27 @@ function notes(item: Reading) {
   return `<p>${esc(item.summary)}</p><p class="fr-why"><b>Why it matters</b> ${esc(item.why)}</p>`;
 }
 
-function reading(item: Reading, index: number, full: boolean) {
+export const readingPath = (id: string) => `${archive}readings/${id.replace(".", "-")}/`;
+export const topicSlug = (topic: string) => topic.toLowerCase().replaceAll(" ", "-");
+export type Updates = ReadonlyMap<string, {status: string; date: string}>;
+
+export function downloads(key: string) {
+  return `<span class="fr-downloads"><a download href="${archive}exports/${key}.bib">BibTeX</a>
+    <a download href="${archive}exports/${key}.ris">RIS</a></span>`;
+}
+
+export function navigation(active: string) {
+  const pages = [["trends", "Trends"], ["threads", "Threads"], ["questions", "Research questions"],
+    ["teaching", "Teaching"], ["reviews", "Quarterly reviews"], ["readings", "Bibliography"], ["updates", "Updates"]];
+  return `<nav class="fr-nav" aria-label="Explore the shortlist">${pages.map(([slug, name]) =>
+    `<a href="${archive}${slug}/"${slug === active ? ' aria-current="location"' : ""}>${name}</a>`).join("\n")}</nav>`;
+}
+
+function reading(item: Reading, index: number, full: boolean, updates?: Updates) {
+  const id = readingId(item.link);
+  const updated = updates?.get(id);
+  const detail = `<a href="${readingPath(id)}">Cite &amp; explore</a>`;
+  const update = updated ? `<a class="fr-update" href="${readingPath(id)}#updates">${esc(updated.status)} · ${displayDate(updated.date)}</a>` : "";
   const title = esc(item.title);
   const badge = item.must ? '<strong class="fr-pick">Must read</strong>' : "";
   const number = String(index + 1).padStart(2, "0");
@@ -129,24 +156,24 @@ function reading(item: Reading, index: number, full: boolean) {
   const by = `<span class="fr-by">${esc(item.authors)} · <time datetime="${item.date}">${displayDate(item.date)}</time></span>`;
   const note = notes(item);
   const content = full
-    ? `${meta}<h2>${source}</h2>${by}${note}`
+    ? `${meta}<h2>${source}</h2>${by}${note}<div class="fr-actions">${detail}${update}</div>`
     : `<details><summary>${meta}<span class="fr-name">${title}</span>${by}</summary>
-        ${note}<a class="fr-source" href="${esc(item.link)}" rel="external">Read the source <span aria-hidden="true">↗</span></a></details>`;
-  return `<li data-topic="${esc(item.topic)}" data-pick="${item.must}" ${full ? `id="reading-${index + 1}"` : ""}>
+        ${note}<div class="fr-actions"><a class="fr-source" href="${esc(item.link)}" rel="external">Read the source <span aria-hidden="true">↗</span></a>${detail}</div></details>${update}`;
+  return `<li data-id="${id}" data-topic="${esc(item.topic)}" data-pick="${item.must}" ${full ? `id="reading-${index + 1}"` : ""}>
     <span class="fr-number" aria-hidden="true">${number}</span><div>${content}</div></li>`;
 }
 
-function list(issue: Edition, full: boolean) {
+function list(issue: Edition, full: boolean, updates?: Updates) {
   if (!issue.items.length) return "";
-  return `<ol>${issue.items.map((item, index) => reading(item, index, full)).join("")}</ol>`;
+  return `<ol>${issue.items.map((item, index) => reading(item, index, full, updates)).join("")}</ol>`;
 }
 
-const rssLink = (label: string) => `<a class="fr-rss" href="${archive}rss.xml">
+export const rssLink = (label: string) => `<a class="fr-rss" href="${archive}rss.xml">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <circle cx="3" cy="13" r="1.7" fill="currentColor"/><path d="M1.5 7A7.5 7.5 0 0 1 9 14.5M1.5 2A12.5 12.5 0 0 1 14 14.5" stroke="currentColor" stroke-width="2"/>
   </svg>${esc(label)}</a>`;
 
-const about = `<p class="fr-about">AI-assisted selection and summaries. Dates refer to the linked publication or preprint. Conference acceptance follows the authors’ reports. Each reading links to the original source.</p>`;
+export const about = `<p class="fr-about">AI-assisted selection and summaries. Dates refer to the linked publication or preprint. Conference acceptance follows the authors’ reports. Each reading links to the original source.</p>`;
 
 const scope = "These comparisons draw on the weekly selections. They cannot tell us how common a practice is across the field.";
 const historyNote = "The August–December 2026 editions draw on the original weekly selections. The month-end syntheses were written in December using sources available by each edition’s date.";
@@ -191,7 +218,7 @@ export function trendsBody(issues: Edition[]) {
       ${themes(issue.trends, issue.slug)}
       <a class="fr-source" href="${issue.url}#trends">View in the ${issue.date} edition →</a>
     </details>`).join("");
-  return `${header}
+  return `${header}${navigation("trends")}
     <div class="fr-columns fr-overview">
       <nav class="fr-contents" aria-label="On this page">
         <p class="fr-date">In this synthesis</p>
@@ -214,7 +241,7 @@ export function trendsBody(issues: Edition[]) {
     </div>${about}`;
 }
 
-export function archiveBody(issues: Edition[]) {
+export function archiveBody(issues: Edition[], updates?: Updates) {
   const count = issues.reduce((sum, issue) => sum + issue.items.length, 0);
   const latest = issues.find(issue => issue.trends?.length);
   return `<div class="fr-top"><a href="/research/">← Research</a>${rssLink("Subscribe via RSS")}</div>
@@ -223,6 +250,7 @@ export function archiveBody(issues: Edition[]) {
       <p>Weekly readings on web agents, hypermedia, AI in software development and the energy cost of the web.
         ${latest ? `<a href="${trendsUrl}">Read the latest synthesis →</a>` : ""}</p>
     </header>
+    ${navigation("")}
     <form class="fr-filters" role="search" aria-label="Filter the reading archive" hidden>
       <label class="fr-search">
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
@@ -231,7 +259,9 @@ export function archiveBody(issues: Edition[]) {
       <select aria-label="Filter by topic" name="topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join("")}</select>
       <label class="fr-only"><input type="checkbox" name="must"> Must reads only</label>
     </form>
-    <div class="fr-status" hidden><span role="status"></span> <button type="reset">Clear filters</button></div>
+    <div class="fr-status" hidden><span role="status"></span>
+      <span class="fr-downloads" hidden><button type="button" value="bib">BibTeX</button><button type="button" value="ris">RIS</button></span>
+      <button type="reset">Clear filters</button></div>
     <div class="fr-columns">
       <nav class="fr-dates" aria-label="Jump to edition">
         <p>Weekly editions</p>
@@ -240,13 +270,13 @@ export function archiveBody(issues: Edition[]) {
       <div>${issues.map((issue,i) => `<section class="fr-week" id="week-${issue.slug}">
           <div class="fr-top"><p class="fr-date">${i ? "" : "Latest · "}<time datetime="${issue.slug}">${issue.date}</time></p>
           <a class="fr-permalink" aria-label="Full edition for ${issue.date}" href="${issue.url}">Full edition →</a></div>
-          <h2>${esc(issue.title)}</h2><p class="fr-intro">${esc(issue.intro)}</p>${synthesis(issue, false)}${list(issue, false)}
+          <h2>${esc(issue.title)}</h2><p class="fr-intro">${esc(issue.intro)}</p>${synthesis(issue, false)}${list(issue, false, updates)}
         </section>`).join("")}</div>
     </div>
     <p class="fr-about">${historyNote}</p>${about}`;
 }
 
-export function issuePage(issue: Edition) {
+export function issuePage(issue: Edition, updates?: Updates) {
   const { date, slug, title, intro, older, newer } = issue;
   const body = `<div class="fr-top"><a href="${archive}#week-${slug}">← Friday Research Shortlist</a>${rssLink("RSS feed")}</div>
     <article class="fr-issue">
@@ -254,7 +284,8 @@ export function issuePage(issue: Edition) {
       <h1>${esc(title)}</h1><p class="fr-intro">${esc(intro)}</p>
       ${issue.trends?.length ? '<a class="fr-source" href="#trends">Read trends across editions ↓</a>'
         : `<a class="fr-source" href="${trendsUrl}">Research trends →</a>`}
-      ${list(issue, true)}${synthesis(issue, true)}
+      ${issue.items.length ? downloads(slug) : ""}
+      ${list(issue, true, updates)}${synthesis(issue, true)}
       <nav class="fr-top" aria-label="Adjacent editions">
         ${older ? `<a href="${older.url}">← ${older.date}</a>` : ""}
         ${newer ? `<a href="${newer.url}">${newer.date} →</a>` : ""}
@@ -263,30 +294,34 @@ export function issuePage(issue: Edition) {
   return { title: `${title} · Friday Research Shortlist · ${date}`, description: intro, body };
 }
 
-export function feed(issues: Edition[], origin: string) {
+export function feed(issues: Edition[], origin: string, topic?: string) {
   const home = esc(new URL(archive, origin).href);
-  const entries = issues.map(issue => {
+  const selected = topic ? issues.map(issue => ({
+    ...issue, items: issue.items.filter(item => item.topic === topic),
+  })).filter(issue => issue.items.length) : issues;
+  const self = topic ? home + "topics/" + topicSlug(topic) + "/rss.xml" : home + "rss.xml";
+  const entries = selected.map(issue => {
     const link = esc(new URL(issue.url, origin).href);
     const readings = issue.items.map(item => `<li>
       <h2><a href="${esc(item.link)}">${esc(item.title)}</a></h2>
       <p>${item.must ? "<strong>Must read</strong> · " : ""}${esc(item.topic)} · ${esc(item.type)}</p>
       <p>${esc(item.authors)} · ${displayDate(item.date)}</p>
       ${notes(item)}</li>`).join("");
-    const trends = issue.trends?.length
+    const trends = !topic && issue.trends?.length
       ? `<h2><a href="${link}#trends">Trends across editions</a></h2>${trendContent(issue.trends)}
         <p><a href="${home}trends/">All research trends</a></p>`
       : "";
     // Escape the reading text for HTML first, then the whole HTML fragment for XML.
-    const html = `<p>${esc(issue.intro)}</p>${readings ? `<ol>${readings}</ol>` : ""}${trends}${about}`;
-    return `<item><title>${esc(issue.title)} · ${issue.date}</title>
+    const html = `<p>${topic ? esc(topic) + " · " + issue.date : esc(issue.intro)}</p>${readings ? `<ol>${readings}</ol>` : ""}${trends}${about}`;
+    return `<item><title>${esc(topic ? issue.items[0].title : issue.title)} · ${issue.date}</title>
       <link>${link}</link><guid isPermaLink="true">${link}</guid>
       <pubDate>${new Date(issue.slug).toUTCString()}</pubDate>
       <description>${esc(html)}</description></item>`;
   });
   return `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-  <title>Friday Research Shortlist · SurviveJS</title><link>${home}</link>
-  <atom:link href="${home}rss.xml" rel="self" type="application/rss+xml"/>
+  <title>Friday Research Shortlist · ${topic ? esc(topic) + " · " : ""}SurviveJS</title><link>${home}</link>
+  <atom:link href="${self}" rel="self" type="application/rss+xml"/>
   <description>Weekly research on web agents, hypermedia, software engineering and energy.</description>
   <language>en</language>
   ${entries.join("\n")}

@@ -6,7 +6,11 @@
       <link rel="stylesheet" &href="(get context shortlist.stylesheet)" />
       <link rel="alternate" type="application/rss+xml"
         href="/research/shortlist/rss.xml" title="Friday Research Shortlist" />
-      <script type="module" src="/shortlist/filter.js"></script>
+      <link rel="alternate" type="application/json" title="Shortlist data"
+        href="/research/shortlist/archive.json" />
+      <noop &visibleIf="(get context shortlist.filterScript)">
+        <script type="module" &src="(get context shortlist.filterScript)"></script>
+      </noop>
     </noop>
     <noop &visibleIf="(get context papers)">
       <link
@@ -57,7 +61,7 @@
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/highlightjs/highlight.js@11.9.0/src/styles/github-dark.min.css"
     /></noscript>
-    <style>
+    <style &visibleIf="(not (get context shortlist))">
       @view-transition {
         navigation: auto;
       }
