@@ -1,0 +1,115 @@
+{
+  "title": "How much of the test suite can we skip?",
+  "intro": "Running a full test suite after each change can be expensive. A smaller sample may estimate the overall score quite well while missing the one regression that matters to a team.",
+  "items": [
+    {
+      "title": "New in Edge for developers – Create better components and make your site agent-ready",
+      "link": "https://blogs.windows.com/msedgedev/2026/09/21/new-in-edge-for-developers-create-better-components-and-make-your-site-agent-ready/",
+      "authors": "Patrick Brosset, Microsoft Edge",
+      "date": "2026-09-21",
+      "type": "Report",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "Microsoft made WebMCP available for testing in Edge. Developers could expose actions from their existing site to a browser agent, then use an extension to run and debug those actions. The announcement concerned one experimental browser implementation.",
+      "why": "Offer the same delivery options through a form and a tool the agent can call. Change the address and check when each interface shows the new options."
+    },
+    {
+      "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+      "link": "https://arxiv.org/abs/2609.24972v2",
+      "authors": "Peng Xia et al.",
+      "date": "2026-09-23",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Repeated practice on the same tasks can reward shortcuts that work only on those tasks. The authors restricted changes to the software around the model and screened out such shortcuts. In the September revision, gains reached 14.1 points on familiar tasks and 4.7 on unfamiliar benchmarks.",
+      "why": "Set aside applications that the agent never sees during development. Which improvements survive when you run the same checks on those applications?"
+    },
+    {
+      "title": "Trajectory-Aware Benchmark Subset Selection for Cost-Efficient Software Engineering Agent Regression Testing",
+      "link": "https://arxiv.org/abs/2609.24928",
+      "authors": "Mahmoud Ayyad et al.",
+      "date": "2026-09-21",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The researchers chose tasks based on the steps agents took in earlier runs. Running 10% of the benchmark kept the median error in the estimated score below 5% and cut spending on model inputs and outputs by about 90%.",
+      "why": "After an update, compare the sample with a full rerun. Look for individual tasks the agent can no longer finish, even if the overall scores agree."
+    },
+    {
+      "title": "CliffCompaction: Cost-Efficient Compaction for Long-Horizon Coding Agents",
+      "link": "https://arxiv.org/abs/2609.26779",
+      "authors": "Trang Nguyen et al.",
+      "date": "2026-09-22",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Each time CliffCompaction shortens a conversation, it returns to the original text to cut or drop passages. That avoids repeatedly summarizing summaries. On Terminal-Bench, costs fell by up to 50% at similar or better performance. The study leaves energy savings unmeasured.",
+      "why": "Put one decision near the start of a long session and make it matter only at the end. Which methods of shortening the history preserve it?"
+    },
+    {
+      "title": "Judgment-Centred Software Engineering Education: A Post-Hype Review and Framework for AI-Augmented Learning",
+      "link": "https://arxiv.org/abs/2609.29473",
+      "authors": "Qusay H. Mahmoud",
+      "date": "2026-09-24",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "Students can finish a project before they understand how it works. This review proposes judging what they can explain, verify, change and take responsibility for after using AI. Whether that approach improves learning in courses remains open.",
+      "why": "After an AI-assisted submission, ask each student to predict a change’s effect, implement it independently and use the test results to explain any surprise."
+    },
+    {
+      "title": "Reimagining research papers as interactive and reliable AI agents",
+      "link": "https://www.nature.com/articles/s41586-026-11044-y",
+      "authors": "Jiacheng Miao et al.",
+      "date": "2026-09-16",
+      "type": "Journal article",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Paper2Agent turns the code and data behind a research article into tools a reader can run. Of 100 computational biology papers, 74 yielded working agents and 593 tools passed automated checks. Missing code, data and dependencies limited coverage.",
+      "why": "Choose a published web benchmark. Which result can you reproduce from its public materials, and what would you need to verify the rest?"
+    },
+    {
+      "title": "Reinforcing Agents with Collective Skills",
+      "link": "https://yifanzhang-pro.github.io/Skill2Env/",
+      "authors": "Binfeng Xu et al.",
+      "date": "2026-09-23",
+      "type": "Report",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "The NVIDIA team converted about 3,400 sets of instructions for agents into 7,971 tasks with tests and criteria for judging how the agent worked. After training, one model gained 4.7 percentage points on Terminal-Bench 2.1. A second evaluation used a private benchmark.",
+      "why": "Turn a project guideline into a repeatable assessment. Decide which parts a script can check and where two reviewers might reasonably disagree."
+    },
+    {
+      "title": "Invisible in Space, Visible in Time: Motion Vision CAPTCHA against GUI Agents",
+      "link": "https://arxiv.org/abs/2609.27461",
+      "authors": "Zeyu Zhang et al.",
+      "date": "2026-09-23",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "In 600 browser challenges, people identified shapes through motion with 99.6% accuracy. The best tested agent reached 16.8%. The authors also tested the shapes without the changing background to isolate what made this particular visual task difficult.",
+      "why": "Find an interface that signals a change through motion. Turn off animations and check whether someone can still tell what changed."
+    }
+  ],
+  "trends": [
+    {
+      "title": "What a custom control hides",
+      "summary": "In August, several changes to a shop helped agents finish more tasks. September’s Affora study narrowed the comparison to individual controls. One model did best with standard HTML, and custom controls benefited most when they exposed previously hidden choices and the current selection. The two studies leave open how much a single control changes the outcome of an entire purchase.",
+      "question": "Replace only the delivery selector in a checkout. Can the agent identify the current choice, change it and confirm the right option on the receipt?",
+      "sources": {
+        "Shop redesign": "https://arxiv.org/abs/2607.12056",
+        "Affora controls": "https://arxiv.org/abs/2609.19125",
+        "WebMCP in Edge": "https://blogs.windows.com/msedgedev/2026/09/21/new-in-edge-for-developers-create-better-components-and-make-your-site-agent-ready/"
+      }
+    },
+    {
+      "title": "A smaller test suite can keep the score and lose a warning",
+      "summary": "A sample of 10% of tasks reproduced overall benchmark scores with a median error below 5% in one study. An earlier study found that 221 of 644 patches passing behavior tests still broke a rule from review. Sampling can estimate the score for the checks a suite contains. It cannot tell us whether the suite asks the right questions.",
+      "question": "Run a sample and the full suite against the same patches, then add checks drawn from reviews. Which failures were lost in sampling and which were invisible to both suites?",
+      "sources": {
+        "Benchmark sampling": "https://arxiv.org/abs/2609.24928",
+        "SWE-Gate": "https://arxiv.org/abs/2609.04167"
+      }
+    }
+  ]
+}

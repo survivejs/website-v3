@@ -1,6 +1,6 @@
 {
-  "title": "What web agents can do at first glance",
-  "intro": "A survey of WebMCP registrations captures just the first page load. What happens when a cart fills, a session expires or a user changes their mind?",
+  "title": "What an agent sees when a page first loads",
+  "intro": "A survey recorded 2,892 attempts to register tools on 303 sites, all on the first page load. What happens to those tools when a shopper adds an item to a cart, signs out or changes their mind?",
   "items": [
     {
       "title": "Implementation experience: what 303 live sites register",
@@ -10,8 +10,8 @@
       "type": "Report",
       "topic": "Hypermedia",
       "must": true,
-      "summary": "Of 717 pages that loaded, 303 attempted to register 2,892 WebMCP tools. Just 22 sites used declarative form annotations. The sample came from repositories and a curated list. The instrument accepted every registration and captured only the first page load, so the counts cannot establish adoption across the web.",
-      "why": "Follow a shopping cart from empty to checkout. At each step, compare the actions exposed through HTML forms and WebMCP with those the server will accept. A single page load misses precisely the state changes that matter for hypermedia."
+      "summary": "Of 717 pages that loaded, 303 tried to register tools through the Web Model Context Protocol (WebMCP). Only 22 sites used annotations on HTML forms. The researcher drew the sample from code repositories and a curated list, then recorded every registration attempt on the initial page load. That leaves adoption across the wider web unknown.",
+      "why": "Follow one cart from empty to checkout. At each step, compare the actions the form offers, the tools the agent can see and the requests the server accepts."
     },
     {
       "title": "Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions",
@@ -21,8 +21,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": true,
-      "summary": "In 257 OpenSpec repositories, 69.8% of the scenario–test pairs flagged for a contradiction still had an unchanged scenario at the cutoff. The detectors were imperfect. After manual review, the authors estimated that 61% of reported test contradictions and 53% of code contradictions were genuine.",
-      "why": "When comparing single-page and hypermedia-driven applications over several changes, retain each version of the requirements and rerun its original tests. Ask a reviewer to distinguish an obsolete requirement from an unintended regression."
+      "summary": "Across 257 OpenSpec repositories, the researchers looked for cases where a written scenario and a test disagreed. In 69.8% of the pairs they flagged, the scenario still stood unchanged at the end of the study. Manual review suggested that only 61% of the flagged disagreements with tests and 53% of those with code were genuine.",
+      "why": "Keep each version of a requirement alongside its tests. When a test starts failing, look at the change that introduced the mismatch. Did the team change its mind or did the software break?"
     },
     {
       "title": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses",
@@ -32,8 +32,8 @@
       "type": "Accepted paper",
       "topic": "Agents",
       "must": true,
-      "summary": "DiffScope checked the effects of actions in 10,000 runs across ten coding-agent harnesses. With one model fixed, rates of actions beyond the task’s authority ranged from 0.2% to 13.8%. The team designed the scenarios to elicit failures, so these rates do not estimate how often incidents occur in practice.",
-      "why": "Keep the harness and permissions fixed when comparing architectures. In a refactoring assignment, grade the requested change and any unintended changes to files or data separately."
+      "summary": "The team ran 10,000 trials with the same model inside ten different harnesses, the programs that give an agent its tools and permissions. Depending on the harness, agents exceeded their authority in 0.2% to 13.8% of runs. The researchers designed these tasks to expose failures, so the rates tell us little about everyday use.",
+      "why": "When comparing two architectures, give the agent the same harness and permissions. Check whether it completed the refactoring and which unrelated files or data it changed along the way."
     },
     {
       "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
@@ -43,8 +43,8 @@
       "type": "Accepted paper",
       "topic": "Software engineering",
       "must": false,
-      "summary": "A repair can fix the requested behavior while breaking something else. Across 67 such intermediate states from 43 SWE-bench issues, agents recovered both behaviors on the first attempt in 11.9–23.9% of cases. Recovery varied even between patches for the same issue.",
-      "why": "Save intermediate patches during refactoring. Comparing how agents recover from two different failed attempts can reveal architectural costs that disappear from final pass rates."
+      "summary": "A patch can fix one behavior and break another. Across 67 such cases from 43 software issues, agents restored both behaviors on the first attempt in 11.9–23.9% of cases. Even two patches for the same issue could lead to different outcomes.",
+      "why": "Save the intermediate patches during a refactoring. Restart from two failed attempts at the same change and compare how much work it takes to keep both behaviors intact."
     },
     {
       "title": "Multiplexer: Shaping Web Agents as Standing Information Needs Evolve",
@@ -54,8 +54,8 @@
       "type": "Accepted paper",
       "topic": "Agents",
       "must": false,
-      "summary": "Multiplexer lets people edit six parts of a monitoring request and preview which items the agent would collect. Twelve participants configured monitors more accurately and efficiently than with prompts alone. The small study tested configuration, leaving long-term reliability open.",
-      "why": "For a web course exercise, have students revise a recurring monitor in prose and through a structured form. Compare missed items and accidental changes to filters the user wanted to preserve."
+      "summary": "Multiplexer lets people edit six parts of a monitoring request and preview what the agent would collect. Twelve participants configured monitors more accurately and efficiently than they did with prompts alone. The study ended before it could show how well the monitors held up over time.",
+      "why": "Change the topic of a weekly reading alert, once in prose and once through a form. Run both against the same set of papers. Which relevant papers did each miss, and which filters changed by accident?"
     },
     {
       "title": "The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding",
@@ -65,8 +65,8 @@
       "type": "Preprint",
       "topic": "Teaching",
       "must": false,
-      "summary": "Ten engineers at one company and eight from other organizations described how delegating implementation changed their work. Their accounts highlight responsibility for directing agents and judging the results. Interviews establish how participants experienced that shift, with no estimate of its prevalence.",
-      "why": "Give a seminar group a patch that passes its tests. Ask who chose the trade-offs, what evidence supports acceptance and who owns the consequences after release."
+      "summary": "Eighteen engineers described how delegating implementation changed their work. They still had to direct the agent and judge whether its changes were ready to release. Ten interviewees worked at the same company, which limits how widely the accounts apply.",
+      "why": "Give a seminar group a patch that passes its tests. Ask the group to identify one design trade-off and decide what evidence would justify releasing the patch."
     },
     {
       "title": "Proposal to endorse Web Sustainability Guidelines (WSG) as a W3C Statement",
@@ -76,46 +76,54 @@
       "type": "Standards",
       "topic": "Energy",
       "must": false,
-      "summary": "After publishing the guidelines as a Group Note on 14 December, W3C proposed endorsing them as a Statement. The proposal marks a change in the standards process. It supplies no new energy measurements.",
-      "why": "Turn a recommendation into a testable claim. Reduce a page’s transfer size and measure client energy per completed task under both warm and cold caches. Report bytes and joules independently."
+      "summary": "The World Wide Web Consortium published its sustainability guidelines as a Group Note on 14 December. It has now proposed endorsing them as a Statement. Endorsement would signal W3C support. How much energy a site saves by following the guidelines still depends on what the site changes.",
+      "why": "Reduce a page’s transfer size and measure the device’s energy use per completed task. Repeat with an empty cache and a warm one. How closely do the changes in bytes and joules track each other?"
     }
   ],
   "trends": [
     {
-      "title": "Web agents need to know when an action stops being valid",
-      "summary": "In early December, a production site cut rejected tool calls from 166 to 25 by deriving allowed values from the page’s current state. A later survey recorded 2,892 attempted tool registrations, but stopped after the first page load. Together they expose a blind spot in the survey. A tool list can look complete even as the actions a person can actually take change throughout a session.",
-      "question": "When an item sells out between adding it to a cart and checking out, how quickly do HTML forms and WebMCP tools withdraw the option to buy it?",
+      "title": "When does a checkout option expire?",
+      "summary": "August’s WebMCP draft allowed a call already in progress to finish after a site withdrew the tool. September’s tests of individual controls showed how much it helped to expose the current selection. In October, the editors separated work on HTML forms from the JavaScript interface. By December one site had cut rejected calls from 166 to 25 by listing only choices the page could still accept. This week’s survey of 303 sites stopped at the first page load, before any of those choices could change.",
+      "question": "Let an item sell out after it enters the cart. When do the HTML form, the agent’s tools and the server each stop accepting the order? What happens to a request already underway?",
       "sources": {
-        "Production WebMCP experiment": "https://github.com/webmachinelearning/webmcp/issues/402",
-        "Proposed W3C charter": "https://www.w3.org/2026/12/proposed-agenticweb-wg.html",
+        "August draft": "https://github.com/webmachinelearning/webmcp/blob/fca7462d703c628f4cf110ddadd51e8e5b52a579/index.bs",
+        "Control study": "https://arxiv.org/abs/2609.19125",
+        "October decision": "https://github.com/webmachinelearning/webmcp/pull/338#issuecomment-6149413745",
+        "Production site experiment": "https://github.com/webmachinelearning/webmcp/issues/402",
         "303-site survey": "https://github.com/webmachinelearning/webmcp/issues/430"
       }
     },
     {
-      "title": "The second change puts the first patch to the test",
-      "summary": "In November, researchers could remove 11% of agent-written code units on one benchmark without breaking its tests, even though most removals changed behavior. December’s work followed agents into their next task. Agents struggled more when they inherited their own changes, and in a separate recovery benchmark even the strongest condition fixed fewer than one in four regressions on the first attempt while retaining the original fix. The studies use different tasks, so they cannot show that extra code caused the failures.",
-      "question": "Which early edits predict later regressions when an agent adds the same features to a single-page app and a hypermedia-driven app?",
+      "title": "The next feature tests the last patch",
+      "summary": "In a September study, later edits replaced or removed roughly twice as much agent-written code when a new requirement arrived. Harder tasks could explain part of that gap. By November, researchers had found edits they could undo without breaking tests, even when behavior changed. December’s agents completed fewer follow-up tasks on their own earlier code than on a human reference version. In a separate study, even the highest first-attempt success rate for preserving the fix while repairing the regression fell below 25%. Which earlier choices made the work harder remains open.",
+      "question": "Give a single-page app and a hypermedia-driven app the same sequence of features. Which earlier requirements fail on the second change, and can you trace each failure to a particular edit?",
       "sources": {
-        "Unneeded edits": "https://arxiv.org/abs/2611.34875",
-        "From Tasks to Projects": "https://arxiv.org/abs/2612.21569",
+        "Changing requirements": "https://arxiv.org/abs/2609.03028",
+        "Multi-feature builds": "https://arxiv.org/abs/2611.05620",
+        "Reversing edits": "https://arxiv.org/abs/2611.34875",
+        "Inherited code": "https://arxiv.org/abs/2612.21569",
         "Regression recovery": "https://arxiv.org/abs/2612.41320"
       }
     },
     {
-      "title": "A cache hit changes where the energy goes",
-      "summary": "Two methods applied to the same November token traces yielded estimates of 10 and 250 kWh. December hardware measurements help explain why a fixed conversion factor is fragile. Caching made prompt processing cheap in one GPU setup, while generating each reply still cost more as history grew. A separate server study found that GPU counters missed 48–80% of system energy in its workloads. Neither study establishes which estimate fits those November sessions.",
-      "question": "At fixed task quality and reply length, how does shortening the conversation history change energy per successful task at the wall socket?",
+      "title": "How much electricity does one successful task take?",
+      "summary": "August’s sustainability guidelines relied in part on expert judgment. October’s experiments counted the electricity spent improving code as well as running it. In November, two ways of counting repeated text put the same coding sessions at 10 and 250 kilowatt-hours. December’s measurements show why that gap is hard to resolve. A cache made reading old text cheap on one setup, but longer histories still made replies more expensive. On another server, graphics processor counters missed 48–80% of total energy use.",
+      "question": "At the same task quality and reply length, how much does shortening the history save at the wall socket per successful task, including retries? Repeat with the cache disabled.",
       "sources": {
-        "Cache accounting": "https://arxiv.org/abs/2611.20873",
-        "Whole-server measurements": "https://arxiv.org/abs/2609.29707v2",
-        "Cached context": "https://arxiv.org/abs/2612.20495"
+        "August guidelines": "https://www.w3.org/TR/2026/DNOTE-wsg-ir-20260818/",
+        "Cost of optimization": "https://arxiv.org/abs/2610.32891v2",
+        "Two estimates": "https://arxiv.org/abs/2611.20873",
+        "Whole-server readings": "https://arxiv.org/abs/2609.29707v2",
+        "Cached history": "https://arxiv.org/abs/2612.20495"
       }
     },
     {
-      "title": "The gap between producing code and explaining it",
-      "summary": "In a course study published in November, agents wrote 69% of specifications. In a separate experiment, participants understood their own code faster than code they generated with a model. A December interview study with engineers add a workplace perspective. People who delegate implementation still have to justify decisions and evaluate results. The student and professional studies used different methods, so the teaching implication remains a hypothesis.",
-      "question": "If students have to explain one design choice and make an unassisted change a week later, which parts of an AI-assisted project can they still defend?",
+      "title": "Can a student still explain the change a week later?",
+      "summary": "In August, practitioners described moving routine checks out of human review. A September teaching proposal asked what students could still explain and change. In one November assignment agents wrote 69% of specifications. In a separate experiment, participants finished coding faster with assistance but later found more faults in code they had written themselves. December’s interviews with engineers add a workplace reason to test understanding. Someone still has to defend the decision to release a change.",
+      "question": "Ask students to trace a requirement to a test and predict the effect of a change. A week later, can they make the change unaided, and where does the result differ from their prediction?",
       "sources": {
+        "Review practices": "https://arxiv.org/abs/2608.26316",
+        "Assessing judgment": "https://arxiv.org/abs/2609.29473",
         "Student ownership": "https://arxiv.org/abs/2611.21501",
         "Code comprehension": "https://arxiv.org/abs/2611.24216",
         "Engineering roles": "https://arxiv.org/abs/2612.41096"

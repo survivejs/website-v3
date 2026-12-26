@@ -1,6 +1,6 @@
 {
   "title": "What the measurements miss",
-  "intro": "A GPU meter sees only part of an agent’s energy use. A browser’s event log can miss an entire interaction. Both problems start with where we put the instrument.",
+  "intro": "A server can spend energy while its graphics processors wait. A browser can keep a shopper waiting without recording the action responsible. Where would you measure each delay?",
   "items": [
     {
       "title": "Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs",
@@ -10,8 +10,8 @@
       "type": "Accepted paper",
       "topic": "Energy",
       "must": true,
-      "summary": "In this expanded workshop paper, the authors measured coding and terminal agent workloads on a dual-GPU server. GPU counters alone missed 48.4–80.1% of the energy the server consumed on agent tasks. The share depends on server load and task duration.",
-      "why": "Measure wall power from the first request through verification. Include time spent waiting for tools, and divide total energy by the number of successful tasks."
+      "summary": "The researchers measured a server running coding agents with two graphics processing units (GPUs). The GPU counters missed 48.4–80.1% of the energy the whole server used on these tasks. The share varied with server load and task duration.",
+      "why": "Measure energy at the wall socket from the first request through verification, including time spent waiting for tools. Divide by the number of successful tasks and compare with the GPU estimate."
     },
     {
       "title": "Proposed Agentic Web Working Group Charter",
@@ -21,7 +21,7 @@
       "type": "Standards",
       "topic": "Hypermedia",
       "must": true,
-      "summary": "The proposed charter covers two ways to expose site capabilities to agents. Developers could annotate HTML forms and controls or register operations in JavaScript. The proposal also addresses how people can inspect, confirm and interrupt actions.",
+      "summary": "The proposed charter covers two ways a site could tell an agent which actions are available. Developers could add information to existing forms and controls or register operations in JavaScript. The proposal also addresses how people can inspect, confirm and interrupt actions.",
       "why": "Try a checkout in which stock changes halfway through. Which controls disappear for a shopper, and when does the agent learn that the same actions are unavailable?"
     },
     {
@@ -32,8 +32,8 @@
       "type": "Analysis",
       "topic": "Agents",
       "must": true,
-      "summary": "In a local Chrome experiment, 60 WebMCP calls produced no Event Timing entries, even when they blocked the main thread. Median click latency reached 248 ms during tool work, up from 24 ms at idle. The tests used experimental browser features.",
-      "why": "Trace each tool call from invocation to the visible result and time an independent click alongside it. The two measurements reveal different costs of sharing a browser."
+      "summary": "In an experimental version of Chrome, the browser’s Event Timing log recorded none of 60 calls to tools that a site offered through WebMCP. Yet a click took a median 248 milliseconds while a tool occupied the browser’s main thread, up from 24 milliseconds when idle.",
+      "why": "Trigger the same tool with a click and through WebMCP. Time both paths to the visible result. If one leaves no event entry, what work still appears in the browser trace?"
     },
     {
       "title": "How AI Agents Refactor, and How We Perceive It",
@@ -43,8 +43,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": true,
-      "summary": "Across more than 11,000 refactoring pull requests, agents mentioned quality attributes in 68.7% of descriptions and people in 21.5%. Those statements reveal what the authors intended. The study leaves open whether the edits made the code easier to maintain.",
-      "why": "Give reviewers two refactorings without their descriptions. Compare the changes they can identify and the time they need to make a follow-up edit."
+      "summary": "Researchers examined more than 11,000 proposed changes that reorganized code. Agents mentioned goals such as readability in 68.7% of their descriptions, compared with 21.5% for people. The descriptions tell us what the authors claimed. Whether the code became easier to maintain remains open.",
+      "why": "Hide the descriptions and give reviewers the same follow-up task in both versions of the code. Compare the time they need and the errors the tests catch."
     },
     {
       "title": "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
@@ -54,8 +54,8 @@
       "type": "Preprint",
       "topic": "Teaching",
       "must": false,
-      "summary": "SpecMut changes one clause in a specification, regenerates the code and runs the tests. Across 207 programming tasks, the tests detected changes to 39.4% of clauses on average. Sometimes the generator ignored a changed clause altogether.",
-      "why": "Change a booking deadline in a requirement. Check whether the implementation changes first, then see whether the existing tests catch the difference."
+      "summary": "SpecMut changes one clause in a requirement, generates the code again and runs the tests. Across 207 programming tasks, the tests detected changes to 39.4% of clauses on average. In some cases, the generator ignored the revised requirement, leaving the tests with no new behavior to detect.",
+      "why": "Move a booking deadline from noon to 11 am. Try booking at 11.30 am in both versions. If the results differ, do the existing tests catch the difference?"
     },
     {
       "title": "Rebuilding an Enterprise Software Development Lifecycle Around Coding Agents: An Industrial Experience Report from the London Specialty Insurance Market",
@@ -65,7 +65,7 @@
       "type": "Report",
       "topic": "Software engineering",
       "must": false,
-      "summary": "An insurance team turned prototypes built by domain experts into requirements and used types, schemas and tests to check agent-generated code. It delivered roughly a year ahead of its original plan. A single project with a forecast baseline cannot establish a typical productivity gain.",
+      "summary": "An insurance team turned prototypes built by domain experts into requirements and used types, data formats and tests to check agent-generated code. It delivered roughly a year ahead of its original plan. A forecast for one project leaves open how long another team would have taken.",
       "why": "Have a domain expert demonstrate a disposable prototype. Ask students to write acceptance tests and identify which interface details can change without altering the requirements."
     },
     {
@@ -76,8 +76,8 @@
       "type": "Standards",
       "topic": "Energy",
       "must": false,
-      "summary": "This December draft sets an 80% threshold for full conformance across applicable sustainability criteria and asks teams to justify exclusions. A conformance score documents which practices a team follows. It cannot establish how much electricity a site saves.",
-      "why": "Choose one criterion, record the change and measure its effect across a fixed browsing task. Repeat with a warm cache to see whether the result holds."
+      "summary": "Under this December draft, a site meets the threshold for full conformance if it satisfies 80% of the sustainability criteria that apply. Teams must justify exclusions. A score describes the practices a team follows and leaves the electricity savings to be measured.",
+      "why": "Choose one criterion and measure energy before and after the change on the same browsing task. Repeat with the files already in the browser cache. Does the saving persist?"
     },
     {
       "title": "Trustworthiness of Coding Agents: A Software Development Lifecycle-Oriented Survey",
@@ -87,8 +87,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": false,
-      "summary": "A review of 344 studies maps evidence about coding agents from requirements through testing and iteration. The authors find that benchmarks give stronger evidence about the software they test than about how reliably the agent produced it.",
-      "why": "Ask a seminar group to audit one benchmark. Which claims can the test results support, and which require the agent’s execution trace or a human review?"
+      "summary": "The authors reviewed 344 studies covering work from requirements to testing and revision. They found that benchmarks give stronger evidence about the software agents deliver than about how reliably they produce it.",
+      "why": "A benchmark reports that a patch passes every test. What evidence would you need to establish whether the agent also respected the team’s rules for changing files?"
     },
     {
       "title": "Estimating the Energy of LLM Inference Services on Unmeasured GPUs",
@@ -98,8 +98,8 @@
       "type": "Preprint",
       "topic": "Energy",
       "must": false,
-      "summary": "WattGPU+ uses public hardware specifications and expected traffic to estimate the energy demand of self-hosted inference. Replaying a week of Azure request rates yielded an 11% median error against measured references. Idle power matters especially under sparse traffic.",
-      "why": "Compare two GPUs under steady and bursty demand. Keep total requests and response lengths fixed, then check whether the GPUs switch places in the efficiency ranking."
+      "summary": "WattGPU+ estimates how much energy a service running a language model will use, given hardware specifications and traffic. When researchers replayed a week of Azure request rates, the median error against measured references was 11%. Between infrequent requests, idle power can dominate.",
+      "why": "Send two servers the same requests, evenly spaced and then in bursts over the same period. Keep reply lengths fixed. Which server uses less energy under each pattern?"
     }
   ]
 }

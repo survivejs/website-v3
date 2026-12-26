@@ -1,0 +1,116 @@
+{
+  "title": "Would you ship a product that passes 98% of its tests?",
+  "intro": "A missing feature can ruin an otherwise working product. This week’s readings follow projects through successive changes and ask how much a passing test, a shorter prompt or a busy repository can tell us.",
+  "items": [
+    {
+      "title": "W3C Newsletter - October 2026",
+      "link": "https://www.w3.org/blog/2026/w3c-newsletter-october-2026/",
+      "authors": "Dominique Hazaël-Massieux, W3C",
+      "date": "2026-11-05",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "W3C reported broad agreement on the scope of a proposed Agentic Web Working Group. The draft charter brings together two questions. How can sites tell agents what they can do, and how can users delegate authority to them?",
+      "why": "Draw a checkout flow and mark when each action becomes available. Then trace who can authorize it. A site can advertise a payment option before the shopper has agreed to pay."
+    },
+    {
+      "title": "Securing Web Agents with the Compile-Then-Execute Paradigm",
+      "link": "https://arxiv.org/abs/2611.06039",
+      "authors": "Annabella Chow et al.",
+      "date": "2026-11-04",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Baya turns a request into a program before it visits the site. Page content can supply values or select a branch already in the program. On 581 WebArena Verified tasks, Baya scored 77.8% on the authors’ utility measure, compared with 55.1% for a browser-only agent. Baya needs a trusted description of the site’s actions.",
+      "why": "Suppose a new delivery option appears only after the user enters a postcode. Compare the plan written in advance with one that reads the form again at that step. Which choices could each plan handle?"
+    },
+    {
+      "title": "How Should Agents See Code? Rethinking Code Representations for Agentic Software Engineering",
+      "link": "https://arxiv.org/abs/2611.07286",
+      "authors": "Melika Sepidband et al.",
+      "date": "2026-11-05",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Maps of code dependencies and function calls helped a coding agent locate relevant files. On SWE-bench Pro the maps cut token use by 17–26%, with little change in the share of tasks solved. On a separate set of patching tasks, every map added time.",
+      "why": "Time the search for the right file separately from the work of changing it. The split shows whether a map helps the part of the task that takes longest."
+    },
+    {
+      "title": "The Physical Cost of Context: Quality-Constrained Resource Accounting for Coding Agents",
+      "link": "https://arxiv.org/abs/2610.34763v2",
+      "authors": "Zhongming Yu et al.",
+      "date": "2026-11-04",
+      "type": "Workshop paper",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Across 100 coding tasks, retaining only the last five observations cut prompt volume by a third. The change also discarded work the system could reuse from its cache. The authors’ estimate of graphics processor energy rose by 125.6%, and the shorter history missed their quality target.",
+      "why": "Replay a conversation with caching on and off. Count how many tokens the system actually processes, then compare the estimate with a power meter reading for each successful run."
+    },
+    {
+      "title": "ViBench 2.0: A Benchmark for Long-Horizon Software Building",
+      "link": "https://arxiv.org/abs/2611.05620",
+      "authors": "Daniel Furman et al.",
+      "date": "2026-11-03",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "ViBench 2.0 follows 17 web applications through 241 feature requests. The three strongest models passed up to 98% of individual test plans, yet at most 65% of builds passed every plan for the product. The stricter score treats every tested feature as essential.",
+      "why": "Choose the user journeys that would block a release before seeing the results. Regrade the same builds against that list and explain which failures change your decision."
+    },
+    {
+      "title": "Code, Commits, and Complexity in the GenAI Era: A Longitudinal Study of Team-Based Capstone Projects",
+      "link": "https://arxiv.org/abs/2611.07297",
+      "authors": "Asma Shakil, Claus Brabrand and Paul Denny",
+      "date": "2026-11-05",
+      "type": "Accepted paper",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "Across 260 student team repositories, the typical project grew from about 3,400 lines in 2021–23 to 10,000 in 2024–25. Teams also committed more often. The researchers did not observe AI use directly, so the comparison cannot tell us what caused the increase.",
+      "why": "Pair the repository history with a short walkthrough. Ask each student to predict what a proposed change will affect and check the prediction against the code."
+    },
+    {
+      "title": "Cognitive Tours: Making Understanding a Deliverable in AI-Assisted Development",
+      "link": "https://arxiv.org/abs/2611.08456",
+      "authors": "Margaret-Anne Storey",
+      "date": "2026-11-05",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "Cognitive Tours lets a developer connect a user need to a design decision, its implementation and a test. The developer chooses which connections to explain. The paper demonstrates the prototype on its own codebase and leaves its effect on learning open.",
+      "why": "Have one team build a tour and another use it to change a feature. Where did the second team need an explanation that the tour left out?"
+    },
+    {
+      "title": "Do Coding Agents Catch Their Own Bugs? (They Don't.)",
+      "link": "https://arxiv.org/abs/2611.01181",
+      "authors": "Shaswat Patel et al.",
+      "date": "2026-10-31",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Each of 212 cases pairs a change with a later fix for a defect it introduced. Across 11 models, the share of attempts that both solved the original task and avoided the later defect ranged from 6.13% to 24.53%. These cases all started from changes known to have gone wrong.",
+      "why": "Hide the second patch during review. Ask students to write a test for a plausible side effect, then run it against both revisions to see what the test catches."
+    },
+    {
+      "title": "MCP-Eco: A Linked Dataset of MCP Servers, Consumers, and Development Activity",
+      "link": "https://arxiv.org/abs/2611.06897",
+      "authors": "Khalid Tounoussi et al.",
+      "date": "2026-11-04",
+      "type": "Dataset",
+      "topic": "Agents",
+      "must": false,
+      "summary": "MCP-Eco connects listings of Model Context Protocol servers with projects that configure them. The team matched 5,975 of 9,200 configuration entries to server projects. The dataset distinguishes capabilities listed in directories from those observed when the researchers contacted a server.",
+      "why": "Sample servers listed in a directory and check what a client can discover. Keep a separate count of projects that configure each server. Neither measure tells you how often people call it."
+    },
+    {
+      "title": "AdapBench: Adaptive Early-Stopping and Prioritization for Efficient Microbenchmarking in Cloud-based CI/CD",
+      "link": "https://arxiv.org/abs/2611.01255",
+      "authors": "Sebastian Koch et al.",
+      "date": "2026-10-31",
+      "type": "Accepted paper",
+      "topic": "Energy",
+      "must": false,
+      "summary": "AdapBench runs the most informative performance tests first and stops each once it has enough evidence. Across eight Java projects it saved 42% of total test time at comparable detection and false alarm rates. The study also examined four Go projects.",
+      "why": "Run a full and a shortened suite on the same machine. Compare the regressions each catches, then measure how much electricity the shorter run saves while the rest of the machine stays on."
+    }
+  ]
+}

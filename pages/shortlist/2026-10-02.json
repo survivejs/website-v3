@@ -1,0 +1,116 @@
+{
+  "title": "When should an agent ask for help?",
+  "intro": "A buyer needs to confirm the final price before an agent places an order. A developer faces a subtler decision. When is a requirement ambiguous enough to interrupt the client?",
+  "items": [
+    {
+      "title": "WebMCP support for checkout",
+      "link": "https://shopify.dev/changelog/posts/webmcp-support-for-checkout",
+      "authors": "Shopify",
+      "date": "2026-09-28",
+      "type": "Report",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "Shopify lets browser agents read and update the checkout the buyer has open. These tools, available through WebMCP, share the shopper’s cart and order details. The buyer confirms the order and can take over for an identity check. Shopify gives no completion rates.",
+      "why": "Change the delivery address halfway through checkout so the shipping fee rises. Does the agent show the revised total before it asks the buyer to confirm?"
+    },
+    {
+      "title": "CONTRA: Discovering and Qualifying Behavior-Changing Questions for Selective Clarification in LLM Code Generation",
+      "link": "https://arxiv.org/abs/2610.01769",
+      "authors": "Zheng Fang et al.",
+      "date": "2026-10-01",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "CONTRA tests whether two plausible answers to a question lead to programs that behave differently on the same inputs. Across four coding agents, it beat the best alternative by 13.88 percentage points on average in F1, a score that rewards asking relevant questions and avoiding unnecessary ones.",
+      "why": "A policy allows cancellation ‘up to one day before arrival’. For a 3 pm check-in, find a request time that distinguishes a calendar day from 24 hours."
+    },
+    {
+      "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation",
+      "link": "https://arxiv.org/abs/2610.01618",
+      "authors": "Luis Wiedmann et al.",
+      "date": "2026-10-01",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Across four scientific tasks, rerunning the same agent with identical settings accounted for about 54% of the variation in outcomes. Among the settings researchers changed, the information they gave the agent mattered more than model size or extra time.",
+      "why": "Run the same booking task several times on each of two sites. Is the difference in success rates between sites larger than the variation across runs on either site?"
+    },
+    {
+      "title": "Groundability, Not Scale Alone: When Weak Reviewers Can Audit Strong Coding Agents",
+      "link": "https://arxiv.org/abs/2610.01023",
+      "authors": "Junyu Guo et al.",
+      "date": "2026-10-01",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The researchers studied records of 411 attempts by three coding agents. Given official test results, five of six review models caught more defects and rejected fewer correct fixes on a separate test set. When the system generated its own checks, false rejections remained common.",
+      "why": "Show reviewers a proposed fix and its explanation. After they decide whether to accept it, reveal the test results. Which result, if any, changes their decision?"
+    },
+    {
+      "title": "Profiling the Energy Consumption of Serverless Functions with Joule Profiler",
+      "link": "https://arxiv.org/abs/2609.37531",
+      "authors": "Jérémy Woirhaye et al.",
+      "date": "2026-09-29",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "The researchers measured energy use across 1,401 ways of running serverless functions on 11 workloads. The programming language mattered most, followed by the software that runs it. The choice of container or virtual machine mattered mainly for short functions.",
+      "why": "Run the same short web request in two containers with the language and runtime fixed. Compare joules per completed request and response time. Does the difference persist for a longer job?"
+    },
+    {
+      "title": "How Instagram Direct engineers built AI-native UI architecture with Jetpack Compose and reduced token cost per agent session by 33%",
+      "link": "https://android-developers.googleblog.com/2026/09/jetpack-compose-ai-native-ui-instagram-direct.html",
+      "authors": "Pavlo Stavytskyi and Rebecca Franks",
+      "date": "2026-09-30",
+      "type": "Report",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Instagram Direct’s engineers report that switching to Jetpack Compose halved the amount of user interface code and reduced token cost per agent session by 33%. The team changed how it managed application state and organized code together, so either could explain the savings.",
+      "why": "Give the same agent a feature request in two versions of an app that store state differently. Count the files it reads and run the same acceptance tests on both changes."
+    },
+    {
+      "title": "E2E-SWE: Benchmarking LLMs on Building Working Codebases from Scratch",
+      "link": "https://arxiv.org/abs/2609.38335",
+      "authors": "Hantian Ding et al.",
+      "date": "2026-09-29",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "E2E-SWE gives agents a specification and an empty workspace. They must deliver an installable repository that passes hidden tests. Across 186 tasks in 11 languages, first-attempt success ranged from 11.7% to 67.7% for the 13 models tested.",
+      "why": "Give two teams the same specification. Start one with an empty repository and the other with a working project skeleton. Which integration failures does the skeleton prevent, and which remain?"
+    },
+    {
+      "title": "Finding the Right Fit: Model-Harness Interactions across Agent Tasks",
+      "link": "https://arxiv.org/abs/2610.00917",
+      "authors": "Yixuan Li et al.",
+      "date": "2026-10-01",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "Changing the software that gives a model access to tools, called a harness, could reverse the model rankings. On Terminal-Bench 4, Claude led GPT by 7.94 points in OpenHands and trailed it by 30.16 points in PI. The study compared 66 configurations.",
+      "why": "Keep the model and task fixed and swap the harness. Inspect the first failed tool call. Which error details help the agent correct its next attempt?"
+    },
+    {
+      "title": "Merged, Not Measured: An Empirical Study of Performance Issues Fixed by Coding Agents",
+      "link": "https://arxiv.org/abs/2609.37985",
+      "authors": "Zhenyu Qi et al.",
+      "date": "2026-09-29",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Of 1,262 fixes proposed by coding agents to improve performance, only 11% included a performance test or benchmark. Researchers reran 30 accepted fixes. Eighteen met the study’s performance target and nine showed no significant gain or made performance worse. The small sample limits generalization.",
+      "why": "Pick a proposed speedup and reproduce the timing before and after the change. Try an input outside the test suite. Do both versions still produce the same answer?"
+    },
+    {
+      "title": "Independent Verification Paths Are Not Independent: A Case Study of Common-Mode Failure in a Satellite Catalogue Pipeline",
+      "link": "https://arxiv.org/abs/2609.37603",
+      "authors": "Fabio Rovai",
+      "date": "2026-09-29",
+      "type": "Accepted paper",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "A Python program and a database query agreed on seven satellite counts. Three were wrong because both checks used the same mistaken definition of a status code. In a replication of this single case, 72 of 75 model-generated checks repeated the error.",
+      "why": "Ask two groups to count active satellites using different tools. Before comparing totals, have each group cite its definition of ‘active’. What could both checks still miss?"
+    }
+  ]
+}

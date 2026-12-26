@@ -1,0 +1,105 @@
+{
+  "title": "What passing tests leave out",
+  "intro": "A patch passes every test. Then a maintainer points out that it duplicates a helper the team already uses. Could a test have caught that too?",
+  "items": [
+    {
+      "title": "SWE-Gate: Passing Functional Tests Is Not Enough for Software Engineering Agents",
+      "link": "https://arxiv.org/abs/2609.04167",
+      "authors": "Xin He et al.",
+      "date": "2026-09-03",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors turned maintainers’ review comments into checks that ran alongside tests of program behavior. Across 303 repair tasks in 75 Python projects, 644 patches passed the behavior tests. Of those, 221 still broke a rule from the review.",
+      "why": "Give students two working patches and the original review discussion. Ask them to turn one concern into a check and explain why it accepts one patch and rejects the other."
+    },
+    {
+      "title": "Requirements After the First Edit: Mining Late Requirement Emergence and Rework in Real-World Coding-Agent Sessions",
+      "link": "https://arxiv.org/abs/2609.03028",
+      "authors": "Bowen Jiang et al.",
+      "date": "2026-09-02",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors studied 3,553 coding sessions. Where they could replay edits, they counted lines of agent-written code that later edits replaced or deleted. They found roughly twice as many such lines after a new requirement as after comparable edits without one. More difficult tasks could also prompt more revisions.",
+      "why": "Add the same late requirement to a single-page app and an app where the server sends links and forms for each step. Count discarded lines and rerun earlier tests to see which features still work."
+    },
+    {
+      "title": "HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?",
+      "link": "https://arxiv.org/abs/2609.01437",
+      "authors": "Yuhao Wu et al.",
+      "date": "2026-09-01",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Six models built the software that manages an agent’s tools and working context. On 2,207 tasks kept out of development, those systems trailed human-built ones in coding and search but matched some in writing and machine learning experiments. Switching models often reduced the gains.",
+      "why": "Run two models with each of two tool setups on the same tasks. Compare all four success rates. Does the same model win under both setups?"
+    },
+    {
+      "title": "agent-browser v0.36.0",
+      "link": "https://github.com/vercel-labs/agent-browser/blob/v0.36.0/CHANGELOG.md",
+      "authors": "Vercel Labs",
+      "date": "2026-09-01",
+      "type": "Release notes",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "Version 0.36.0 lets an agent find and use tools a page offers through the Web Model Context Protocol (WebMCP). It can also help developers turn an existing workflow into a tool. This experimental feature comes enabled in Chrome instances that agent-browser manages locally.",
+      "why": "Generate a booking tool from a form. Sign in to unlock another appointment type, then compare the slots the form and tool offer for the same account."
+    },
+    {
+      "title": "Developer Attitudes and Practices Towards Optimizing Software Energy Consumption",
+      "link": "https://arxiv.org/abs/2608.30527",
+      "authors": "Max Weber et al.",
+      "date": "2026-08-31",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Many of the 134 developers surveyed used execution time or processor activity to estimate energy use. They often misjudged examples where faster software consumed more electricity. The researchers asked about practices and decisions. They did no energy measurements on the respondents’ projects.",
+      "why": "Predict whether loading several resources in parallel saves energy. Use the same page and device for both runs, then compare total energy and loading time."
+    },
+    {
+      "title": "No One Left Behind: Cross-Level Analysis for Sustainable Software Engineering",
+      "link": "https://arxiv.org/abs/2609.03861",
+      "authors": "Masoum Salehi, Sandro Schulze, and Jacob Krüger",
+      "date": "2026-09-03",
+      "type": "Accepted paper",
+      "topic": "Energy",
+      "must": false,
+      "summary": "The authors propose tracing recurring sustainability problems through decisions made by managers, development teams and product designers. Their examples illustrate how a choice at one level can undermine another team’s goals. The proposed remedies still need testing.",
+      "why": "Imagine a target for minutes watched led to automatic video playback. Compare playback on and off, counting both viewing time and device energy. What would justify keeping the default?"
+    },
+    {
+      "title": "What Does an Agentic Software Engineering Benchmark Measure? Profiling Task Demands and Agent Behaviour Beyond What Category Labels Reveal",
+      "link": "https://arxiv.org/abs/2609.01271",
+      "authors": "Radin Shayanfar, Keheliya Gallaba, and Ahmed E. Hassan",
+      "date": "2026-09-01",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Two tasks labelled “bug fix” can demand very different work. Across five benchmarks and 14,922 agent runs, the authors compared how widely edits spread, how much code they added and how central the affected files were. Every benchmark pair differed on at least two measures.",
+      "why": "Compare two agents on repairs that touch a similar number of files. If their ranking changes, check whether one group of repairs still involves more widely used code."
+    },
+    {
+      "title": "When Models Edit Too Much: On the Fidelity of Minimal Code Edits",
+      "link": "https://arxiv.org/abs/2609.04061",
+      "authors": "Tongyao Zhu, Wei Hern Lim, and Min-Yen Kan",
+      "date": "2026-09-03",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "The researchers introduced faults with known minimal repairs into 400 programming problems. Asking models to preserve existing code reduced the increase in cognitive complexity scores by 26.6% and raised first-attempt success by 2.3 percentage points. Real issues can admit several equally good repairs.",
+      "why": "Review two patches that pass the same tests. Set aside edits that look unrelated, then rerun the tests. Which edits belong in a separate review?"
+    },
+    {
+      "title": "Introducing Factory Benchmarks",
+      "link": "https://www.warp.dev/blog/warp-factory-benchmarks",
+      "authors": "Zach Lloyd, Warp",
+      "date": "2026-09-03",
+      "type": "Report",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Warp replays past coding tasks to compare agent settings. The company reports cutting costs by 63% on selected internal tasks while maintaining the same quality scores. Warp chose both the tasks and the scoring rules.",
+      "why": "Before tuning an agent, set aside a sample of past issues. Replay them from their original code versions. Check whether savings hold after including the time people spend reviewing fixes."
+    }
+  ]
+}

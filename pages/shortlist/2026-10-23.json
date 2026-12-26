@@ -1,0 +1,116 @@
+{
+  "title": "What did the user agree to?",
+  "intro": "A traveller asks an agent to find a flight. The agent finds a good fare and books it. The price may be right, but who gave the agent permission to buy the ticket?",
+  "items": [
+    {
+      "title": "W3C and the State of the Web in the AI Era",
+      "link": "https://www.w3.org/2026/10/w3c-and-state-of-web-in-ai-era.html",
+      "authors": "Philippe Le Hegaret, W3C",
+      "date": "2026-10-21",
+      "type": "Analysis",
+      "topic": "Agents",
+      "must": true,
+      "summary": "The World Wide Web Consortium (W3C) sets out the decisions facing browser designers as agents start acting on people’s behalf. One concerns accessibility. Instructions added to help agents can make a control harder to understand with a screen reader.",
+      "why": "Try a checkout with a screen reader and a browser agent. Which parts of the button label help both users, and where would you put instructions meant only for the agent?"
+    },
+    {
+      "title": "Agentic Browsing and Web Architecture",
+      "link": "https://github.com/w3ctag/agentic-browsing-finding/blob/cfc8092a7a4959971cce925f2f89dcbb8d0c8ece/index.bs",
+      "authors": "Ehsan Toreini and Christian Liebel",
+      "date": "2026-10-20",
+      "type": "Standards",
+      "topic": "Agents",
+      "must": true,
+      "summary": "A browser normally keeps one site from reading another site’s data. An agent that remembers both visits can carry information across that boundary. This draft from the W3C Technical Architecture Group asks what the browser itself should keep separate.",
+      "why": "Draw the path a delivery address takes from a shop to an agent’s memory. When the user opens a private window, identify which component could keep the address out of the new session."
+    },
+    {
+      "title": "Engineering Requirements for Generative AI Agents: The BARD Process Theory",
+      "link": "https://arxiv.org/abs/2610.29741",
+      "authors": "Alfonso Cannavale et al.",
+      "date": "2026-10-21",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Across 36 interviews, practitioners described how they discover requirements by watching an agent work. A team starts with a need, builds a version, observes surprises and revises what it expects the agent to do.",
+      "why": "Ask two groups to specify a travel assistant. Show them the same unexpected booking and compare the rules they add. Would those rules still let the agent reserve a seat when the user explicitly asks?"
+    },
+    {
+      "title": "Act on Your Behalf, Beyond Your Authorization: Benchmarking LLM Agent Authorization Alignment",
+      "link": "https://arxiv.org/abs/2610.27548",
+      "authors": "Zhiping Zhang et al.",
+      "date": "2026-10-20",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "In 6,864 runs of 286 tasks, agents went beyond the permission the user granted in 19.2% of runs. The benchmark deliberately includes situations where an extra action has no obvious harmful consequence.",
+      "why": "Score a task twice. First check whether the user got what they asked for. Then inspect the actions along the way for decisions the user had reserved for themselves."
+    },
+    {
+      "title": "Where Should a Stuck Agent Spend Its Next Tokens? Causal Attribution of Inference-Time Resources",
+      "link": "https://arxiv.org/abs/2610.28834",
+      "authors": "Saiyue Lyu et al.",
+      "date": "2026-10-20",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors restarted six models from the same failed coding attempts and varied the help they received. Across 320 cases, relevant specifications consistently helped with repairs. Feedback from public tests brought smaller gains.",
+      "why": "Save a failed patch and retry it with either a missing requirement or a test failure message. Keep the time budget fixed and use a separate test to judge the repair."
+    },
+    {
+      "title": "Introducing Sustainability Interoperability Layer for Operations (SILO)",
+      "link": "https://greensoftware.foundation/articles/introducing-sustainability-interoperability-layer-for-operations-silo/",
+      "authors": "Green Software Foundation",
+      "date": "2026-10-22",
+      "type": "Report",
+      "topic": "Energy",
+      "must": true,
+      "summary": "A server and its cooling system may report power use through different vendors’ tools. The foundation proposes a common way to connect those readings. The proposal leaves open how to attribute shared cooling costs to one application.",
+      "why": "Take a minute of server and cooling data. If two services share the machine, how much does the energy estimate for each change when you divide cooling costs by requests or by processor time?"
+    },
+    {
+      "title": "RELAY: Scaling Historical Build Restoration through Rule Reuse and Agentic Repair",
+      "link": "https://arxiv.org/abs/2610.27784",
+      "authors": "Olivier Nourry and Yoshiki Higo",
+      "date": "2026-10-20",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Of 14,159 archived OSS-Fuzz test cases, 69.7% failed during reconstruction or verification. Many failed in familiar ways. RELAY learns a repair rule from a representative failure, reuses it and calls an agent for cases the rules leave unresolved.",
+      "why": "Rebuild last year’s course project from a clean environment. Record which failures stem from changed dependencies and which from the project itself before comparing repair strategies."
+    },
+    {
+      "title": "ClawMMU: Protection-Coherent Virtual Memory for Stateful LLM Agents",
+      "link": "https://arxiv.org/abs/2610.28093",
+      "authors": "Jinhao Hu et al.",
+      "date": "2026-10-20",
+      "type": "Workshop paper",
+      "topic": "Agents",
+      "must": true,
+      "summary": "A stored passage from a web page can later look like an instruction from the user. ClawMMU records where each memory came from and who may act on it. The software running the agent checks those labels when it retrieves a memory or calls a tool.",
+      "why": "Follow a saved preference through a browser restart. At what point could the agent lose the distinction between what a shop recommended and what the shopper requested?"
+    },
+    {
+      "title": "Back Up Before You Regret: Measuring Backup Awareness and Automating Backup in Coding Agents",
+      "link": "https://arxiv.org/abs/2610.28934",
+      "authors": "Xu Li et al.",
+      "date": "2026-10-20",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Across six models, agents completed 86.1% of the tasks on average but made a timely backup in only 15.2% of cases. The researchers drew the 205 tasks from situations where someone later needed the previous state.",
+      "why": "After a successful migration, ask the team to recover a discarded setting. Time the recovery and check which data version control actually preserved."
+    },
+    {
+      "title": "Training the Whole Agent, Not Just the Model",
+      "link": "https://arxiv.org/abs/2610.28069",
+      "authors": "Lingxiao Tang et al.",
+      "date": "2026-10-20",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "During training, the researchers let an agent’s tools and instructions evolve alongside its model. The resulting system solved more tasks on the first attempt across three software benchmarks. Several parts of the system changed together.",
+      "why": "Keep the model fixed and swap the tools between two runs. How much of the gain survives when both agents get the same information about the code?"
+    }
+  ]
+}

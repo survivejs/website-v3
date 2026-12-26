@@ -1,6 +1,6 @@
 {
   "title": "Does the refactoring save energy?",
-  "intro": "Measure the program after a change, then count the work it took to produce the change. Those two measurements can lead to different conclusions.",
+  "intro": "A program can use less electricity after a repair and still take months to save the energy spent making that repair. How many runs would it take to break even?",
   "items": [
     {
       "title": "Identifying and Repairing Energy Smells with Agent Skills",
@@ -10,8 +10,8 @@
       "type": "Preprint",
       "topic": "Energy",
       "must": true,
-      "summary": "DR. GREENS uses a taxonomy of Python energy smells and independently verifies each repair for behavior and energy use. Across 258 measured repairs on three repositories, 68.6% saved energy.",
-      "why": "Test whether a similar taxonomy can guide web refactorings, with separate measurements for client computation, transfers, and server execution. A lab could have students verify both behavior and energy effects."
+      "summary": "DR. GREENS guides an agent through 12 patterns in Python code that may waste energy. An independent check tests whether a repair preserves behavior and saves electricity. Across three projects, 68.6% of 258 measured repairs saved energy.",
+      "why": "Try one repair on a web page. Verify the same behavior and record browser, network and server costs separately. Divide the energy spent on the repair by the saving per visit, if any."
     },
     {
       "title": "Re-Reading Is Not Free: Token Traces and Cache-Aware Energy Estimation for LLM Agents in Software Engineering",
@@ -21,8 +21,8 @@
       "type": "Preprint",
       "topic": "Energy",
       "must": true,
-      "summary": "Cached context accounted for 94.8% of API-reported tokens across 42 development sessions. Two energy models estimate about 250 kWh and 10 kWh for the same workload, and neither has been validated for long cached contexts.",
-      "why": "Track cache reads and delegated work alongside output tokens. Have students explain why two accounting methods assign such different costs to the same run."
+      "summary": "Across 42 development sessions, 94.8% of recorded tokens, the units of text a model processes, came from rereading saved context. Accounting for these reads gave an estimate of 250 kilowatt-hours for work that an output-based method put at 10. Neither method has been validated for long histories.",
+      "why": "Replay a task with a short history and a long one. Count work delegated to other agents, then compare both energy estimates with a meter reading for the same equipment."
     },
     {
       "title": "Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs",
@@ -32,8 +32,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": true,
-      "summary": "The model uses metadata to generate a reusable program that executes alongside the data. The paper includes a cost model and three applications. Its experiments leave deployment energy savings open.",
-      "why": "This suggests an experiment on whether machine-readable hypermedia or DSLs can give agents enough information to generate reusable programs with less repeated inference."
+      "summary": "Given a description of a dataset, a language model writes a program that runs where the data lives. Teams can reuse the program each time the data changes. The authors model running costs and illustrate the idea with three applications. Energy savings still need measuring.",
+      "why": "Generate a report from field descriptions, then rerun it on fresh data. Compare the energy cost with asking the model again each time. Include the first generation and any repairs."
     },
     {
       "title": "Is This Code Mine? Student Ownership When AI Agents Write the Spec and the Code",
@@ -43,8 +43,8 @@
       "type": "Preprint",
       "topic": "Teaching",
       "must": true,
-      "summary": "In a course assignment involving 18 pairs, agents wrote 69% of the specifications. Many students struggled to explain or modify the resulting code independently.",
-      "why": "In project courses, assess students’ reasoning about design choices, review of generated code, and ability to make a follow-up change independently."
+      "summary": "In a course assignment involving 18 pairs of students, agents wrote 69% of the specifications intended to guide development. Many students struggled to explain or change the resulting code without the agent. The study covers a single assignment.",
+      "why": "Ask a student to explain who chose one design rule and why. Change the requirement and have them predict which test will fail before making the change independently."
     },
     {
       "title": "Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions",
@@ -54,8 +54,8 @@
       "type": "Preprint",
       "topic": "Hypermedia",
       "must": false,
-      "summary": "The study injects failures after state-changing tool calls. Combining an action ledger, target-side idempotency, and reconciliation prevents repeated effects in the tested crash-and-replay cases, at a throughput cost.",
-      "why": "Use a lost response after a form submission to teach the distinction between discovering a transition, retrying safely, and confirming the outcome."
+      "summary": "A form submission can succeed even if its reply disappears. In 200 simulated crashes followed by retries, logging actions, rejecting duplicates and checking the outcome prevented repeated effects. The full system handled about one-seventh as many requests per second as the least restrictive setup.",
+      "why": "Drop the reply after a booking is saved, then retry. Check the booking records for duplicates and the browser for confirmation. Can the customer tell what happened?"
     },
     {
       "title": "Mind the Gap: A Deployed Multi-Agent System for Documentation Maintenance",
@@ -65,8 +65,8 @@
       "type": "Accepted paper",
       "topic": "Software engineering",
       "must": false,
-      "summary": "TriAgent surfaced 92 documentation gaps from 499 tickets in shadow mode. In 35 paired cases, blinded judges preferred answers produced after documentation repair in 71.4% of cases. The evaluation relied partly on model judges.",
-      "why": "Treat maintained documentation as organizational memory. The same approach can be studied with architecture decision records or machine-readable descriptions of application capabilities."
+      "summary": "TriAgent analyzed 499 support tickets in the background and identified 92 gaps in the documentation. On 35 tickets it answered again after updates, judges preferred the revised answer 71.4% of the time. The evaluation relied partly on language models as judges.",
+      "why": "Update a design note after a support ticket exposes a missing detail. Try a different ticket about the same issue to check whether the new explanation transfers."
     },
     {
       "title": "The Comprehension Gap in LLM-Assisted Software Development: An Experiment",
@@ -76,8 +76,8 @@
       "type": "Preprint",
       "topic": "Teaching",
       "must": false,
-      "summary": "In a crossover experiment with 35 participants, programming was faster with LLM assistance. For self-written code, participants solved the follow-up comprehension task 20% faster and found 11% more injected mutations than for generated code.",
-      "why": "Measure human comprehension separately from agent productivity. A teaching exercise can pair code generation with later code diagnosis and modification."
+      "summary": "Each of 35 participants completed programming tasks with and without a language model. They finished coding faster with assistance. On a later task, they worked 20% faster and found 11% more deliberate faults in code they wrote themselves than in generated code.",
+      "why": "Time the original implementation and a later debugging task separately. Add the two times and compare missed defects before deciding which approach saved effort."
     },
     {
       "title": "From Code Review Comments to Reuse in Production: An Industrial Study of Extracted Rules",
@@ -87,8 +87,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": false,
-      "summary": "A 65-day industrial study found that counts of rule mentions gave a weak picture of whether extracted code review rules preserved their sources or led to code changes.",
-      "why": "When studying agent skills as organizational memory, track whether a rule keeps its original rationale, scope, and supporting evidence."
+      "summary": "In a 65-day study, reviewers reused 12 rules drawn from code review discussions. Of 56 clauses, two appeared explicitly in the source discussion, 38 added conditions and 16 had no source passage the authors could locate. A citation alone gave little evidence of fidelity.",
+      "why": "Trace one automated review rule to the discussion that prompted it. Find a change the rule would flag and check whether the original reviewer’s reasoning still applies."
     },
     {
       "title": "When the Mythical Man-Month Meets Agentic Web Systems: Structured Coordination for Scalable Development",
@@ -98,8 +98,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": false,
-      "summary": "Experiments on full-stack development found diminishing returns as agent populations grew. A role-specialized coordination scheme achieved competitive task quality and similar token use to the baselines, with higher latency.",
-      "why": "Compare one agent with a team working on the same feature. Count time, tokens and retries across all agents, then assess the finished application."
+      "summary": "As teams of agents grew, the number of tokens each agent processed initially fell, then the gains shrank. Assigning specialist roles and a coordinator produced similar quality and total token use to the comparison systems on web development tasks, but took longer.",
+      "why": "Give one agent and a team the same feature. Count retries and text processed across the whole team, including coordination. Compare time to pass the same acceptance tests."
     },
     {
       "title": "SkillBridge: Cost-Aware Diagnosis and Repair of Cross-OS Compatibility Defects in Agent Skills",
@@ -109,8 +109,8 @@
       "type": "Accepted paper",
       "topic": "Software engineering",
       "must": false,
-      "summary": "SkillBridge screened 1,090 agent skills across Linux, macOS and Windows, then ran selected tasks to confirm platform assumptions. After repairs to instructions, scripts or dependencies, reviewers judged 38.4% of target tasks successful, up from 30.6%. Most still failed.",
-      "why": "Test a shared development exercise on two operating systems. Ask students to trace each failure to its source in setup instructions, dependencies or scripts."
+      "summary": "SkillBridge checked 1,090 sets of agent instructions and supporting files across Linux, macOS and Windows. The authors ran selected tasks to confirm which failures depended on the operating system. After repairs, reviewers judged 38.4% of those tasks successful, up from 30.6%.",
+      "why": "Run the same exercise on two operating systems. Trace a failure to setup instructions, a dependency or a script. Change one thing and repeat the exercise on both systems."
     }
   ]
 }

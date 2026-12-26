@@ -74,6 +74,10 @@ export function editions(input: Issue[]): Edition[] {
   });
 }
 
+function notes(item: Reading) {
+  return `<p>${esc(item.summary)}</p><p class="fr-why"><b>Why it matters</b> ${esc(item.why)}</p>`;
+}
+
 function reading(item: Reading, index: number, full: boolean) {
   const title = esc(item.title);
   const badge = item.must ? '<strong class="fr-pick">Must read</strong>' : "";
@@ -81,7 +85,7 @@ function reading(item: Reading, index: number, full: boolean) {
   const source = `<a href="${esc(item.link)}" rel="external">${title} <span aria-hidden="true">↗</span></a>`;
   const meta = `<span class="fr-tag">${badge}${esc(item.topic)} · ${esc(item.type)}</span>`;
   const by = `<span class="fr-by">${esc(item.authors)} · <time datetime="${item.date}">${displayDate(item.date)}</time></span>`;
-  const note = `<p>${esc(item.summary)}</p><p class="fr-why"><b>Why it matters</b> ${esc(item.why)}</p>`;
+  const note = notes(item);
   const content = full
     ? `${meta}<h2>${source}</h2>${by}${note}`
     : `<details><summary>${meta}<span class="fr-name">${title}</span>${by}</summary>
@@ -95,24 +99,28 @@ function list(issue: Edition, full: boolean) {
   return `<ol>${issue.items.map((item, index) => reading(item, index, full)).join("")}</ol>`;
 }
 
-const rss = `<a class="fr-rss" href="${archive}rss.xml">
+const rssLink = (label: string) => `<a class="fr-rss" href="${archive}rss.xml">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <circle cx="3" cy="13" r="1.7" fill="currentColor"/><path d="M1.5 7A7.5 7.5 0 0 1 9 14.5M1.5 2A12.5 12.5 0 0 1 14 14.5" stroke="currentColor" stroke-width="2"/>
-  </svg>RSS feed</a>`;
+  </svg>${esc(label)}</a>`;
 
 const about = `<p class="fr-about">AI-assisted selection and summaries. Dates refer to the linked publication or preprint. Conference acceptance follows the authors’ reports. Each reading links to the original source.</p>`;
 
-function synthesis(issue: Edition, full: boolean) {
-  if (!issue.trends?.length) return "";
-  const themes = issue.trends.map(t => {
+function trendContent(trends: Trend[]) {
+  const themes = trends.map(t => {
     const links = Object.entries(t.sources).map(([label, url]) =>
       `<a href="${esc(url)}" rel="external">${esc(label)}</a>`).join(" · ");
     return `<div><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p>
       <p class="fr-question">${esc(t.question)}</p><p class="fr-refs">${links}</p></div>`;
   }).join("");
+  return `<p>These comparisons draw on the weekly selections. They cannot tell us how common a practice is across the field.</p>${themes}`;
+}
+
+function synthesis(issue: Edition, full: boolean) {
+  if (!issue.trends?.length) return "";
   const heading = "Trends across editions";
   const label = `<span class="fr-date">${heading}</span>`;
-  const content = `<p>These patterns reflect the readings selected here. The archive is a curated sample, so it cannot tell us how common a practice is across the field.</p>${themes}`;
+  const content = trendContent(issue.trends);
   if (full) return `<section class="fr-trends" id="trends"><h2>${heading}</h2>${content}</section>`;
   return `<details class="fr-trends"><summary>${label}<span>${esc(issue.trends[0].title)}</span></summary>
     ${content}<a class="fr-source" href="${issue.url}#trends">Link to this synthesis →</a></details>`;
@@ -120,10 +128,12 @@ function synthesis(issue: Edition, full: boolean) {
 
 export function archiveBody(issues: Edition[]) {
   const count = issues.reduce((sum, issue) => sum + issue.items.length, 0);
-  return `<div class="fr-top"><a href="/research/">← Research</a>${rss}</div>
+  const latest = issues.find(issue => issue.trends?.length);
+  return `<div class="fr-top"><a href="/research/">← Research</a>${rssLink("Subscribe via RSS")}</div>
     <header class="fr-mast">
       <h1>Friday Research <em>Shortlist</em></h1>
-      <p>Weekly readings on web agents, hypermedia, AI in software development and the energy cost of the web.</p>
+      <p>Weekly readings on web agents, hypermedia, AI in software development and the energy cost of the web.
+        ${latest ? `<a href="${latest.url}#trends">Read the latest synthesis →</a>` : ""}</p>
     </header>
     <form class="fr-filters" role="search" aria-label="Filter the reading archive" hidden>
       <label class="fr-search">
@@ -144,12 +154,13 @@ export function archiveBody(issues: Edition[]) {
           <a class="fr-permalink" aria-label="Full edition for ${issue.date}" href="${issue.url}">Full edition →</a></div>
           <h2>${esc(issue.title)}</h2><p class="fr-intro">${esc(issue.intro)}</p>${synthesis(issue, false)}${list(issue, false)}
         </section>`).join("")}</div>
-    </div>${about}`;
+    </div>
+    <p class="fr-about">The August–December 2026 editions draw on the original weekly selections. The month-end syntheses were written in December using sources available by each edition’s date.</p>${about}`;
 }
 
 export function issuePage(issue: Edition) {
   const { date, slug, title, intro, older, newer } = issue;
-  const body = `<div class="fr-top"><a href="${archive}#week-${slug}">← Friday Research Shortlist</a>${rss}</div>
+  const body = `<div class="fr-top"><a href="${archive}#week-${slug}">← Friday Research Shortlist</a>${rssLink("RSS feed")}</div>
     <article class="fr-issue">
       <p class="fr-date"><time datetime="${slug}">${date}</time> · ${issue.items.length} readings</p>
       <h1>${esc(title)}</h1><p class="fr-intro">${esc(intro)}</p>
@@ -167,11 +178,20 @@ export function feed(issues: Edition[], origin: string) {
   const home = esc(new URL(archive, origin).href);
   const entries = issues.map(issue => {
     const link = esc(new URL(issue.url, origin).href);
-    const readings = issue.items.map(item => `<li><a href="${esc(item.link)}">${esc(item.title)}</a> — ${esc(item.authors)}</li>`).join("");
+    const readings = issue.items.map(item => `<li>
+      <h2><a href="${esc(item.link)}">${esc(item.title)}</a></h2>
+      <p>${item.must ? "<strong>Must read</strong> · " : ""}${esc(item.topic)} · ${esc(item.type)}</p>
+      <p>${esc(item.authors)} · ${displayDate(item.date)}</p>
+      ${notes(item)}</li>`).join("");
+    const trends = issue.trends?.length
+      ? `<h2><a href="${link}#trends">Trends across editions</a></h2>${trendContent(issue.trends)}`
+      : "";
+    // Escape the reading text for HTML first, then the whole HTML fragment for XML.
+    const html = `<p>${esc(issue.intro)}</p>${readings ? `<ol>${readings}</ol>` : ""}${trends}${about}`;
     return `<item><title>${esc(issue.title)} · ${issue.date}</title>
       <link>${link}</link><guid isPermaLink="true">${link}</guid>
       <pubDate>${new Date(issue.slug).toUTCString()}</pubDate>
-      <description>${esc(`<p>${esc(issue.intro)}</p><ol>${readings}</ol>${issue.trends?.length ? `<p><a href="${link}#trends">Trends across editions</a></p>` : ""}`)}</description></item>`;
+      <description>${esc(html)}</description></item>`;
   });
   return `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>

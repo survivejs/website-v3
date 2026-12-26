@@ -126,7 +126,13 @@ The [reading archive](https://survivejs.com/research/shortlist/) is separate fro
 the author's papers and thesis feeds. Add one public edition by copying the
 structure of an existing `pages/shortlist/YYYY-MM-DD.json` file. Use the Friday
 date in Helsinki for the filename. The index, dated pages, adjacent-edition
-links and `/research/shortlist/rss.xml` are generated at build time.
+links and [full-text RSS feed](https://survivejs.com/research/shortlist/rss.xml)
+are generated at build time. Keep each edition’s URL stable so its RSS identifier
+stays the same when correcting the text.
+
+Use the [editorial guidelines for Elements of Scalable Web Development](https://github.com/bebraw/scalability_book/blob/main/docs/editorial-guidelines.md)
+when writing or reviewing the shortlist. Keep the limits of each study beside
+the result and give readers a way to check the implication for themselves.
 
 Write a headline, a short introduction and up to ten readings. For each,
 supply a primary HTTPS link, exact title, author credit, ISO publication date,
