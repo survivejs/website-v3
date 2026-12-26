@@ -107,6 +107,28 @@ test("the profile links research and teaching to published work and the MSc thes
   );
 });
 
+test("research directions use each linked paper’s question and summary", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const directions = await page
+    .locator(".home-directions li")
+    .evaluateAll((cards) =>
+      cards.map((card) => ({
+        url: card.querySelector("a")!.href,
+        question: card.querySelector("h3")!.innerText,
+        summary: card.querySelector("p:not(.home-label)")!.textContent!,
+      }))
+    );
+  expect(new Set(directions.map(({ url }) => url)).size).toBe(3);
+  for (const { url, question, summary } of directions) {
+    await page.goto(url);
+    const header = page.locator("article header");
+    await expect(header.locator("h1")).toHaveText(question);
+    await expect(header.locator("p").last()).toHaveText(summary);
+  }
+});
+
 test("the teaching section links to the coauthored journal article", async ({
   page,
 }) => {

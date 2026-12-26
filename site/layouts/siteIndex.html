@@ -54,39 +54,15 @@
 
       <section class="home-section" aria-labelledby="research-directions">
         <h2 id="research-directions">Research directions</h2>
-        <ul class="home-directions">
+        <ul class="home-directions" &foreach="(get context homeResearch.directions)">
           <li>
-            <p class="home-label">Sustainable computing</p>
-            <h3>How much energy does a successful task take?</h3>
-            <p>
-              If an AI agent needs three tries to book an appointment, how
-              much electricity did it use across all three attempts?
-            </p>
-            <a class="home-read" href="/research/measuring-website-energy/"
-              >Measuring web energy <span aria-hidden="true">→</span></a
-            >
-          </li>
-          <li>
-            <p class="home-label">Agentic web systems</p>
-            <h3>How does an AI agent know what it can do next?</h3>
-            <p>
-              Someone else books the last slot while the agent is filling in
-              a form. Can the page guide it to another available time?
-            </p>
-            <a class="home-read" href="/research/hypermedia-for-web-agents/"
-              >Hypermedia for agents <span aria-hidden="true">→</span></a
-            >
-          </li>
-          <li>
-            <p class="home-label">Software architecture</p>
-            <h3>What makes a web app easier to change?</h3>
-            <p>
-              A booking rule changes. How much code do developers need to
-              update if the browser and the server both enforce it?
-            </p>
-            <a class="home-read" href="/research/html-first-web-development/"
-              >HTML First development <span aria-hidden="true">→</span></a
-            >
+            <p class="home-label" &children="(get props label)"></p>
+            <h3 &children="(get props question)"></h3>
+            <p &children="(get props description)"></p>
+            <a class="home-read" &href="(get props url)">
+              <span &children="(get props linkText)"></span>
+              <span aria-hidden="true">→</span>
+            </a>
           </li>
         </ul>
         <p class="home-follow">

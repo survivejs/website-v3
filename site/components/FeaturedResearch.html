@@ -2,9 +2,12 @@
   <li>
     <article>
       <h3>
-        <a &href="(get props url)" &children="(get props question)"></a>
+        <a &href="(get props url)" &children="(get props title)"></a>
       </h3>
-      <p class="home-paper-summary" &children="(get props description)"></p>
+      <p
+        class="home-paper-summary"
+        &children="(get props homeIntro (get props description))"
+      ></p>
       <PaperCredit
         &authors="(get props authors)"
         &publication="(get props publication)"
