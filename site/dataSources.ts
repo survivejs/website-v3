@@ -1,5 +1,5 @@
 import path from "node:path";
-import { archiveBody, editions, issuePage } from "./utilities/shortlist.ts";
+import { archiveBody, editions, issuePage, trendsBody } from "./utilities/shortlist.ts";
 import { createGitHistoryReader } from "./utilities/gitHistory.ts";
 import removeMarkdown from "remove-markdown";
 import getMarkdown from "./transforms/markdown.ts";
@@ -149,6 +149,10 @@ The book content was developed during many years with the help of the community 
 
   async function shortlistArchive() {
     return { body: archiveBody(await indexShortlist()) };
+  }
+
+  async function shortlistTrends() {
+    return { body: trendsBody(await indexShortlist()) };
   }
 
   async function indexPapers(directory: string) {
@@ -434,6 +438,7 @@ The book content was developed during many years with the help of the community 
     indexPapers,
     indexShortlist,
     shortlistArchive,
+    shortlistTrends,
     issuePage,
     indexTopics,
     processBlogPost,

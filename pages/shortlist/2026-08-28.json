@@ -94,7 +94,7 @@
   "trends": [
     {
       "title": "A checkout button tells an agent what it can do",
-      "summary": "A redesigned shop raised the share of successful runs from 49% to 89% in one experiment. The team changed several features together, so we cannot tell which helped most. A second study gives the result a limit. All seven models chose checkout in one ambiguous $25,000 order. Making an action easier to find can leave the question of permission unresolved.",
+      "summary": "The [August WebMCP draft][WebMCP draft] describes how a shop can offer an agent a tool for adding items to a cart. In a separate [shop redesign experiment][Redesigned shop], the share of successful runs rose from 49% to 89%. Several features changed together, so we cannot tell which helped most. Finding the checkout button still leaves the question of permission open. In [one ambiguous checkout scenario][Ambiguous checkout], all seven models selected checkout on a $25,000 order.",
       "question": "Keep the cart and controls identical. How often does the agent stop before payment when the shopper asks for a quote instead of a purchase?",
       "sources": {
         "Redesigned shop": "https://arxiv.org/abs/2607.12056",
@@ -104,7 +104,7 @@
     },
     {
       "title": "Where the work went during a migration",
-      "summary": "Asana finished a testing framework migration in two weeks with agents working in parallel. An engineer still reviewed every change. In a separate interview study, five practitioners described moving some review work into automated checks. A calendar tells us when the migration ended. It leaves out the time spent writing those checks and handling exceptions.",
+      "summary": "[Asana’s testing framework migration][Asana migration] took two weeks with up to four agents working in parallel. An engineer reviewed every change. In [interviews about code review][Review practices], five practitioners described automating routine checks so reviewers could concentrate on design decisions. To compare the effort involved, we would also need to count the hours spent writing checks and handling exceptions.",
       "question": "For two similar batches of files, compare review time and rework with and without a shared check. How many batches would cover the time it took to write the check?",
       "sources": {
         "Asana migration": "https://openai.com/index/asana/",

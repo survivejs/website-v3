@@ -151,8 +151,12 @@
 .fr-trends p { font-size: 1.03rem; line-height: 1.55; margin: .55rem 0; }
 .fr-trends > p { font-size: .96rem; margin: 0 0 1.2rem; color: var(--soft); }
 .fr-trends .fr-question { font-weight: 600; }
-.fr-trends .fr-refs { font-size: .94rem; }
-.fr-refs a { text-decoration: underline; }
+.friday :is(.fr-trends, .fr-overview) p a {
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .17em;
+}
+.friday :is(.fr-trends, .fr-overview) p a:hover { text-decoration-thickness: .13em; }
 section.fr-trends { padding-top: 1.45rem; }
 section.fr-trends h2 { margin-bottom: .75rem; }
 .friday:has(.fr-status:not([hidden])) .fr-trends { display: none; }
@@ -160,4 +164,46 @@ section.fr-trends h2 { margin-bottom: .75rem; }
   .fr-search input { font-size: 1rem; }
   .fr-only { font-size: .91rem; }
   .fr-week .fr-date { font-size: .7rem; }
+}
+.fr-overview { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.fr-contents { position: sticky; top: 5rem; }
+.fr-contents p { color: var(--soft); margin: .8rem 0 1rem; }
+.fr-contents a {
+  display: block;
+  border-top: 1px solid var(--rule);
+  padding: .8rem 0;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.fr-contents a:last-child { border-bottom: 1px solid var(--rule); }
+.fr-overview :is(section, details, [id^="theme-"]) { scroll-margin-top: 5rem; }
+.fr-latest .fr-top { gap: .25rem .75rem; flex-wrap: wrap; }
+.fr-latest h2.fr-date { font-family: inherit; font-weight: 650; }
+.fr-overview [id^="theme-"] { border-top: 1px solid var(--rule); padding: 1.65rem 0 2rem; }
+.fr-overview h3, .fr-overview #earlier h2 {
+  font: 400 clamp(1.75rem, 3vw, 2.45rem)/1.12 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.fr-overview [id^="theme-"] p { max-width: 68ch; margin-top: 1rem; font-size: 1.1rem; line-height: 1.65; }
+.fr-overview .fr-question {
+  padding: .8rem 1.1rem;
+  background: var(--editorial-tint, #dfede4);
+  border-left: 3px solid var(--accent);
+  font-weight: 550;
+}
+.fr-overview #earlier h2 { border-top: 2px solid var(--ink); padding: 1.4rem 0; }
+.fr-history { border-top: 1px solid var(--rule); }
+.fr-history summary { line-height: 1.5; }
+.fr-history summary span { display: block; margin-top: .35rem; }
+.fr-history h3 { font-size: 1.65rem; }
+.fr-history [id^="theme-"] { padding: 1.25rem 0; }
+@media (max-width: 53rem) {
+  .fr-contents { position: static; }
+  .fr-contents a { padding-block: .65rem; }
+  .fr-contents p { margin-top: 0; }
+  .fr-overview [id^="theme-"] p { font-size: 1.03rem; }
+}
+@media print {
+  .fr-contents { display: none; }
 }

@@ -116,7 +116,7 @@
   "trends": [
     {
       "title": "Who notices when a choice expires?",
-      "summary": "September’s control study asked whether an agent could see the current selection. In October, DynaRev changed what a user wanted during the task. EnvOS changed what the service could offer. In one booking experiment, showing the updated value worked much better than reminding the agent to check again. A new request and an expired option call for different tests.",
+      "summary": "[September’s Affora study][Affora] asked whether an agent could see the current selection. Two October experiments asked what happens when that selection becomes outdated. [DynaRev][DynaRev] changed the user’s request mid-task. [EnvOS][EnvOS] changed what the service could offer. In 16 clinic booking tasks, one model succeeded twice when reminded to check again and 15 times when shown the new value. The same model checked for updates on its own in an insurance task.",
       "question": "Change the requested time in one run and withdraw the selected slot in another. Which event does the agent notice before it submits the form?",
       "sources": {
         "Affora": "https://arxiv.org/abs/2609.19125",
@@ -126,7 +126,7 @@
     },
     {
       "title": "How often will the faster code run?",
-      "summary": "September’s conversation compression study reported savings on the model bill. Two October experiments considered energy at different stages. One estimated that running a team of agents took more energy on average than a single query. In a separate study, even the two configurations that produced code cheaper to run needed roughly a million executions or more to recover the energy spent optimizing it.",
+      "summary": "[Shortening conversation histories][Conversation costs] cut the model bill in a September experiment. The electricity savings remained unknown. In October, [a comparison of five engineering tasks][Energy used by agents] estimated that teams of agents used 6.36 times as much energy per task as a single model query, on average. A separate [study of code optimization][Code optimization] followed the cost through to execution. Only two of 44 configurations produced code that used less energy than the reference solutions. The authors estimated it would take one to ten million runs to recover the energy spent optimizing the code.",
       "question": "Measure the cost of making a change once and the saving per request. At the route’s current traffic, would the saving repay the work before the next release?",
       "sources": {
         "Conversation costs": "https://arxiv.org/abs/2609.26779",
