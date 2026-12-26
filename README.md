@@ -148,7 +148,12 @@ For each theme in a cross-week synthesis, add a `trends` entry with a
 exact reading URLs from at least two editions up to that Friday. In the
 summary, link each study where you discuss it. Write
 `[September’s Affora study][Control study]` to use the URL stored under
-`Control study` in that theme’s `sources`. Every key needs an inline reference.
+`Control study` in that theme’s `sources`. Keep the summary to one paragraph
+of plain text and reference links. Cite every source in the paragraph.
+
+At build time, ScholarMark resolves these Markdown links using the definitions
+in `sources`. The build checks that every link points to a listed reading and
+uses the same HTML for the archive, dated edition, trends page and RSS feed.
 Only the summary supports this markup. See the 25 December 2026 edition for
 an example.
 

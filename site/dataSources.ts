@@ -1,5 +1,6 @@
+import { createHash } from "node:crypto";
 import path from "node:path";
-import { archiveBody, editions, issuePage, trendsBody } from "./utilities/shortlist.ts";
+import { archiveBody, editions, issuePage as renderIssuePage, trendsBody } from "./utilities/shortlist.ts";
 import { createGitHistoryReader } from "./utilities/gitHistory.ts";
 import removeMarkdown from "remove-markdown";
 import getMarkdown from "./transforms/markdown.ts";
@@ -147,12 +148,18 @@ The book content was developed during many years with the help of the community 
     return editions(data);
   }
 
+  async function shortlistStylesheet() {
+    const css = await load.textFile("./assets/shortlist/archive.css");
+    const version = createHash("sha256").update(css).digest("hex").slice(0, 16);
+    return `/shortlist/archive.css?v=${version}`;
+  }
+
   async function shortlistArchive() {
-    return { body: archiveBody(await indexShortlist()) };
+    return { body: archiveBody(await indexShortlist()), stylesheet: await shortlistStylesheet() };
   }
 
   async function shortlistTrends() {
-    return { body: trendsBody(await indexShortlist()) };
+    return { body: trendsBody(await indexShortlist()), stylesheet: await shortlistStylesheet() };
   }
 
   async function indexPapers(directory: string) {
@@ -439,7 +446,9 @@ The book content was developed during many years with the help of the community 
     indexShortlist,
     shortlistArchive,
     shortlistTrends,
-    issuePage,
+    async issuePage(issue: Parameters<typeof renderIssuePage>[0]) {
+      return { ...renderIssuePage(issue), stylesheet: await shortlistStylesheet() };
+    },
     indexTopics,
     processBlogPost,
     processChapter,

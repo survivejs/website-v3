@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { escapeHtml } from "./metadata.ts";
 import { archiveBody, editions, feed, issuePage, trendsBody } from "./shortlist.ts";
 
 const directory = "pages/shortlist";
@@ -53,14 +54,13 @@ test("RSS includes complete readings, linked trends and HTML-safe source text", 
   assert.ok(entry.includes("Check &amp;lt;form&amp;gt; &amp;amp; &amp;lt;/description&amp;gt;."));
   assert.ok(entry.includes("Try a second request."));
   assert.ok(entry.includes("https://example.com/research/shortlist/2026-12-11/#trends"));
-  for (const text of ["Action types", "What changed?", earlier.link, "the first &amp;lt;test&amp;gt;", "today’s results"]) {
-    assert.ok(entry.includes(text));
-  }
+  const paragraph = weeks[0].trends![0].summaryHtml;
+  assert.ok(paragraph.includes('<a href="https://example.org/prior" rel="external">the first &#x3C;test></a>'));
+  assert.ok(paragraph.includes('<a href="https://example.org/study?a=1&#x26;b=2" rel="external">today’s results</a>'));
+  for (const text of ["Action types", "What changed?", escapeHtml(paragraph)]) assert.ok(entry.includes(text));
   assert.ok(entry.includes("https://example.com/research/shortlist/trends/"));
-  assert.ok(entry.includes('a href=&quot;https://example.org/study?a=1&amp;amp;b=2&quot; rel=&quot;external&quot;&gt;today’s results&lt;/a&gt;'));
   for (const surface of [archiveBody(weeks), issuePage(weeks[0]).body, trendsBody(weeks)]) {
-    assert.ok(surface.includes('<a href="https://example.org/prior" rel="external">the first &lt;test&gt;</a>'));
-    assert.ok(surface.includes('<a href="https://example.org/study?a=1&amp;b=2" rel="external">today’s results</a>'));
+    assert.ok(surface.includes(paragraph));
     assert.doesNotMatch(surface, /\[New\]|<test>/);
   }
 });
@@ -91,8 +91,12 @@ test("every source must appear in the prose and match a reading available that F
       ? { ...issue, trends: [{ title: "Case", summary, question: "Test?", sources: { a, b: second } }] }
       : issue));
   assert.throws(() => example("[Current][a] only."), /Missing inline/);
-  assert.throws(() => example("[Current][a] and [earlier][missing]."), /Invalid inline/);
-  assert.throws(() => example("[Current][a] [earlier][b] [typo]."), /Malformed inline/);
+  assert.doesNotThrow(() => example("[Current][A] and [earlier][B]."));
+  assert.throws(() => example("[Current][a] and [earlier][missing]."), /Unresolved inline/);
+  assert.throws(() => example("[Current][a] [earlier][b] [typo]."), /Unresolved inline/);
+  assert.throws(() => example("[Current][a] [earlier][b] [other](https://example.org/unknown)"), /links to listed readings/);
+  assert.throws(() => example("[Current][a] [earlier][b] :ref[missing]"), /Missing label/);
+  assert.throws(() => example("[Current][a]\n\n[Earlier][b]"), /one paragraph/);
   assert.throws(() => example("[Current][a] and [future][b].", later.items[0].link), /Trends must cite/);
 });
 

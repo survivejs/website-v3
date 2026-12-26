@@ -1,3 +1,4 @@
+import { renderTreeSync, toHtml } from "scholarmark";
 import { escapeHtml as esc } from "./metadata.ts";
 
 export const archive = "/research/shortlist/";
@@ -14,7 +15,10 @@ type Issue = {
   slug: string; title: string; intro: string; items: Reading[]; trends?: Trend[];
 };
 type Link = { url: string; date: string };
-type Edition = Issue & { url: string; date: string; older?: Link; newer?: Link };
+type PublishedTrend = Trend & { summaryHtml: string };
+type Edition = Omit<Issue, "trends"> & {
+  trends?: PublishedTrend[]; url: string; date: string; older?: Link; newer?: Link;
+};
 
 function validDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value))
@@ -34,34 +38,40 @@ function fields(data: object, strings: string[], other: string[]) {
     strings.every((key) => typeof values[key] === "string" && values[key].trim());
 }
 
-// Only [readable phrase][source key] is markup. The URLs come from verified readings.
-function linkedSummary({ summary, sources, title }: Trend) {
-  const links = new Map(Object.entries(sources));
-  const unused = new Set(links.keys());
-  function plain(text: string) {
-    if (text.includes("[") || text.includes("]")) {
-      throw new Error("Malformed inline reference in " + title);
+// ScholarMark resolves Markdown reference links. Check the sanitized result against
+// the edition's source list before sharing the same paragraph across HTML and RSS.
+function renderTrend(trend: Trend): PublishedTrend {
+  const { summary, sources, title } = trend;
+  const definitions = Object.entries(sources).map(([key, url]) => `[${key}]: <${url}>`);
+  const { tree, diagnostics } = renderTreeSync([summary, "", ...definitions].join("\n"), "");
+  const error = diagnostics.find(item => item.severity === "error");
+  if (error) throw new Error(`${title} — ${error.message}`);
+  const [paragraph] = tree.children;
+  if (tree.children.length !== 1 || paragraph.type !== "element" || paragraph.tagName !== "p") {
+    throw new Error("Expected one paragraph in " + title);
+  }
+  paragraph.properties = {};
+  const cited = new Set<string>();
+  const urls = Object.values(sources);
+  for (const node of paragraph.children) {
+    if (node.type === "text") {
+      // Markdown leaves unresolved references in the text.
+      if (node.value.includes("[") || node.value.includes("]")) {
+        throw new Error("Unresolved inline reference in " + title);
+      }
+      continue;
     }
-    return esc(text);
-  }
-  let html = "";
-  let offset = 0;
-  for (const match of summary.matchAll(/\[([^\[\]]+)\]\[([^\[\]]+)\]/g)) {
-    const [token, phrase, key] = match;
-    const link = links.get(key);
-    if (!link || !phrase.trim() || !key.trim()) {
-      throw new Error("Invalid inline reference " + token + " in " + title);
+    if (node.type !== "element" || node.tagName !== "a" ||
+        typeof node.properties.href !== "string" || !urls.includes(node.properties.href) ||
+        !node.children.every(child => child.type === "text") ||
+        !node.children.some(child => child.type === "text" && child.value.trim())) {
+      throw new Error("Expected plain text and links to listed readings in " + title);
     }
-    html += plain(summary.slice(offset, match.index));
-    html += `<a href="${esc(link)}" rel="external">${esc(phrase)}</a>`;
-    unused.delete(key);
-    offset = match.index! + token.length;
+    cited.add(node.properties.href);
+    node.properties = { href: node.properties.href, rel: ["external"] };
   }
-  html += plain(summary.slice(offset));
-  if (unused.size) {
-    throw new Error("Missing inline references in " + title + " — " + [...unused].join(", "));
-  }
-  return html;
+  if (cited.size !== urls.length) throw new Error("Missing inline references in " + title);
+  return { ...trend, summaryHtml: toHtml(tree) };
 }
 
 export function editions(input: Issue[]): Edition[] {
@@ -93,16 +103,16 @@ export function editions(input: Issue[]): Edition[] {
       if (seen.has(url.href)) throw new Error("Repeated shortlist source: " + item.link);
       seen.add(url.href);
     }
-    for (const trend of issue.trends ?? []) {
+    const trends = issue.trends?.map(trend => {
       const sources = Object.values(trend.sources);
       const weeks = new Set(sources.map(link => dates.get(link)));
       if (!fields(trend, ["title", "summary", "question"], ["sources"])
         || weeks.size < 2 || [...weeks].some(date => !date || date > slug)) {
         throw new Error("Trends must cite readings from at least two editions through " + slug);
       }
-      linkedSummary(trend);
-    }
-    return { ...issue, ...links[i], newer: links[i - 1], older: links[i + 1] };
+      return renderTrend(trend);
+    });
+    return { ...issue, trends, ...links[i], newer: links[i - 1], older: links[i + 1] };
   });
 }
 
@@ -141,15 +151,15 @@ const about = `<p class="fr-about">AI-assisted selection and summaries. Dates re
 const scope = "These comparisons draw on the weekly selections. They cannot tell us how common a practice is across the field.";
 const historyNote = "The August–December 2026 editions draw on the original weekly selections. The month-end syntheses were written in December using sources available by each edition’s date.";
 
-function themes(trends: Trend[], slug?: string) {
+function themes(trends: PublishedTrend[], slug?: string) {
   return trends.map((trend, i) => {
     const id = slug ? ` id="theme-${slug}-${i + 1}"` : "";
-    return `<div${id}><h3>${esc(trend.title)}</h3><p>${linkedSummary(trend)}</p>
+    return `<div${id}><h3>${esc(trend.title)}</h3>${trend.summaryHtml}
       <p class="fr-question">${esc(trend.question)}</p></div>`;
   }).join("");
 }
 
-function trendContent(trends: Trend[]) {
+function trendContent(trends: PublishedTrend[]) {
   return `<p>${scope}</p>${themes(trends)}`;
 }
 
@@ -165,7 +175,7 @@ function synthesis(issue: Edition, full: boolean) {
 }
 
 export function trendsBody(issues: Edition[]) {
-  const [latest, ...earlier] = issues.filter((issue): issue is Edition & { trends: Trend[] } =>
+  const [latest, ...earlier] = issues.filter((issue): issue is Edition & { trends: PublishedTrend[] } =>
     Boolean(issue.trends?.length)
   );
   const header = `<div class="fr-top"><a href="${archive}">← Friday Research Shortlist</a>${rssLink("RSS feed")}</div>
@@ -185,8 +195,10 @@ export function trendsBody(issues: Edition[]) {
     <div class="fr-columns fr-overview">
       <nav class="fr-contents" aria-label="On this page">
         <p class="fr-date">In this synthesis</p>
-        ${latest.trends.map((t, i) => `<a href="#theme-${latest.slug}-${i + 1}">${esc(t.title)}</a>`).join("")}
-        ${history ? '<a href="#earlier">Earlier syntheses ↓</a>' : ""}
+        <ul>
+          ${latest.trends.map((t, i) => `<li><a href="#theme-${latest.slug}-${i + 1}">${esc(t.title)}</a></li>`).join("\n")}
+        </ul>
+        ${history ? '<p class="fr-previous"><a href="#earlier">Earlier syntheses ↓</a></p>' : ""}
       </nav>
       <div>
         <section id="trends-${latest.slug}" class="fr-latest">
