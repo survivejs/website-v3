@@ -6,14 +6,14 @@ authors: "Juho Vepsäläinen and Petri Vuorimaa"
 venue: "ICWE"
 publisher: "https://doi.org/10.1007/978-3-031-09917-5_32"
 pdf: "https://aaltodoc.aalto.fi/server/api/core/bitstreams/a0bbd5d2-410c-4199-9142-f94685cf3b4b/content"
-abstractLabel: "Author’s note"
+abstractLabel: "Springer abstract"
 topic: "Frameworks & tooling"
 secondaryTopic: "Architecture & APIs"
 website: "https://research.aalto.fi/en/publications/bridging-static-site-generation-withthedynamic-web/"
 websiteLabel: "Read the paper at Aalto"
 description: "The authors show how Gustwind generates static pages from a JSON site description. They propose giving a browser editor access to the same description."
 order: 17
-abstract: "Petri Vuorimaa and I explored how a JSON site definition could support both static site generation and editing in the browser. The paper draws on my work on Gustwind, the site generator I use for SurviveJS."
+abstract: "Historically web sites have been developed using HTML for their markup either by authoring it directly or through abstraction to generate it. The currently available tools exist in a continuum of static, developer-oriented tools and dynamic services that cater to non-technical users. In this paper, we propose an approach that sits in the middle by using JSON for site definitions. The definition is leveraged on the client-side for editing, bridging the continuum’s ends."
 relatedPapers: ["edge-computing-static-sites"]
 ---
 

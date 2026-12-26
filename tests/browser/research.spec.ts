@@ -116,13 +116,21 @@ test("a paper's direct URL includes its findings, abstract and source", async ({
   await expect(page).toHaveURL(/\/research\/#selected-papers$/);
 });
 
-test("the catalog and paper pages identify alternative abstract sources", async ({
+test("the catalog and paper pages show the same published abstracts", async ({
   page,
 }) => {
-  for (const [slug, label] of [
-    ["resumability", "ResearchGate abstract"],
-    ["static-generation-dynamic-web", "Author’s note"],
-  ]) {
+  for (const [slug, label, opening] of [
+    [
+      "resumability",
+      "IEEE Access abstract",
+      /^World Wide Web was originally meant/,
+    ],
+    [
+      "static-generation-dynamic-web",
+      "Springer abstract",
+      /^Historically web sites have been developed/,
+    ],
+  ] as const) {
     const url = `/research/${slug}/`;
     await page.goto("/research/");
     const entry = page.locator("#paper-results details").filter({
@@ -131,8 +139,12 @@ test("the catalog and paper pages identify alternative abstract sources", async 
     await entry.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(entry.getByText(label, { exact: true })).toBeVisible();
+    const abstract = entry.getByText(opening);
+    await expect(abstract).toBeVisible();
+    const text = await abstract.innerText();
     await page.goto(url);
-    await expect(page.locator("article details summary")).toHaveText(label);
+    await page.getByText(label, { exact: true }).click();
+    await expect(page.locator(".paper-abstract")).toHaveText(text);
   }
 });
 
