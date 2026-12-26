@@ -66,6 +66,17 @@ test("research trends link studies in context and preserve earlier syntheses wit
   await expect(page.getByRole("heading", { name: "Research trends", level: 1 })).toBeVisible();
   await expect(page.locator(`head link[rel="alternate"][href="${rss}"]`)).toHaveCount(1);
   await expect(page.locator(".fr-latest h3").first()).toBeVisible();
+  await expect(page.locator('head link[href^="/shortlist/archive.css"]'))
+    .toHaveAttribute("href", /^\/shortlist\/archive\.css\?v=[a-f0-9]{16}$/);
+  await expect(page.locator(".fr-contents ul li > a")).toHaveCount(await page.locator(".fr-latest h3").count());
+  const rows = await page.locator(".fr-contents a").evaluateAll(links => links.map(link => {
+    const { top, bottom, height } = link.getBoundingClientRect();
+    return { top, bottom, height };
+  }));
+  for (const [i, row] of rows.entries()) {
+    expect(row.height).toBeGreaterThanOrEqual(44);
+    if (i) expect(row.top).toBeGreaterThan(rows[i - 1].bottom);
+  }
   await page.locator(".fr-contents a").first().click();
   await expect(page.locator(".fr-latest [id^='theme-']").first()).toBeInViewport();
   const snapshot = page.locator("#trends-2026-12-25");

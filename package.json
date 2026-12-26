@@ -48,6 +48,7 @@
     "prettier": "3.9.5",
     "remove-markdown": "0.6.4",
     "satteri": "0.9.5",
+    "scholarmark": "0.10.3",
     "typescript": "7.0.2",
     "wrangler": "4.111.0"
   },
