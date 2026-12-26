@@ -11,6 +11,8 @@ type ResearchFeedContext = {
   url: string;
   meta: { url: string; title: string; description: string; language: string };
   papers?: (CatalogEntry & {
+    authors: string;
+    publication: string;
     description: string;
     status?: string;
     url: string;
@@ -33,8 +35,8 @@ function renderResearchFeed({
     ...paper,
     category: paper.status || "Research paper",
     url: canonicalUrl(meta.url, paper.url),
-    description: `${paper.status || "Research paper"} (${paper.year}) — ${paper.description}`,
-    author: undefined,
+    description: `${paper.publication} — ${paper.description}`,
+    author: paper.authors,
   }));
   const thesisItems = theses.map((thesis) => ({
     ...thesis,

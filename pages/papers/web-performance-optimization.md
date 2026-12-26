@@ -2,6 +2,10 @@
 title: "Overview of Web Application Performance Optimization Techniques"
 question: "How can developers improve the way a web application delivers content?"
 year: 2025
+authors: "Juho Vepsäläinen, Arto Hellas and Petri Vuorimaa"
+venue: "WEBIST Revised Selected Papers (LNBIP)"
+publisher: "https://doi.org/10.1007/978-3-031-89621-7_3"
+pdf: "https://arxiv.org/pdf/2412.07892"
 topic: "Performance"
 website: "https://www.researchgate.net/publication/386876899_Overview_of_Web_Application_Performance_Optimization_Techniques"
 websiteLabel: "Read about web performance"

@@ -2,13 +2,15 @@
 title: "Bridging Static Site Generation with the Dynamic Web"
 question: "Can one site description support both static publishing and browser editing?"
 year: 2022
+authors: "Juho Vepsäläinen and Petri Vuorimaa"
+venue: "ICWE"
+publisher: "https://doi.org/10.1007/978-3-031-09917-5_32"
+pdf: "https://aaltodoc.aalto.fi/server/api/core/bitstreams/a0bbd5d2-410c-4199-9142-f94685cf3b4b/content"
 abstractLabel: "Author’s note"
 topic: "Frameworks & tooling"
 secondaryTopic: "Architecture & APIs"
 website: "https://research.aalto.fi/en/publications/bridging-static-site-generation-withthedynamic-web/"
 websiteLabel: "Read the paper at Aalto"
-seeAlso: "https://doi.org/10.1007/978-3-031-09917-5_32"
-seeAlsoLabel: "Publisher version (ICWE 2022)"
 description: "The authors propose a shared JSON description so that a site built from static files can also be edited in a browser."
 order: 17
 abstract: "Petri Vuorimaa and I explored how a JSON site definition could support both static site generation and editing in the browser. The paper draws on my work on Gustwind, the site generator I use for SurviveJS."

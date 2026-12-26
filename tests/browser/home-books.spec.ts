@@ -74,3 +74,59 @@ for (const book of books) {
     ).toBeVisible();
   });
 }
+
+test("the profile links research and teaching to published work and the MSc thesis", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Juho Vepsäläinen"
+  );
+  const profile = page.getByRole("navigation", { name: "Profile" });
+  await expect(profile).toHaveCSS("display", "flex");
+  await profile.getByRole("link", { name: "Research" }).click();
+  await expect(page.locator("#research-directions")).toBeInViewport();
+  await expect(page.locator(".home-directions li")).toHaveCount(3);
+  await expect(page.locator(".home-lead .paper-credit")).toContainText(
+    "ACM Transactions on the Web"
+  );
+  await expect(
+    page.locator(".home-lead a[href='https://doi.org/10.1145/3836737']")
+  ).toBeVisible();
+  await expect(page.locator(".home-papers")).toContainText(
+    "Journal of Web Engineering"
+  );
+  await expect(page.locator(".home-papers")).toContainText(
+    "Software: Practice and Experience · 2026 · Accepted for publication"
+  );
+  await profile.getByRole("link", { name: "Teaching" }).click();
+  await expect(page.locator("#teaching")).toBeInViewport();
+  await page.getByRole("link", { name: "MSc thesis", exact: true }).click();
+  await expect(page.locator(".thesis-entry[open]:target")).toContainText(
+    "Pyry Pohjalainen"
+  );
+});
+
+test("the teaching section links to the coauthored journal article", async ({
+  page,
+}) => {
+  await page.goto("/#teaching");
+  await page.getByRole("link", { name: "AI Magazine" }).click();
+  await expect(page).toHaveURL("/research/ai-in-web-development/");
+  await expect(page.locator("article .paper-credit")).toContainText(
+    "Pyry Pohjalainen and Juho Vepsäläinen"
+  );
+});
+
+test("the profile links to the project timeline on About me", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const profile = page.getByRole("navigation", { name: "Profile" });
+  await profile.getByRole("link", { name: "About me" }).click();
+  await expect(page.locator(".home-timeline li")).toHaveCount(4);
+  await expect(page.locator("html")).toHaveJSProperty(
+    "scrollWidth",
+    viewport.width
+  );
+});

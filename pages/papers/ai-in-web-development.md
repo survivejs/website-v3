@@ -2,6 +2,10 @@
 title: "Artificial intelligence for web development: Perspectives from the industry"
 question: "Where do AI tools help web developers in their daily work?"
 year: 2026
+authors: "Pyry Pohjalainen and Juho Vepsäläinen"
+venue: "AI Magazine"
+publisher: "https://doi.org/10.1002/aaai.70051"
+pdf: "https://www.researchgate.net/journal/AI-Magazine-2371-9621/publication/400580916_Artificial_intelligence_for_web_development_Perspectives_from_the_industry/links/6988e895ca66ef6ab9915e58/Artificial-intelligence-for-web-development-Perspectives-from-the-industry.pdf"
 topic: "AI"
 website: "https://www.researchgate.net/publication/400580916_Artificial_intelligence_for_web_development_Perspectives_from_the_industry"
 websiteLabel: "Read about the usage of AI in web development"

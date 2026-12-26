@@ -228,3 +228,39 @@ test("research headings have shareable permalinks", async ({ page }) => {
   );
   await expect(page.locator("h3:target")).toBeInViewport();
 });
+
+test("papers are searchable by contributor and venue with consistent credits and sources", async ({
+  page,
+}) => {
+  await page.goto("/research/#selected-papers");
+  const papers = page.locator("#paper-results details");
+  const count = await papers.count();
+  expect(count).toBeGreaterThan(0);
+  await expect(papers.locator("summary .paper-credit")).toHaveCount(count);
+  await page.getByText("Search papers", { exact: true }).click();
+  await page
+    .getByRole("searchbox", { name: "Search papers" })
+    .fill("Kalliola ACM");
+  const result = page.locator("#paper-results details:visible");
+  await expect(result).toHaveCount(1);
+  const credit = await result.locator(".paper-credit").innerText();
+  expect(credit).toContain("Janne Kalliola and Juho Vepsäläinen");
+  expect(credit).toContain("ACM Transactions on the Web");
+  await result.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  const pdf = await result
+    .getByRole("link", { name: /^PDF of / })
+    .getAttribute("href");
+  expect(pdf).toMatch(/^https:/);
+  await result.locator("summary a").click();
+  await expect(page.locator("article .paper-credit")).toHaveText(credit, {
+    useInnerText: true,
+  });
+  await expect(page.getByRole("link", { name: /^PDF of / })).toHaveAttribute(
+    "href",
+    pdf!
+  );
+  await expect(
+    page.getByRole("link", { name: /^Publisher page for / })
+  ).toHaveAttribute("href", "https://doi.org/10.1145/3836737");
+});

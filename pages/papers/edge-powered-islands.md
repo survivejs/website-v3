@@ -2,6 +2,10 @@
 title: "The Potential of Serverless Edge-powered Islands for Web Development"
 question: "Can a static page load its interactive parts closer to the reader?"
 year: 2025
+authors: "Juho Vepsäläinen, Petri Vuorimaa and Arto Hellas"
+venue: "Journal of Web Engineering"
+publisher: "https://doi.org/10.13052/jwe1540-9589.2411"
+pdf: "https://journals.riverpublishers.com/index.php/JWE/article/download/26299/21497/106545"
 topic: "Cloud & edge"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/389710018_The_Potential_of_Serverless_Edge-powered_Islands_for_Web_Development"

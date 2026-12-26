@@ -120,6 +120,7 @@ The book content was developed during many years with the help of the community 
 
     return {
       ...data,
+      publication: [data.venue, data.year, data.status].filter(Boolean).join(" · "),
       question: data.question as string,
       relatedPapers: (data.relatedPapers ?? []) as string[],
       year: Number(data.year),

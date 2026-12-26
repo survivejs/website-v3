@@ -2,6 +2,9 @@
 title: "ECMAScript - The journey of a programming language from an idea to a standard"
 question: "How did ECMAScript become the web’s dominant programming language?"
 year: 2023
+authors: "Juho Vepsäläinen"
+venue: "EURAS & SIIT"
+pdf: "https://arxiv.org/pdf/2305.01373"
 topic: "Languages & standards"
 website: "https://www.researchgate.net/publication/370469740_ECMAScript_-_The_journey_of_a_programming_language_from_an_idea_to_a_standard"
 websiteLabel: "Read about ECMAScript"

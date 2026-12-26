@@ -12,16 +12,11 @@
         &href="(get props url)"
         &children="(get props title)"
       />
-      <span
-        class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"
-      >
-        <span>
-          <span &children="(get props year)" />
-          <span
-            &visibleIf="(get props status)"
-            &children="(concat ' · ' (get props status))"
-          />
-        </span>
+      <PaperCredit
+        &authors="(get props authors)"
+        &publication="(get props publication)"
+      />
+      <span class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
         <span
           class="research-topic bg-secondary px-2 py-1 text-xs"
           &children="(get props topic)"
@@ -41,11 +36,10 @@
           &href="(get props website)"
           &children="(get props websiteLabel 'Read paper')"
         />
-        <SiteLink
-          &visibleIf="(get props seeAlso)"
-          class="inline-flex items-center min-h-11"
-          &href="(get props seeAlso)"
-          &children="(get props seeAlsoLabel 'See also')"
+        <PaperSources
+          &title="(get props title)"
+          &publisher="(get props publisher)"
+          &pdf="(get props pdf)"
         />
       </div>
     </div>

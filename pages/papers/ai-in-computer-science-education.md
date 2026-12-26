@@ -2,6 +2,8 @@
 title: "Artificial intelligence for computer science education - hype or help?"
 question: "How should computing courses adapt when AI can write code?"
 year: 2026
+authors: "Juho Vepsäläinen and Petri Juntunen"
+pdf: "https://www.researchgate.net/profile/Juho-Vepsaelaeinen/publication/400516716_Artificial_intelligence_for_computer_science_education_-_hype_or_help/links/6985d07064ca8a38208a467a/Artificial-intelligence-for-computer-science-education-hype-or-help.pdf"
 topic: "AI"
 secondaryTopic: "Education"
 status: "Preprint"
