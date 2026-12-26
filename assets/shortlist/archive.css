@@ -212,8 +212,6 @@ section.fr-trends h2 { margin-bottom: .75rem; }
   .fr-contents { display: none; }
 }
 
-/* Keep the white reading surface local to the shortlist. */
-body:has(.friday) { --editorial-paper: #fff; }
 .fr-nav, .fr-actions, .fr-downloads {
   display: flex;
   align-items: center;
