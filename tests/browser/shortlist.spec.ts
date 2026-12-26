@@ -2,9 +2,13 @@ import { expect, test } from "@playwright/test";
 
 const path = "/research/shortlist/";
 test("filter the archive and read a dated synthesis on mobile", async ({ page }) => {
+  // The filters work offline. Ignore shared third-party scripts and styles.
+  await page.route("https://cdn.jsdelivr.net/**", route => route.abort());
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/research/");
-  await page.getByRole("link", { name: "Friday Research Shortlist" }).first().click();
+  const link = page.getByRole("link", { name: "Friday Research Shortlist" }).first();
+  await expect(link).toHaveAttribute("href", path);
+  await page.goto(path, { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(path);
   const search = page.getByRole("searchbox", { name: "Search readings" });
   await search.fill("Spec Decay in OpenSpec");
@@ -13,7 +17,10 @@ test("filter the archive and read a dated synthesis on mobile", async ({ page })
   await page.getByLabel("Filter by topic").selectOption("Energy");
   await expect(matches).toHaveCount(0);
   await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(search).toHaveValue("");
+  await expect(search).toBeFocused();
   const week = page.locator("#week-2026-12-25");
+  await expect(week.locator("li:visible")).toHaveCount(7);
   await week.locator("li summary").first().click();
   await expect(week.locator("li .fr-source").first()).toHaveAttribute("href", /^https:/);
   await week.locator(".fr-trends summary").click();
