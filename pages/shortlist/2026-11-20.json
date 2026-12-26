@@ -1,0 +1,116 @@
+{
+  "title": "Does the refactoring save energy?",
+  "intro": "Measure the program after a change, then count the work it took to produce the change. Those two measurements can lead to different conclusions.",
+  "items": [
+    {
+      "title": "Identifying and Repairing Energy Smells with Agent Skills",
+      "link": "https://arxiv.org/abs/2611.23203",
+      "authors": "Mohammadjavad Mehditabar, Saurabhsingh Rajput, and Tushar Sharma",
+      "date": "2026-11-17",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "DR. GREENS uses a taxonomy of Python energy smells and independently verifies each repair for behavior and energy use. Across 258 measured repairs on three repositories, 68.6% saved energy.",
+      "why": "Test whether a similar taxonomy can guide web refactorings, with separate measurements for client computation, transfers, and server execution. A lab could have students verify both behavior and energy effects."
+    },
+    {
+      "title": "Re-Reading Is Not Free: Token Traces and Cache-Aware Energy Estimation for LLM Agents in Software Engineering",
+      "link": "https://arxiv.org/abs/2611.20873",
+      "authors": "Tina Vartziotis et al.",
+      "date": "2026-11-16",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Cached context accounted for 94.8% of API-reported tokens across 42 development sessions. Two energy models estimate about 250 kWh and 10 kWh for the same workload, and neither has been validated for long cached contexts.",
+      "why": "Track cache reads and delegated work alongside output tokens. Have students explain why two accounting methods assign such different costs to the same run."
+    },
+    {
+      "title": "Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs",
+      "link": "https://arxiv.org/abs/2611.24661",
+      "authors": "Renaud Pawlak, Armen Sulejmani, and Jordi Cabot",
+      "date": "2026-11-18",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "The model uses metadata to generate a reusable program that executes alongside the data. The paper includes a cost model and three applications. Its experiments leave deployment energy savings open.",
+      "why": "This suggests an experiment on whether machine-readable hypermedia or DSLs can give agents enough information to generate reusable programs with less repeated inference."
+    },
+    {
+      "title": "Is This Code Mine? Student Ownership When AI Agents Write the Spec and the Code",
+      "link": "https://arxiv.org/abs/2611.21501",
+      "authors": "Gustavo Pinto, Enne Rebeca Silva de Freitas, and Danilo Monteiro Ribeiro",
+      "date": "2026-11-16",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "In a course assignment involving 18 pairs, agents wrote 69% of the specifications. Many students struggled to explain or modify the resulting code independently.",
+      "why": "In project courses, assess students’ reasoning about design choices, review of generated code, and ability to make a follow-up change independently."
+    },
+    {
+      "title": "Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions",
+      "link": "https://arxiv.org/abs/2611.23353",
+      "authors": "Song Xu",
+      "date": "2026-11-17",
+      "type": "Preprint",
+      "topic": "Hypermedia",
+      "must": false,
+      "summary": "The study injects failures after state-changing tool calls. Combining an action ledger, target-side idempotency, and reconciliation prevents repeated effects in the tested crash-and-replay cases, at a throughput cost.",
+      "why": "Use a lost response after a form submission to teach the distinction between discovering a transition, retrying safely, and confirming the outcome."
+    },
+    {
+      "title": "Mind the Gap: A Deployed Multi-Agent System for Documentation Maintenance",
+      "link": "https://arxiv.org/abs/2611.23142",
+      "authors": "Lorenzo Masoero",
+      "date": "2026-11-17",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "TriAgent surfaced 92 documentation gaps from 499 tickets in shadow mode. In 35 paired cases, blinded judges preferred answers produced after documentation repair in 71.4% of cases. The evaluation relied partly on model judges.",
+      "why": "Treat maintained documentation as organizational memory. The same approach can be studied with architecture decision records or machine-readable descriptions of application capabilities."
+    },
+    {
+      "title": "The Comprehension Gap in LLM-Assisted Software Development: An Experiment",
+      "link": "https://arxiv.org/abs/2611.24216",
+      "authors": "Julian Oertel, Jil Klünder, and Regina Hebig",
+      "date": "2026-11-18",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "In a crossover experiment with 35 participants, programming was faster with LLM assistance. For self-written code, participants solved the follow-up comprehension task 20% faster and found 11% more injected mutations than for generated code.",
+      "why": "Measure human comprehension separately from agent productivity. A teaching exercise can pair code generation with later code diagnosis and modification."
+    },
+    {
+      "title": "From Code Review Comments to Reuse in Production: An Industrial Study of Extracted Rules",
+      "link": "https://arxiv.org/abs/2611.25918",
+      "authors": "Mutsuha Asada et al.",
+      "date": "2026-11-19",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "A 65-day industrial study found that counts of rule mentions gave a weak picture of whether extracted code review rules preserved their sources or led to code changes.",
+      "why": "When studying agent skills as organizational memory, track whether a rule keeps its original rationale, scope, and supporting evidence."
+    },
+    {
+      "title": "When the Mythical Man-Month Meets Agentic Web Systems: Structured Coordination for Scalable Development",
+      "link": "https://arxiv.org/abs/2611.19140",
+      "authors": "Zhiyao Wu, Zi Liang, and Haibo Hu",
+      "date": "2026-11-14",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "Experiments on full-stack development found diminishing returns as agent populations grew. A role-specialized coordination scheme achieved competitive task quality and similar token use to the baselines, with higher latency.",
+      "why": "Compare one agent with a team working on the same feature. Count time, tokens and retries across all agents, then assess the finished application."
+    },
+    {
+      "title": "SkillBridge: Cost-Aware Diagnosis and Repair of Cross-OS Compatibility Defects in Agent Skills",
+      "link": "https://arxiv.org/abs/2611.26256",
+      "authors": "Anjie Xu et al.",
+      "date": "2026-11-19",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "SkillBridge screened 1,090 agent skills across Linux, macOS and Windows, then ran selected tasks to confirm platform assumptions. After repairs to instructions, scripts or dependencies, reviewers judged 38.4% of target tasks successful, up from 30.6%. Most still failed.",
+      "why": "Test a shared development exercise on two operating systems. Ask students to trace each failure to its source in setup instructions, dependencies or scripts."
+    }
+  ]
+}

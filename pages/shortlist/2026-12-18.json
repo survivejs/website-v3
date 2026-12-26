@@ -1,0 +1,83 @@
+{
+  "title": "The cost of carrying context forward",
+  "intro": "Reusing a prompt saves work. Reading a long history still takes energy. Similar trade-offs arise when agents inherit their own code across a project.",
+  "items": [
+    {
+      "title": "What It Costs to Remember: The Energy of Cached Context in LLM Agents",
+      "link": "https://arxiv.org/abs/2612.20495",
+      "authors": "Mekhala Hithyshini Sreenivasa",
+      "date": "2026-12-13",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Reading cached history cost only 0–3% of processing it afresh, yet each additional 1,000 cached tokens added about 6 joules to a call with a 256-token reply. Most of the extra work came during generation. The experiment used one model on two H100 GPUs.",
+      "why": "Vary history length and reply length independently. Record both GPU and wall-socket energy to see when shortening a cached conversation pays off."
+    },
+    {
+      "title": "From Tasks to Projects: Long-Horizon Software Engineering Agents",
+      "link": "https://arxiv.org/abs/2612.21569",
+      "authors": "Yanlin Li et al.",
+      "date": "2026-12-14",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Agents succeeded less often when each feature request started from their own earlier edits than when it started from a human reference implementation. Keeping the conversation history left the gap in place. The authors propose tracking which earlier requirements still hold.",
+      "why": "Give a single-page app and a hypermedia-driven app the same sequence of changes. Rerun earlier acceptance tests after each step to pinpoint the first regression."
+    },
+    {
+      "title": "SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks",
+      "link": "https://arxiv.org/abs/2612.20146",
+      "authors": "Haomin Qi et al.",
+      "date": "2026-12-12",
+      "type": "Accepted paper",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "The authors reconstructed 6,713 evaluation cases from 12,660 developer sessions. About two-thirds of requests in 23 internal Microsoft repositories concerned analysis. Releasing the same information over several turns reduced completion on internal tasks by 11.9 percentage points.",
+      "why": "Stage an incident investigation. Reveal evidence gradually and ask students to identify the missing information that would change their decision to roll back a release."
+    },
+    {
+      "title": "Agentic Data Integration: Towards Understanding Agent-generated Code",
+      "link": "https://arxiv.org/abs/2612.28639",
+      "authors": "Ralph Peeters, Aaron Steiner, and Christian Bizer",
+      "date": "2026-12-17",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "MaDI-Lens breaks generated data pipelines into functional units and labels the techniques each uses. Across 42 runs, two models agreed on 93% of units they both identified. That figure excludes disagreements about where a unit begins or ends.",
+      "why": "Map routing, rendering and data access before and after a web refactoring. Check whether reviewers agree on the boundaries before comparing their labels."
+    },
+    {
+      "title": "Evidence from scaling agents at Anthropic",
+      "link": "https://www.anthropic.com/institute/scaling-agents",
+      "authors": "Zhengdong Wang, Marina Favaro, and Jack Clark",
+      "date": "2026-12-15",
+      "type": "Report",
+      "topic": "Agents",
+      "must": false,
+      "summary": "On 14 internal tests, Anthropic’s 100-agent teams reached a common target roughly ten times faster than ten-agent teams, using 14% more output tokens. The target was 95% of the larger team’s final score. Output tokens alone cannot establish the energy cost.",
+      "why": "Compare teams at the same verified quality level. Track input processing, tool execution and coordination separately to see what the shorter turnaround costs."
+    },
+    {
+      "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+      "link": "https://arxiv.org/abs/2612.26760",
+      "authors": "Haowen Hu et al.",
+      "date": "2026-12-16",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "DuplexGUI separates an agent’s ability to understand a mid-task instruction from its ability to act on it. The evaluation covered web, desktop and mobile scenarios. Agents carried out only 18–34% of the updates their collaborative interfaces correctly understood.",
+      "why": "Change a booking date while the agent is filling out a form. Check the saved appointment, then trace whether the agent reused stale state."
+    },
+    {
+      "title": "GreenScan 360: a reproducible file-level web carbon scanner with prioritized optimization for sustainable web engineering",
+      "link": "https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2026.2036324/full",
+      "authors": "A. J. Soundarya, D. Suganya, and P. Padmakumari",
+      "date": "2026-12-11",
+      "type": "Journal article",
+      "topic": "Energy",
+      "must": false,
+      "summary": "GreenScan 360 uses browser transfer measurements to rank files by potential carbon savings. Across five pages, its model projected reductions of 16–36% per visit. The authors left the proposed changes unimplemented, so the savings remain estimates.",
+      "why": "Apply the top-ranked image or script change and measure electricity use on repeat visits. Compare the observed change with the estimate based on bytes transferred."
+    }
+  ]
+}

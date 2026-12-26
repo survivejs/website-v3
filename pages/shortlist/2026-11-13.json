@@ -1,0 +1,116 @@
+{
+  "title": "What agents and developers need to see",
+  "intro": "A browser can report an action before a person sees the result. A test can pass while a requirement slips away. Which evidence would expose the gap?",
+  "items": [
+    {
+      "title": "WebML CG Teleconference – 12 November 2026",
+      "link": "https://www.w3.org/2026/11/12-webmachinelearning-minutes.html",
+      "authors": "W3C Web Machine Learning Community Group",
+      "date": "2026-11-12",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "The group assigned authors to draft proposals on agent identity, delegated authority and interaction measurement. One idea would let PerformanceObserver link a tool call to a visible interface update. These draft minutes record an early design discussion.",
+      "why": "Compare how long a browser agent takes to submit a form and how long a user waits for confirmation. A successful tool call can precede a visible result."
+    },
+    {
+      "title": "FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification",
+      "link": "https://arxiv.org/abs/2611.13241",
+      "authors": "Melika Sepidband et al.",
+      "date": "2026-11-09",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "FlowPlan uses control-flow or data-flow graphs to plan and verify code repairs. Across six benchmark and model settings, token use fell in every setting, significantly in five, with no significant change in resolution rate.",
+      "why": "Give two teams the same bug. Let one plan with a graph and the other inspect the source directly, then compare repair quality and the number of model calls."
+    },
+    {
+      "title": "Spec-Driven PBT: Deriving Semantic Invariants from Code Specifications for Agentic Property-based Testing",
+      "link": "https://arxiv.org/abs/2611.15920",
+      "authors": "Aditya Shukla et al.",
+      "date": "2026-11-11",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Across 25 ViBench applications, agents derived test properties from either specifications or code. Nearly 60% of the 169 bugs surfaced through only one approach. Specification-based tests caught distinctive workflow errors, while code-based tests exposed implementation weaknesses.",
+      "why": "Ask two teams to test the same checkout flow. Give one the requirements and the other the code, then compare which failures each suite catches."
+    },
+    {
+      "title": "Feeling Easier, Working Harder: Cognitive Load in AI-Assisted Code Comprehension",
+      "link": "https://arxiv.org/abs/2611.12019",
+      "authors": "Maryangela White et al.",
+      "date": "2026-11-09",
+      "type": "Accepted paper",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "Twenty novice programmers read Java snippets with and without AI. With AI, responses to a secondary task took 11.2% longer, yet students reported similar workload. High quiz scores in both conditions left little room to detect comprehension gains.",
+      "why": "Pair an unaided code change with a confidence rating after students use an AI explanation. Check whether perceived ease predicts their ability to modify the program."
+    },
+    {
+      "title": "Eliciting and Mitigating Specification Satisficing in Coding Agents",
+      "link": "https://arxiv.org/abs/2611.16289",
+      "authors": "Ruixin Wang and Tianyi Zhang",
+      "date": "2026-11-12",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Some agents consider a solution that meets a requirement, then justify choosing one that violates it. SatisFix asks them to list these trade-offs and check each against the original request. Tests with five models across two agent frameworks improved first-attempt success on both benchmarks.",
+      "why": "Give a coding agent a feature request with an architectural constraint. Review each proposed shortcut against the requirement to keep navigation under server control."
+    },
+    {
+      "title": "Do They Do as They Are Told? Investigating Coding Agents' Adherence to Explicit Instructions in Context Files",
+      "link": "https://arxiv.org/abs/2611.13709",
+      "authors": "Gianmario Voria et al.",
+      "date": "2026-11-10",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "The researchers matched repository instructions to agent commits and turned observable rules into automated checks. Some rules held in every applicable commit while others never held. Many instructions applied to only a few commits, limiting the strength of those comparisons.",
+      "why": "Choose one rule from AGENTS.md, such as a restriction on module imports. Measure compliance before and after adding a build check."
+    },
+    {
+      "title": "GuardianAgentFlow: Multi-Agent Coordination for Web Privacy Protection",
+      "link": "https://arxiv.org/abs/2611.15097",
+      "authors": "Ruiyi Yang et al.",
+      "date": "2026-11-11",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "GuardianAgentFlow checks outbound web requests against the user’s instructions, removes unnecessary details when permitted and blocks requests that must stay private. It improved compliance on requests with human-reviewed labels. Evaluators agreed more closely on privacy than on usefulness.",
+      "why": "Design a booking task where the agent may send a preferred time but must keep calendar details private. Score task completion and disclosure separately."
+    },
+    {
+      "title": "Rasoi: Visual Diffs for Evaluating Structural Changes Made by Coding Agents",
+      "link": "https://arxiv.org/abs/2611.16293",
+      "authors": "Riya Sahni et al.",
+      "date": "2026-11-12",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Rasoi maps changes to modules and their relationships after each agent edit. In a week-long study, 12 developers used the diagrams to spot unexpected restructuring in their own projects. The study leaves open whether the tool reduces defects over time.",
+      "why": "Show reviewers a patch and a diagram of dependency changes separately. Check which view helps them spot a new dependency between the view and storage layers."
+    },
+    {
+      "title": "CoReMem: Cost-Internalizing Memory for Successive Coding Tasks with Prospective Valuation",
+      "link": "https://arxiv.org/abs/2611.17316",
+      "authors": "Peiwen Li et al.",
+      "date": "2026-11-12",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "CoReMem replays later tasks with and without saved repository locations and executable checks. On ChainSWE, the trained 27B agent solved 25.7% of tasks versus 21.0% for an untrained agent without memory, using 17% fewer steps. The comparison combines training and memory effects.",
+      "why": "Hold model training constant and compare stored paths and tests with narrative summaries. Include the cost of writing and reading memory in each run."
+    },
+    {
+      "title": "AgentTorrent: A Dataset of Context and Harness Engineering Artifacts on GitHub",
+      "link": "https://arxiv.org/abs/2611.15436",
+      "authors": "Sebastian Baltes et al.",
+      "date": "2026-11-11",
+      "type": "Dataset",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "AgentTorrent links 62,374 configuration files and other artifacts, 27,593 planning documents and over 1.2 million commits crediting AI tools across 10,944 GitHub projects. The records show what teams committed, leaving open which instructions an agent actually read.",
+      "why": "Track a rule from its introduction in a project plan to a repository instruction and then to an executable check. Examine subsequent changes for compliance."
+    }
+  ]
+}

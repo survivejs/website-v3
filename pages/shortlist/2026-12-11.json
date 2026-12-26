@@ -1,0 +1,105 @@
+{
+  "title": "What the measurements miss",
+  "intro": "A GPU meter sees only part of an agent’s energy use. A browser’s event log can miss an entire interaction. Both problems start with where we put the instrument.",
+  "items": [
+    {
+      "title": "Where Does the Energy Go? Profiling LLM Agent Inference on Blackwell GPUs",
+      "link": "https://arxiv.org/abs/2609.29707v2",
+      "authors": "Qi Luo et al.",
+      "date": "2026-12-06",
+      "type": "Accepted paper",
+      "topic": "Energy",
+      "must": true,
+      "summary": "In this expanded workshop paper, the authors measured coding and terminal agent workloads on a dual-GPU server. GPU counters alone missed 48.4–80.1% of the energy the server consumed on agent tasks. The share depends on server load and task duration.",
+      "why": "Measure wall power from the first request through verification. Include time spent waiting for tools, and divide total energy by the number of successful tasks."
+    },
+    {
+      "title": "Proposed Agentic Web Working Group Charter",
+      "link": "https://www.w3.org/2026/12/proposed-agenticweb-wg.html",
+      "authors": "W3C",
+      "date": "2026-12-10",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "The proposed charter covers two ways to expose site capabilities to agents. Developers could annotate HTML forms and controls or register operations in JavaScript. The proposal also addresses how people can inspect, confirm and interrupt actions.",
+      "why": "Try a checkout in which stock changes halfway through. Which controls disappear for a shopper, and when does the agent learn that the same actions are unavailable?"
+    },
+    {
+      "title": "Event Timing saw a 208 ms click. WebMCP left zero entries.",
+      "link": "https://calendar.perfplanet.com/2026/event-timing-208-ms-click-webmcp/",
+      "authors": "Aditya Reddy",
+      "date": "2026-12-05",
+      "type": "Analysis",
+      "topic": "Agents",
+      "must": true,
+      "summary": "In a local Chrome experiment, 60 WebMCP calls produced no Event Timing entries, even when they blocked the main thread. Median click latency reached 248 ms during tool work, up from 24 ms at idle. The tests used experimental browser features.",
+      "why": "Trace each tool call from invocation to the visible result and time an independent click alongside it. The two measurements reveal different costs of sharing a browser."
+    },
+    {
+      "title": "How AI Agents Refactor, and How We Perceive It",
+      "link": "https://arxiv.org/abs/2612.17282",
+      "authors": "Eman Abdullah AlOmar et al.",
+      "date": "2026-12-10",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Across more than 11,000 refactoring pull requests, agents mentioned quality attributes in 68.7% of descriptions and people in 21.5%. Those statements reveal what the authors intended. The study leaves open whether the edits made the code easier to maintain.",
+      "why": "Give reviewers two refactorings without their descriptions. Compare the changes they can identify and the time they need to make a follow-up edit."
+    },
+    {
+      "title": "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
+      "link": "https://arxiv.org/abs/2612.16085",
+      "authors": "Jinhan Kim and Paolo Tonella",
+      "date": "2026-12-10",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "SpecMut changes one clause in a specification, regenerates the code and runs the tests. Across 207 programming tasks, the tests detected changes to 39.4% of clauses on average. Sometimes the generator ignored a changed clause altogether.",
+      "why": "Change a booking deadline in a requirement. Check whether the implementation changes first, then see whether the existing tests catch the difference."
+    },
+    {
+      "title": "Rebuilding an Enterprise Software Development Lifecycle Around Coding Agents: An Industrial Experience Report from the London Specialty Insurance Market",
+      "link": "https://arxiv.org/abs/2612.15607",
+      "authors": "Remo H. Jansen et al.",
+      "date": "2026-12-09",
+      "type": "Report",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "An insurance team turned prototypes built by domain experts into requirements and used types, schemas and tests to check agent-generated code. It delivered roughly a year ahead of its original plan. A single project with a forecast baseline cannot establish a typical productivity gain.",
+      "why": "Have a domain expert demonstrate a disposable prototype. Ask students to write acceptance tests and identify which interface details can change without altering the requirements."
+    },
+    {
+      "title": "Web Sustainability Guidelines (WSG)",
+      "link": "https://www.w3.org/TR/2026/DNOTE-web-sustainability-guidelines-20261210/",
+      "authors": "W3C Sustainable Web Interest Group",
+      "date": "2026-12-10",
+      "type": "Standards",
+      "topic": "Energy",
+      "must": false,
+      "summary": "This December draft sets an 80% threshold for full conformance across applicable sustainability criteria and asks teams to justify exclusions. A conformance score documents which practices a team follows. It cannot establish how much electricity a site saves.",
+      "why": "Choose one criterion, record the change and measure its effect across a fixed browsing task. Repeat with a warm cache to see whether the result holds."
+    },
+    {
+      "title": "Trustworthiness of Coding Agents: A Software Development Lifecycle-Oriented Survey",
+      "link": "https://arxiv.org/abs/2612.11858",
+      "authors": "Zongmin Wang et al.",
+      "date": "2026-12-07",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "A review of 344 studies maps evidence about coding agents from requirements through testing and iteration. The authors find that benchmarks give stronger evidence about the software they test than about how reliably the agent produced it.",
+      "why": "Ask a seminar group to audit one benchmark. Which claims can the test results support, and which require the agent’s execution trace or a human review?"
+    },
+    {
+      "title": "Estimating the Energy of LLM Inference Services on Unmeasured GPUs",
+      "link": "https://arxiv.org/abs/2612.11374",
+      "authors": "Mauricio Fadel Argerich, Jonathan Fürst, and Marta Patiño-Martínez",
+      "date": "2026-12-07",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": false,
+      "summary": "WattGPU+ uses public hardware specifications and expected traffic to estimate the energy demand of self-hosted inference. Replaying a week of Azure request rates yielded an 11% median error against measured references. Idle power matters especially under sparse traffic.",
+      "why": "Compare two GPUs under steady and bursty demand. Keep total requests and response lengths fixed, then check whether the GPUs switch places in the efficiency ranking."
+    }
+  ]
+}

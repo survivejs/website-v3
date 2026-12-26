@@ -2,6 +2,12 @@
 <html &lang="(get context meta.language)">
   <head>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <noop &visibleIf="(get context shortlist)">
+      <link rel="stylesheet" href="/shortlist/archive.css" />
+      <link rel="alternate" type="application/rss+xml"
+        href="/research/shortlist/rss.xml" title="Friday Research Shortlist" />
+      <script type="module" src="/shortlist/filter.js"></script>
+    </noop>
     <noop &visibleIf="(get context papers)">
       <link
         rel="alternate"

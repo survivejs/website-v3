@@ -120,6 +120,26 @@ it with `npm run generate:social-image` (requires Playwright Chromium).
 Run `npm test`, `npm run build:site:validate`, then `npm run check:metadata` to
 check the rendered metadata and sitemap together.
 
+### Friday Research Shortlist
+
+The [reading archive](https://survivejs.com/research/shortlist/) is separate from
+the author's papers and thesis feeds. Add one public edition by copying the
+structure of an existing `pages/shortlist/YYYY-MM-DD.json` file. Use the Friday
+date in Helsinki for the filename. The index, dated pages, adjacent-edition
+links and `/research/shortlist/rss.xml` are generated at build time.
+
+Write a headline, a short introduction and up to ten readings. For each,
+supply a primary HTTPS link, exact title, author credit, ISO publication date,
+source type, one topic, a boolean `must`, a concise summary with limitations,
+and a concrete research or teaching implication in `why`. For arXiv items,
+use the relevant posting date. Check for previous coverage, including alternate
+versions. For a quiet week, explain it in the introduction and use an empty
+items array. For each cross-week synthesis, add a `trends` entry with a
+`title`, `summary`, a testable `question`, and `sources` mapping short labels to
+exact reading URLs from at least two editions up to that Friday. Earlier
+syntheses stay attached to their dates. Do not copy private notes into the repository or PR description.
+Run `node --test site/utilities/shortlist.test.ts` before sending a change.
+
 ### Unlisted typing games
 
 Gustwind copies `assets/games/` into the static build. Open `/games/` locally

@@ -1,0 +1,116 @@
+{
+  "title": "How much of a patch was necessary?",
+  "intro": "A small request can lead to a sprawling diff. This week’s readings examine unnecessary edits, outdated architecture notes and the challenge of checking a large migration.",
+  "items": [
+    {
+      "title": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
+      "link": "https://arxiv.org/abs/2611.34875",
+      "authors": "Aakash Goel, Benjamin Steenhoek, and Yu Hu",
+      "date": "2026-11-25",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors reverted individual edits across 7,660 successful coding-agent runs and reran the tests. On SWE-bench Verified, the tests allowed removal of 11% of agent code units. Most of those edits still changed behavior.",
+      "why": "Review a large patch one change at a time. Which edits can disappear without failing tests, and which of those would alter an untested workflow?"
+    },
+    {
+      "title": "Does the Agent's Map Match the Territory? Architectural Claims in AI Agent Context Files and Their Fit with the Code",
+      "link": "https://arxiv.org/abs/2611.29916",
+      "authors": "Bachan Ghimire and Daniela Damian",
+      "date": "2026-11-23",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Across 3,346 projects, the researchers estimated that only 2.2% of file path claims in agent instructions were wrong. Yet the code already violated 33 of 184 dependency rules when developers recorded them.",
+      "why": "Turn a rule in AGENTS.md into an import check and run it against the commit that introduced the rule. Was it ever true?"
+    },
+    {
+      "title": "Migrating our Messages API to Rust",
+      "link": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "authors": "Anthropic Engineering",
+      "date": "2026-11-25",
+      "type": "Report",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Anthropic replayed production requests against a Rust implementation and dispatched coding agents to investigate differences from Python. The team reports about 70% lower CPU use per request and 20% lower median time to first token. Energy remains unmeasured.",
+      "why": "For a migration, replay the same requests against both versions. Decide which differences reveal regressions and which preserve accidental behavior worth retiring."
+    },
+    {
+      "title": "WebAgents: Unbundling Agent Creation, Hosting, and Execution for an Agent-Native Web",
+      "link": "https://arxiv.org/abs/2611.21978",
+      "authors": "Dario Fenoglio et al.",
+      "date": "2026-11-16",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "WebAgents packages a workflow for distribution while the user’s runtime supplies tools, permissions and budgets. The prototype ran three workflows and blocked all 716 injected contract violations in its controlled tests. Broader security guarantees remain open.",
+      "why": "When a portable workflow encounters a new hypermedia control, who decides whether to use it? Trace that decision across publisher, host and runtime."
+    },
+    {
+      "title": "AI-Generated Code Issues: A Taxonomy from Repository Histories, AI Conversations, and Developer Interviews",
+      "link": "https://arxiv.org/abs/2611.32676",
+      "authors": "Rosalia Tufano et al.",
+      "date": "2026-11-24",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Drawing on 914 candidate commits, 299 AI conversations and 20 interviews, the authors catalogued 87 types of quality problems that developers attributed to generated code. The sampling method cannot establish how common each problem is.",
+      "why": "Have two reviewers independently classify issues in the same patch. Use their disagreements to identify quality judgments that a passing test suite leaves unresolved."
+    },
+    {
+      "title": "A Mixed-Methods Study of Personal Software Creation",
+      "link": "https://arxiv.org/abs/2611.31217",
+      "authors": "Shaokang Jiang et al.",
+      "date": "2026-11-23",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "The authors examined 6,168 online posts and observed eight people building software for themselves. Creators discovered many requirements by reacting to prototypes and spent considerable effort verifying results. The observation period lasted up to a week.",
+      "why": "Ask students to build a tool for their own routine. At each iteration, record one requirement they discovered only after using the prototype."
+    },
+    {
+      "title": "Energy as a Service-Level Objective: Transaction-Level Energy Attribution",
+      "link": "https://arxiv.org/abs/2611.32731",
+      "authors": "Julian Legler",
+      "date": "2026-11-24",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": false,
+      "summary": "This doctoral proposal asks whether energy per successful transaction can guide service design. Planned experiments compare how different accounting methods handle shared services, monitoring overhead and failures. The best level of attribution remains an open question.",
+      "why": "Compare a single-page app with a hypermedia-driven app using joules per completed checkout. Include failed attempts and retries even when request counts differ."
+    },
+    {
+      "title": "DevEx is for Humans, AX is for Agents: Measuring Context Health in Agentic Software Work",
+      "link": "https://arxiv.org/abs/2611.33480",
+      "authors": "Gratiana Fu, Josh Beitler, and Brian Houck",
+      "date": "2026-11-24",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "A model scored 882 development sessions for context quality. Agents often lacked enough information to act. In a separate experiment, context defects raised token consumption by 91% on average, although the team tested just one task.",
+      "why": "Give agents the same issue with and without a reproducible example. Compare how often they locate the correct code and how much exploration it takes."
+    },
+    {
+      "title": "STUN-Bench: Truly Unseen Tools for Evaluating Shared Tool Experience",
+      "link": "https://arxiv.org/abs/2611.30034",
+      "authors": "Abhijit Chakraborty, Ni Trieu, and Vivek Gupta",
+      "date": "2026-11-23",
+      "type": "Preprint",
+      "topic": "Hypermedia",
+      "must": false,
+      "summary": "STUN-Bench withheld 172 tools from shared experience and retriever training. With one retriever, adding past requests to the description index cut routing accuracy for unfamiliar tools from 53.4% to 27.8%. Separate indexes recovered much of the loss.",
+      "why": "Introduce a new control midway through a web workflow. Can an agent discover it when previous sessions consistently used a different action?"
+    },
+    {
+      "title": "Validating Multi-Model AI-Generated Acceptance Criteria in Requirements Engineering",
+      "link": "https://arxiv.org/abs/2611.32374",
+      "authors": "Mateen Ahmed Abbasi et al.",
+      "date": "2026-11-24",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "This prototype lets people compare acceptance criteria from several models, edit suggestions and record decisions. It preserves the reasoning trail for later study. Whether the workflow produces more accurate criteria remains untested.",
+      "why": "Give teams one ambiguous user story. Ask them to justify which generated criteria they keep and write tests that distinguish the competing interpretations."
+    }
+  ]
+}

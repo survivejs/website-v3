@@ -1,0 +1,163 @@
+.friday {
+  --ink: var(--editorial-ink, #102722);
+  --accent: var(--editorial-teal, #006f70);
+  --rule: var(--editorial-rule, #acb9ae);
+  --soft: #425f58;
+  --display: var(--editorial-display, Georgia, serif);
+  color: var(--ink);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  overflow-wrap: anywhere;
+}
+#content:has(.friday) { padding-top: 1.25rem; }
+.friday [hidden] { display: none; }
+.friday a { color: var(--accent); text-decoration: none; text-underline-offset: .22em; }
+.friday a:hover, .friday button:hover { text-decoration: underline; }
+.friday :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fr-top, .fr-rss, .fr-search, .fr-only, .fr-filters, .fr-status, .fr-tag {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.fr-top, .fr-status { justify-content: space-between; font-size: .96rem; font-weight: 600; }
+.fr-top a, .fr-source { display: inline-flex; align-items: center; min-height: 44px; }
+.fr-mast {
+  padding: 1.8rem 0 2.1rem;
+  border-top: 2px solid var(--ink);
+  margin-top: .55rem;
+}
+.friday :is(h1, h2), .fr-name { font-family: var(--display); font-weight: 400; text-wrap: pretty; }
+.friday h1 { font-size: clamp(3rem, 7.5vw, 5.85rem); line-height: 1.06; letter-spacing: -.055em; }
+.fr-mast em { font-style: normal; color: var(--accent); }
+.fr-mast p { max-width: 47rem; margin-top: .65rem; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--soft); line-height: 1.45; }
+.fr-filters {
+  border-block: 1px solid var(--rule);
+  padding: .8rem 0;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.7rem;
+}
+.fr-search { flex: 1; min-width: 12rem; }
+.fr-search svg { flex: none; color: var(--accent); }
+.fr-search input { width: 100%; padding: .4rem 0; min-height: 42px; }
+.fr-search input::placeholder { color: var(--soft); opacity: 1; }
+.fr-filters select, .fr-only { min-height: 42px; cursor: pointer; font-weight: 500; }
+.fr-filters select {
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  padding: .4rem .8rem;
+  background: transparent;
+  border-radius: .25rem;
+}
+.fr-only input { width: 1.12rem; height: 1.12rem; accent-color: var(--accent); }
+.fr-status { margin: -1rem 0 2rem; }
+.fr-status button { color: var(--accent); cursor: pointer; text-decoration: underline; min-height: 44px; }
+.fr-columns { display: grid; grid-template-columns: 14rem minmax(0,1fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: start; }
+.fr-dates { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow: auto; }
+.fr-dates p, .fr-date, .fr-tag {
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+.fr-dates p { margin: .8rem 0 1.05rem; color: var(--soft); }
+.fr-dates a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 46px;
+  border-top: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.fr-dates a:last-child { border-bottom: 1px solid var(--rule); }
+.fr-dates span { color: var(--soft); font-size: .9rem; }
+.fr-week { scroll-margin-top: 5rem; margin-bottom: 4rem; }
+.fr-week + .fr-week { border-top: 2px solid var(--ink); padding-top: .7rem; }
+.fr-week h2, .fr-issue h1 {
+  font-size: clamp(2.15rem, 4vw, 3.15rem);
+  line-height: 1.07;
+  margin: .4rem 0 .65rem;
+  letter-spacing: -.04em;
+}
+.fr-intro { color: var(--soft); line-height: 1.55; font-size: 1.15rem; max-width: 70ch; }
+.friday ol { padding: 0; margin: 1.5rem 0; list-style: none; }
+.friday li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 5rem;
+}
+.fr-number { color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 1.35rem; font-size: .95rem; }
+.friday summary { display: block; position: relative; cursor: pointer; padding: 1.3rem 2.25rem 1.3rem 0; }
+.friday summary::-webkit-details-marker { display:none; }
+.friday summary::after { content: "+"; position: absolute; right: 3px; top: 1.45rem; color: var(--accent); font-size: 1.65rem; font-weight: 400; }
+.friday [open] summary::after { content: "−"; }
+.friday summary:hover .fr-name { color: var(--accent); }
+.fr-tag { flex-wrap: wrap; font-size: .74rem; letter-spacing: .065em; margin-bottom: .48rem; }
+.fr-pick { color: #934321; display: inline-flex; align-items: center; gap: .35rem; }
+.fr-pick::before { content: "✦"; font-size: 1rem; line-height: 1; }
+.fr-pick::after { content: ""; height: .85rem; width: 1px; background: var(--rule); margin-inline: .4rem .2rem; }
+.fr-name, .fr-issue h2 { display: block; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.16; letter-spacing: -.022em; }
+.fr-by { color: var(--soft); display: block; margin-top: .6rem; font-size: .94rem; line-height: 1.5; }
+.friday li p { font-size: 1.065rem; line-height: 1.6; max-width: 69ch; }
+.fr-why { margin-top: .8rem; }
+.fr-why b { color: var(--accent); padding-right: .25rem; }
+.fr-source { margin: .45rem 0 1rem; gap: .35rem; font-weight: 600; }
+.fr-issue { max-width: 50rem; margin: 2rem auto; border-top: 2px solid; padding-top: 1.5rem; }
+.fr-issue h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); margin-block: 1rem; }
+.fr-issue li > div { padding: 1.4rem 0 2rem; }
+.fr-issue .fr-by { margin-bottom: 1rem; }
+.fr-issue nav, .fr-about { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.fr-about { color: var(--soft); font-size: .9rem; margin: 1.5rem auto; line-height: 1.55; }
+@media (max-width: 53rem) {
+  .friday { padding: 0 1rem; }
+  .fr-columns { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .fr-dates { position: static; overflow: visible; }
+  .fr-dates p { margin: 0 0 .4rem; }
+  .fr-dates div { display: flex; overflow: auto; gap: 1.25rem; }
+  .fr-dates div a { flex-shrink: 0; border: 0; font-size: .93rem; }
+  .fr-dates span { display: none; }
+  .fr-filters { gap: .5rem 1rem; justify-content: space-between; margin-bottom: 1.3rem; }
+  .fr-search { flex-basis: 100%; }
+  .fr-filters select { flex: 1; width: 0; min-width: 7rem; }
+  .fr-mast { padding: 1.5rem 0; }
+  .friday li { grid-template-columns: 2rem minmax(0,1fr); }
+  .fr-tag { font-size: .7rem; gap: .25rem; }
+  .fr-week .fr-top { gap: .2rem; flex-wrap: wrap; }
+  .fr-date { letter-spacing: .05em; }
+  .fr-permalink { font-size: .88rem; }
+}
+@media print {
+  .fr-filters, .fr-status, .fr-dates, .fr-rss { display: none; }
+  .fr-columns { display: block; }
+  .friday li { break-inside: avoid; }
+}
+.fr-trends {
+  margin: 1.25rem 0 1.8rem;
+  padding: 0 1.25rem;
+  background: var(--editorial-tint, #dfede4);
+  border-left: 3px solid var(--accent);
+  scroll-margin-top: 5rem;
+}
+.fr-trends summary { padding-block: 1rem; }
+.fr-trends summary span { display: block; }
+.fr-trends summary span + span { font-weight: 550; margin-top: .25rem; line-height: 1.4; }
+.fr-trends summary::after { top: 1.1rem; }
+.fr-trends div { border-top: 1px solid var(--rule); padding: 1.25rem 0; }
+.fr-trends h3 { font: 400 1.55rem/1.2 var(--display); letter-spacing: -.025em; }
+.fr-trends p { font-size: 1.03rem; line-height: 1.55; margin: .55rem 0; }
+.fr-trends > p { font-size: .96rem; margin: 0 0 1.2rem; color: var(--soft); }
+.fr-trends .fr-question { font-weight: 600; }
+.fr-trends .fr-refs { font-size: .94rem; }
+.fr-refs a { text-decoration: underline; }
+section.fr-trends { padding-top: 1.45rem; }
+section.fr-trends h2 { margin-bottom: .75rem; }
+.friday:has(.fr-status:not([hidden])) .fr-trends { display: none; }
+@media (max-width: 29rem) {
+  .fr-search input { font-size: 1rem; }
+  .fr-only { font-size: .91rem; }
+  .fr-week .fr-date { font-size: .7rem; }
+}

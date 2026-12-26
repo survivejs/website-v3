@@ -74,6 +74,7 @@ function asNodePluginDefinitions() {
           "/research/rss.xml",
           "/research/papers.xml",
           "/research/advisory.xml",
+          "/research/shortlist/rss.xml",
           "/google6292307d9ca2fc8d.html",
         ],
       },
