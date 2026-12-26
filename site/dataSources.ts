@@ -218,11 +218,27 @@ The book content was developed during many years with the help of the community 
     });
   }
 
-  async function getHomeResearch(directory: string, slugs: string[]) {
-    const [lead, ...further] = await Promise.all(
-      slugs.map((slug) => loadPaper(path.join(directory, `${slug}.md`))),
+  async function getHomeResearch(
+    directory: string,
+    slugs: string[],
+    directions: { slug: string; label: string; linkText: string }[],
+  ) {
+    const allSlugs = new Set([...slugs, ...directions.map(({ slug }) => slug)]);
+    const papers = await Promise.all(
+      Array.from(allSlugs, (slug) => loadPaper(path.join(directory, `${slug}.md`))),
     );
-    return { lead, further };
+    const bySlug = new Map(papers.map((paper) => [paper.slug, paper]));
+    const [lead, ...further] = slugs.map((slug) => bySlug.get(slug));
+
+    return {
+      lead,
+      further,
+      directions: directions.map(({ slug, label, linkText }) => ({
+        ...bySlug.get(slug),
+        label,
+        linkText,
+      })),
+    };
   }
 
   function processPaper(paper: Awaited<ReturnType<typeof loadPaper>>) {

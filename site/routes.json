@@ -13,7 +13,24 @@
         "operation": "getHomeResearch",
         "parameters": [
           "./pages/papers",
-          ["front-end-web-energy", "html-first-web-development", "reactive-hypermedia-kotlin"]
+          ["front-end-web-energy", "html-first-web-development", "reactive-hypermedia-kotlin"],
+          [
+            {
+              "slug": "measuring-website-energy",
+              "label": "Sustainable computing",
+              "linkText": "Measuring web energy"
+            },
+            {
+              "slug": "hypermedia-for-web-agents",
+              "label": "Agentic web systems",
+              "linkText": "Hypermedia for agents"
+            },
+            {
+              "slug": "html-first-web-development",
+              "label": "Software architecture",
+              "linkText": "HTML First development"
+            }
+          ]
         ]
       }
     }
