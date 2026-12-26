@@ -2,6 +2,8 @@
 title: "Revisiting Hypermedia, The Forgotten Web Application Development Paradigm"
 question: "What can links and forms do for a web application?"
 year: 2026
+authors: "Juho Vepsäläinen"
+pdf: "https://www.researchgate.net/profile/Juho-Vepsaelaeinen/publication/400667895_Revisiting_Hypermedia_The_Forgotten_Web_Application_Development_Paradigm/links/698c2faaca66ef6ab99201c7/Revisiting-Hypermedia-The-Forgotten-Web-Application-Development-Paradigm.pdf"
 topic: "Architecture & APIs"
 status: "Preprint"
 website: "https://www.researchgate.net/publication/400667895_Revisiting_Hypermedia_The_Forgotten_Web_Application_Development_Paradigm"

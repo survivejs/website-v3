@@ -2,6 +2,10 @@
 title: "The Rise of Disappearing Frameworks in Web Development"
 question: "Why did web developers start building frameworks that disappear?"
 year: 2023
+authors: "Juho Vepsäläinen, Arto Hellas and Petri Vuorimaa"
+venue: "ICWE"
+publisher: "https://doi.org/10.1007/978-3-031-34444-2_23"
+pdf: "https://arxiv.org/pdf/2304.01947"
 topic: "Frameworks & tooling"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/371617502_The_Rise_of_Disappearing_Frameworks_in_Web_Development"

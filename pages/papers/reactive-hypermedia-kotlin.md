@@ -2,6 +2,9 @@
 title: "BRHC: Backend-driven Reactive Hypermedia Controls with a Statically Typed Kotlin DSL"
 question: "Can developers build an interactive web interface in Kotlin?"
 year: 2026
+authors: "Fernando Miguel Carvalho, Paulo Carvalho, Leonel Correia, Ricardo Gomes and Juho Vepsäläinen"
+venue: "Software: Practice and Experience"
+pdf: "https://www.researchgate.net/profile/Juho-Vepsaelaeinen/publication/411138520_BRHC_Backend-driven_Reactive_Hypermedia_Controls_with_a_Statically_Typed_Kotlin_DSL/links/6a70385eef3d29097999aae5/BRHC-Backend-driven-Reactive-Hypermedia-Controls-with-a-Statically-Typed-Kotlin-DSL.pdf"
 topic: "Architecture & APIs"
 secondaryTopic: "Languages & standards"
 status: "Accepted for publication"

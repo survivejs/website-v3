@@ -2,6 +2,10 @@
 title: "Evaluating Front-end Web Energy Consumption: Quantifying the Role of Caching, Cookies, Scrolling Behavior, and Data Volume"
 question: "How much energy does a page load use?"
 year: 2026
+authors: "Janne Kalliola and Juho Vepsäläinen"
+venue: "ACM Transactions on the Web"
+publisher: "https://doi.org/10.1145/3836737"
+pdf: "https://www.researchgate.net/profile/Juho-Vepsaelaeinen/publication/410945060_Evaluating_Front-end_Web_Energy_Consumption_Quantifying_the_Role_of_Caching_Cookies_Scrolling_Behavior_and_Data_Volume/links/6a704df6b0f5ac1f8eca7ae8/Evaluating-Front-end-Web-Energy-Consumption-Quantifying-the-Role-of-Caching-Cookies-Scrolling-Behavior-and-Data-Volume.pdf"
 topic: "Energy consumption"
 secondaryTopic: "Performance"
 website: "https://www.researchgate.net/publication/410945060_Evaluating_Front-end_Web_Energy_Consumption_Quantifying_the_Role_of_Caching_Cookies_Scrolling_Behavior_and_Data_Volume"
@@ -10,7 +14,7 @@ abstract: "Approximately half of the energy consumption related to the client-se
 description: "Across the sites tested, loading a homepage from cache used about 30% less energy on the test processor than a fresh load."
 order: 4
 hasEnergyFigure: true
-homeIntro: "We measured 100 websites to see how caching, cookie choices, and scrolling change the energy a browser uses."
+homeIntro: "We tested 100 websites. Loading a homepage from cache used about 30% less energy on the test processor than loading it for the first time."
 relatedPapers: ["measuring-website-energy", "apple-silicon-web-energy"]
 ---
 

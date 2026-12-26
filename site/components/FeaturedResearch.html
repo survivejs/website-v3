@@ -1,11 +1,24 @@
 <ul class="home-papers" &foreach="(get context homeResearch.further)">
   <li>
     <article>
-      <p class="home-label" &children="(get props topic)"></p>
       <h3>
         <a &href="(get props url)" &children="(get props question)"></a>
       </h3>
       <p class="home-paper-summary" &children="(get props description)"></p>
+      <PaperCredit
+        &authors="(get props authors)"
+        &publication="(get props publication)"
+      />
+      <div class="home-links">
+        <a &href="(get props url)" &aria-label="(concat 'Read summary of ' (get props title))"
+          >Read summary</a
+        >
+        <PaperSources
+          &title="(get props title)"
+          &publisher="(get props publisher)"
+          &pdf="(get props pdf)"
+        />
+      </div>
     </article>
   </li>
 </ul>

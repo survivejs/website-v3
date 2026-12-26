@@ -2,6 +2,10 @@
 title: "The State of Disappearing Frameworks in 2023"
 question: "How did disappearing frameworks reduce the JavaScript sent to browsers in 2023?"
 year: 2023
+authors: "Juho Vepsäläinen, Arto Hellas and Petri Vuorimaa"
+venue: "WEBIST"
+publisher: "https://doi.org/10.5220/0012174000003584"
+pdf: "https://www.scitepress.org/Papers/2023/121740/121740.pdf"
 topic: "Frameworks & tooling"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/373822413_The_State_of_Disappearing_Frameworks_in_2023"

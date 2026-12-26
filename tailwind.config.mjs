@@ -2,7 +2,8 @@ import meta from "./site/meta.json" with { type: "json" };
 
 export default {
   content: [
-    "./site/**/*.{html,ts}",
+    // Include imported stylesheets in Gustwind’s Tailwind cache key.
+    "./site/**/*.{html,ts,css}",
     "./pages/**/*.md",
     "./books/**/*.md",
   ],

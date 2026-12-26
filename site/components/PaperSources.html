@@ -1,0 +1,14 @@
+<a
+  &visibleIf="(get props publisher)"
+  class="inline-flex min-h-11 items-center underline underline-offset-4"
+  &href="(get props publisher)"
+  &aria-label="(concat 'Publisher page for ' (get props title))"
+  >Publisher</a
+>
+<a
+  &visibleIf="(get props pdf)"
+  class="inline-flex min-h-11 items-center underline underline-offset-4"
+  &href="(get props pdf)"
+  &aria-label="(concat 'PDF of ' (get props title))"
+  >PDF</a
+>

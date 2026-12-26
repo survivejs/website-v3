@@ -1,109 +1,156 @@
 <BaseLayout>
   <slot name="content">
     <div class="editorial-page home-page mx-auto w-full max-w-6xl px-4 md:px-6">
-      <section class="home-lead" aria-labelledby="featured-study">
+      <header class="home-profile">
         <div>
-          <p class="home-label">
-            Featured research ·
-            <time &children="(get context homeResearch.lead.year)"></time>
+          <h1>Juho Vepsäläinen</h1>
+          <p>Researcher and University Teacher at Aalto University</p>
+        </div>
+        <div>
+          <p class="home-deck">
+            I study how web architecture affects performance, energy use and
+            maintenance. Can better interfaces help AI agents complete tasks
+            more reliably while using less energy?
           </p>
-          <h1
+          <nav aria-label="Profile" class="home-links">
+            <a href="#research-directions">Research</a>
+            <a href="/research/#selected-papers">Publications</a>
+            <a href="#teaching">Teaching</a>
+            <a href="/about-me/">About me</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="home-section home-lead" aria-labelledby="featured-study">
+        <div>
+          <p class="home-label">Featured research</p>
+          <h2
             id="featured-study"
             &children="(get context homeResearch.lead.question)"
-          ></h1>
+          ></h2>
           <p
             class="home-deck"
             &children="(get context homeResearch.lead.homeIntro (get context homeResearch.lead.description))"
           ></p>
-          <a class="home-read" &href="(get context homeResearch.lead.url)"
-            >Read the study <span aria-hidden="true">→</span></a
-          >
+          <PaperCredit
+            &authors="(get context homeResearch.lead.authors)"
+            &publication="(get context homeResearch.lead.publication)"
+          />
+          <div class="home-links">
+            <a class="home-read" &href="(get context homeResearch.lead.url)"
+              >Read the study <span aria-hidden="true">→</span></a
+            >
+            <PaperSources
+              &title="(get context homeResearch.lead.title)"
+              &publisher="(get context homeResearch.lead.publisher)"
+              &pdf="(get context homeResearch.lead.pdf)"
+            />
+          </div>
         </div>
         <EnergyComparison
           &visibleIf="(get context homeResearch.lead.hasEnergyFigure)"
         />
       </section>
 
-      <section
-        class="home-section home-timeline"
-        aria-labelledby="from-site-generators"
-      >
-        <h2 id="from-site-generators">From site generators to web research</h2>
-        <p class="home-intro">
-          I’m <a href="/about-me/">Juho Vepsäläinen</a>. Building the tools
-          behind SurviveJS led me to study how browsers and servers share the
-          work of rendering a page.
+      <section class="home-section" aria-labelledby="research-directions">
+        <h2 id="research-directions">Research directions</h2>
+        <ul class="home-directions">
+          <li>
+            <p class="home-label">Sustainable computing</p>
+            <h3>How much energy does a successful task take?</h3>
+            <p>
+              If an AI agent needs three tries to book an appointment, how
+              much electricity did it use across all three attempts?
+            </p>
+            <a class="home-read" href="/research/measuring-website-energy/"
+              >Measuring web energy <span aria-hidden="true">→</span></a
+            >
+          </li>
+          <li>
+            <p class="home-label">Agentic web systems</p>
+            <h3>How does an AI agent know what it can do next?</h3>
+            <p>
+              Someone else books the last slot while the agent is filling in
+              a form. Can the page guide it to another available time?
+            </p>
+            <a class="home-read" href="/research/hypermedia-for-web-agents/"
+              >Hypermedia for agents <span aria-hidden="true">→</span></a
+            >
+          </li>
+          <li>
+            <p class="home-label">Software architecture</p>
+            <h3>What makes a web app easier to change?</h3>
+            <p>
+              A booking rule changes. How much code do developers need to
+              update if the browser and the server both enforce it?
+            </p>
+            <a class="home-read" href="/research/html-first-web-development/"
+              >HTML First development <span aria-hidden="true">→</span></a
+            >
+          </li>
+        </ul>
+        <p class="home-follow">
+          I track new work on these questions in the
+          <a href="/research/shortlist/">Friday Research Shortlist</a>
+          and compare findings across studies in
+          <a href="/research/shortlist/trends/">Research trends</a>.
         </p>
-        <ol>
-          <li>
-            <time datetime="2015">2015</time>
-            <h3><a href="/open-source/#antwar">Antwar</a></h3>
-            <p>
-              My first site generator brought interactive React components to
-              static pages.
-            </p>
-          </li>
-          <li>
-            <time datetime="2021">2021</time>
-            <h3><a href="/blog/survivejs-site-rewrite/">Gustwind</a></h3>
-            <p>
-              The generator that builds this site from HTML templates and
-              content files.
-            </p>
-          </li>
-          <li>
-            <time datetime="2025">2025</time>
-            <h3>
-              <a href="/research/#dissertation">Hybrid rendering thesis</a>
-            </h3>
-            <p>
-              My dissertation examines where static and dynamic web development
-              meet.
-            </p>
-          </li>
-          <li>
-            <time datetime="2026">2026</time>
-            <h3>
-              <a href="/research/html-first-web-development/"
-                >HTML First paper</a
-              >
-            </h3>
-            <p>
-              What happens to code size and performance when an application
-              starts with HTML?
-            </p>
-          </li>
-        </ol>
       </section>
 
       <div class="home-explore">
-        <section class="home-section" aria-labelledby="more-research">
-          <h2 id="more-research">More research</h2>
+        <section class="home-section" aria-labelledby="selected-research">
+          <h2 id="selected-research">Selected papers</h2>
           <FeaturedResearch />
           <a class="home-read" href="/research/#selected-papers"
             >All selected papers <span aria-hidden="true">→</span></a
           >
         </section>
 
-        <section class="home-section" aria-labelledby="teaching-practice">
-          <h2 id="teaching-practice">Teaching and practice</h2>
-          <p class="home-intro">
-            I advise <a href="/research/#advisory-work">student research</a> at
-            Aalto University and work with teams on
-            <a href="/consulting/">web architecture and performance</a>.
-          </p>
-          <ul class="home-directory">
-            <li><a href="/presentations/">Talks and lectures</a></li>
-            <li><a href="/workshops/">Hands-on workshops</a></li>
-            <li><a href="/open-source/">Open source projects</a></li>
+        <section class="home-section" aria-labelledby="teaching">
+          <h2 id="teaching">Teaching and research leadership</h2>
+          <ul class="home-teaching">
+            <li>
+              <h3>Scalable web applications</h3>
+              <p>
+                I teach <a href="/research/#teaching-materials">CS-E4770</a> at
+                Aalto. In my <a href="https://scalableweb.dev/">open textbook</a>,
+                students learn to <a href="https://scalableweb.dev/appendices/reproducible-environments/"
+                  >measure the energy cost of a software change</a>.
+              </p>
+            </li>
+            <li>
+              <h3>From thesis to journal article</h3>
+              <p>
+                I advised Pyry Pohjalainen on his
+                <a href="/research/#thesis-artificial-intelligence-for-web-development-perspectives-from-industry-and-literature"
+                  >MSc thesis</a> on how developers use AI. We published the
+                findings together in
+                <a href="/research/ai-in-web-development/"><em>AI Magazine</em></a>.
+              </p>
+            </li>
+            <li>
+              <h3>SDLCAI</h3>
+              <p>
+                I co-organize <a href="https://www.sdlcai.org/">SDLCAI</a>, a
+                seminar where researchers and practitioners compare how AI
+                changes the way they build, test and maintain software.
+              </p>
+            </li>
           </ul>
-          <h3 class="home-archive">The archive</h3>
-          <p>
-            Earlier <a href="/books/">JavaScript books</a> and
-            <a href="/blog/">interviews with tool authors</a>.
-          </p>
+          <a class="home-read" href="/research/#advisory-work"
+            >Student research <span aria-hidden="true">→</span></a
+          >
         </section>
       </div>
+
+      <nav class="home-section home-links home-directory" aria-label="More from SurviveJS">
+        <a href="/open-source/">Open source projects</a>
+        <a href="/presentations/">Talks and lectures</a>
+        <a href="/workshops/">Workshops</a>
+        <a href="/consulting/">Consulting</a>
+        <a href="/books/">JavaScript books</a>
+        <a href="/blog/">Interviews and articles</a>
+      </nav>
     </div>
   </slot>
 </BaseLayout>

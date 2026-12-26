@@ -2,6 +2,10 @@
 title: "Implications of Edge Computing for Static Site Generation"
 question: "Which parts of a static site can change after the build?"
 year: 2023
+authors: "Juho Vepsäläinen, Arto Hellas and Petri Vuorimaa"
+venue: "WEBIST"
+publisher: "https://doi.org/10.5220/0012173900003584"
+pdf: "https://www.scitepress.org/Papers/2023/121739/121739.pdf"
 topic: "Cloud & edge"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/375814983_Implications_of_Edge_Computing_for_Static_Site_Generation"

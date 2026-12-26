@@ -1,6 +1,6 @@
 # SurviveJS
 
-> SurviveJS collects web development research and practice by Juho Vepsäläinen. Its main focus is web rendering, performance, and AI in development and education, alongside open source work, talks, and earlier books and interviews.
+> SurviveJS collects web development research and practice by Juho Vepsäläinen. His research at Aalto University explores how web architecture affects energy use, maintainability and the reliability of AI agents. The site also covers teaching, student research, open source work, talks, books and interviews.
 
 ## Main Sections
 

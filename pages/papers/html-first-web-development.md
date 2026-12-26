@@ -2,6 +2,10 @@
 title: "The Case for HTML First Web Development"
 question: "What changes when a web application starts with HTML?"
 year: 2026
+authors: "Juho Vepsäläinen"
+venue: "Journal of Web Engineering"
+publisher: "https://doi.org/10.13052/jwe1540-9589.2553"
+pdf: "https://journals.riverpublishers.com/index.php/JWE/article/download/31381/24000"
 topic: "Architecture & APIs"
 website: "https://www.researchgate.net/publication/408524506_Case_for_HTML_First_Web_Development"
 websiteLabel: "Read about HTML First"

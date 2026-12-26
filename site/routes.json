@@ -3,9 +3,9 @@
     "layout": "siteIndex",
     "context": {
       "meta": {
-        "title": "SurviveJS – Web development research and practice",
-        "description": "Research and practice in web development by Juho Vepsäläinen: web rendering, performance, AI, and the web platform.",
-        "keywords": "web development research, web rendering, performance, AI, Juho Vepsäläinen"
+        "title": "Juho Vepsäläinen – Web systems research and practice – SurviveJS",
+        "description": "Juho Vepsäläinen’s research at Aalto University explores how web architecture affects energy use, software maintenance and the reliability of AI agents.",
+        "keywords": "sustainable computing, web architecture, AI agents, software engineering, Juho Vepsäläinen"
       }
     },
     "dataSources": {
@@ -13,7 +13,7 @@
         "operation": "getHomeResearch",
         "parameters": [
           "./pages/papers",
-          ["front-end-web-energy", "hypermedia-for-web-agents", "ai-in-web-development"]
+          ["front-end-web-energy", "html-first-web-development", "reactive-hypermedia-kotlin"]
         ]
       }
     }
@@ -371,7 +371,7 @@
     "context": {
       "meta": {
         "title": "SurviveJS - About me",
-        "description": "Juho Vepsäläinen is a web developer and researcher working on web rendering, performance, and AI."
+        "description": "Juho Vepsäläinen is a researcher and university teacher at Aalto University. His work connects web architecture, energy use and AI agents."
       }
     }
   },
@@ -380,7 +380,7 @@
     "context": {
       "meta": {
         "title": "SurviveJS - Research",
-        "description": "Research by Juho Vepsäläinen on web rendering, performance, and AI, including his dissertation, selected papers, and thesis advisory work."
+        "description": "Selected papers, dissertation and student research by Juho Vepsäläinen and collaborators on web architecture, energy use and AI agents."
       }
     },
     "dataSources": {

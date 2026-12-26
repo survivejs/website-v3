@@ -2,6 +2,10 @@
 title: "Challenges related to approximating the energy consumption of a website"
 question: "How well do online tools estimate a website’s energy use?"
 year: 2025
+authors: "Janne Kalliola and Juho Vepsäläinen"
+venue: "IEEE Access"
+publisher: "https://doi.org/10.1109/ACCESS.2025.3596459"
+pdf: "https://www.researchgate.net/profile/Juho-Vepsaelaeinen/publication/394368055_Challenges_related_to_approximating_the_energy_consumption_of_a_website/links/689466a5c345306d43cbd001/Challenges-Related-to-Approximating-the-Energy-Consumption-of-a-Website.pdf"
 topic: "Energy consumption"
 website: "https://www.researchgate.net/publication/394368055_Challenges_related_to_approximating_the_energy_consumption_of_a_website"
 websiteLabel: "Read about website energy consumption"

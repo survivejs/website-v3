@@ -1,12 +1,15 @@
 <BaseLayout>
   <slot name="content">
     <div
-      class="mx-auto px-4 pt-6 md:px-6 md:pt-0 w-full max-w-6xl flex flex-col gap-10 md:gap-12"
+      class="editorial-page mx-auto px-4 pt-6 md:px-6 md:pt-0 w-full max-w-6xl flex flex-col gap-10 md:gap-12"
     >
-      <PageIntro
-        title="About me"
-        summary="I am Juho Vepsäläinen, a web developer and researcher studying how we build web applications."
-      />
+      <header class="max-w-3xl">
+        <h1 class="font-display text-5xl md:text-6xl tracking-tight">About me</h1>
+        <p class="mt-4 text-xl md:text-2xl leading-snug text-pretty">
+          I’m Juho Vepsäläinen, a researcher and university teacher in the
+          Department of Computer Science at Aalto University.
+        </p>
+      </header>
       <div class="prose max-w-3xl">
         <img
           class="author not-prose"
@@ -16,47 +19,96 @@
           height="100"
         />
         <Markdown as="p"
-          >In recent years, I have focused primarily on research. I completed my
-          doctorate in 2025 with a dissertation on hybrid rendering models in
-          web application development. My work explores rendering, web
-          performance, and AI in development and education. I also advise MSc
-          and BSc theses at Aalto University. [Explore my research](/research/)
-          or [browse my talks](/presentations/).</Markdown
+          >I study how web architecture affects energy use, performance and
+          maintenance. My [doctoral research](/research/#dissertation) explored
+          how browsers and servers share the work of rendering a page. I’m now
+          investigating how [links and forms](/research/hypermedia-for-web-agents/)
+          can help AI agents adapt when the actions available to them change.</Markdown
         >
         <Markdown as="p"
-          >I developed my first website around 1996 although it has been lost to
-          the history and I was not serious about web development back then. It
-          was only in early 2000s that I started to become more serious about
-          programming as I became involved with the
-          [Blender](https://www.blender.org/) project for several years starting
-          from 2005 as I contributed to the project by coding and improving
-          documentation. I was one of the founders of
-          [webpack](https://webpack.js.org/) core team and helped to establish
-          the project to a broader public through [my webpack
-          book](/books/webpack/). I have also authored numerous [open
-          source](/open-source/) projects primarily for my own purposes,
-          although several have become popular on their own as other people and
-          companies have found my work useful.
-        </Markdown>
+          >At Aalto I teach [Designing and Building Scalable Web Applications](https://scalableweb.dev/)
+          and advise [BSc and MSc theses](/research/#advisory-work).
+          I also co-organize [SDLCAI](https://www.sdlcai.org/), where
+          researchers and practitioners compare how they use AI in software
+          development.</Markdown
+        >
+      </div>
+      <section
+        class="home-section home-timeline"
+        aria-labelledby="from-site-generators"
+      >
+        <h2 id="from-site-generators">From site generators to web research</h2>
+        <p class="home-intro">
+          How much of a page can you prepare in advance when its content
+          changes with every visit? That question followed me from building
+          SurviveJS to my doctoral research.
+        </p>
+        <ol>
+          <li>
+            <time datetime="2015">2015</time>
+            <h3><a href="/open-source/#antwar">Antwar</a></h3>
+            <p>
+              My first site generator brought interactive React components to
+              static pages.
+            </p>
+          </li>
+          <li>
+            <time datetime="2021">2021</time>
+            <h3><a href="/blog/survivejs-site-rewrite/">Gustwind</a></h3>
+            <p>
+              The generator that builds this site from HTML templates and
+              content files.
+            </p>
+          </li>
+          <li>
+            <time datetime="2025">2025</time>
+            <h3>
+              <a href="/research/#dissertation">Hybrid rendering thesis</a>
+            </h3>
+            <p>
+              My dissertation examines where static and dynamic web development
+              meet.
+            </p>
+          </li>
+          <li>
+            <time datetime="2026">2026</time>
+            <h3>
+              <a href="/research/html-first-web-development/"
+                >HTML First paper</a
+              >
+            </h3>
+            <p>
+              What happens to code size and performance when an application
+              starts with HTML?
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="prose max-w-3xl prose-h2:font-display prose-h2:font-normal prose-h2:text-4xl">
+        <h2>Open source, books and conferences</h2>
         <Markdown as="p"
-          >I established my own company in 2016 to support my publishing
-          efforts. I use the company for occasional [consulting](/consulting/)
-          while giving [workshops](/workshops) and
-          [presentations](/presentations/) as opportunities arise. I have been
-          organizing conferences primarily in Finland starting from 2018 as the
-          first [React Finland](https://react-finland.fi/) conference took place
-          then. Since that time, we have pivoted into a new brand called [Future
-          Frontend](https://futurefrontend.com/) to allow discussion about
-          future-oriented web topics beyond React.</Markdown
+          >I built my first website around 1996. In 2005 I started
+          contributing to [Blender](https://www.blender.org/) through code and
+          documentation. Later, as a founding member of the
+          [webpack](https://webpack.js.org/) core team, I helped introduce
+          the project to developers through my [webpack book](/books/webpack/). I still build [open source tools](/open-source/)
+          to solve problems I encounter in my own work.</Markdown
         >
         <Markdown as="p"
-          >You can consider this site as my collection of web related knowledge.
-          It now centers on my research and its connection to practical web
-          development. The earlier books, interviews, and workshop material
-          remain available, with notes where book content is outdated. I am not
-          overly active on social media, but you can find me in the following
-          places:</Markdown
+          >I founded SurviveJS Oy in 2016 to publish my books. I also do
+          [consulting](/consulting/), run [workshops](/workshops/) and give
+          [talks](/presentations/). In 2018 I helped organize the first
+          [React Finland](https://react-finland.fi/) conference. We later
+          broadened the programme to cover the future of web development
+          under the name [Future Frontend](https://futurefrontend.com/).</Markdown
         >
+        <Markdown as="p"
+          >You can still read my earlier [JavaScript books](/books/) and
+          [interviews with tool authors](/blog/). Some book material is
+          outdated, so check the notes for each edition.</Markdown
+        >
+        <h2>Find me online</h2>
         <ul>
           <li>
             <SiteLink href="https://github.com/bebraw"
