@@ -40,7 +40,7 @@
 }
 
 :root {
-  --editorial-paper: #f9f8f2;
+  --editorial-paper: #fff;
   --editorial-ink: #102722;
   --editorial-teal: #006f70;
   --editorial-rule: #acb9ae;
@@ -48,17 +48,20 @@
   --editorial-display: var(--font-serif);
 }
 
-body:has(.home-page) {
-  --editorial-paper: #fff;
-}
-
 @utility font-display {
   font-family: var(--editorial-display);
 }
 
+body,
+body > header,
+.site-masthead,
+#site-navigation,
+#content {
+  background-color: var(--editorial-paper);
+}
+
 #content:has(.editorial-page) {
   color: var(--editorial-ink);
-  background-color: var(--editorial-paper);
 }
 
 body:has(.editorial-page) footer {
@@ -70,7 +73,6 @@ body:has(.editorial-page) footer {
 .site-masthead {
   position: relative;
   color: var(--editorial-ink);
-  background: var(--editorial-paper);
   border-bottom: 1px solid var(--editorial-rule);
 }
 
@@ -120,7 +122,6 @@ body:has(.editorial-page) footer {
   max-height: calc(100dvh - 3.6rem);
   overflow-y: auto;
   padding: 0.5rem 1rem 1rem;
-  background: var(--editorial-paper);
   border-bottom: 1px solid var(--editorial-rule);
 }
 
