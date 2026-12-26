@@ -8,12 +8,12 @@ publisher: "https://doi.org/10.1109/ACCESS.2024.3352891"
 pdf: "https://acris.aalto.fi/ws/portalfiles/portal/136667936/Resumability_-_a_New_Primitive_for_Developing_Web_Applications.pdf"
 topic: "Rendering"
 secondaryTopic: "Performance"
-website: "https://www.researchgate.net/publication/377351753_Resumability_-_a_New_Primitive_for_Developing_Web_Applications"
-websiteLabel: "Read about resumability"
+website: "https://research.aalto.fi/en/publications/resumability-a-new-primitive-for-developing-web-applications/"
+websiteLabel: "Read the paper at Aalto"
 description: "A resumable application records its state, component boundaries and event listeners in HTML. The browser can read that information without running the components again."
-abstractLabel: "ResearchGate abstract"
+abstractLabel: "IEEE Access abstract"
 order: 12
-abstract: "Hydration is a common technique employed by current JavaScript-based frontend frameworks, such as React. In hydration, the application code is re-executed on the client to recover component boundaries, application state, and event listeners. In this article, we look into a new primitive called resumability that avoids the work as the necessary information is serialized into HTML. The idea has been adopted by Asta (2023), Google Wiz, Marko (planned for version 6 [1]), Sidewind (since 2022), and Qwik (2021) as a main building block. Resumability gives these solutions unique advantages by avoiding the cost of hydration. Furthermore, resumability can allow developers to leverage code-splitting out of the box, depending on the implementation. The shift has implications for both developer and user experience. This article aims to understand why resumability matters and why it is a good option for replacing earlier hydration-based approaches. We also consider challenges related to adopting resumability on a framework level and briefly highlight the first resumable solutions for developing web applications."
+abstract: "World Wide Web was originally meant as a global information exchange but it has since then morphed into the largest available application platform. Especially during the past decade, mobile usage has been rising while the size of websites and applications has been steadily rising therefore making size an important target for optimization. In this article, we look into a new primitive called resumability. Resumability allows developers to avoid caveats of earlier approaches, such as hydration, by embedding some of the required data straight into HTML markup delivered to the client. Then the client resumes execution as an application becomes interactive. The technique allows frameworks to apply well-known techniques, such as code-splitting, automatically therefore reducing developer effort. By considering past developments and a couple of concrete examples, we propose resumability as a new primitive for web application development. Furthermore, we also discuss potential research directions for those wanting to understand the topic in greater detail."
 relatedPapers: ["rise-of-disappearing-frameworks", "measuring-website-energy", "web-performance-optimization"]
 ---
 

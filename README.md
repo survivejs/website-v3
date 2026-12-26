@@ -120,6 +120,14 @@ it with `npm run generate:social-image` (requires Playwright Chromium).
 Run `npm test`, `npm run build:site:validate`, then `npm run check:metadata` to
 check the rendered metadata and sitemap together.
 
+### Paper abstracts
+
+For papers in `pages/papers/`, use the abstract from the version of record
+whenever available. Check the DOI and wording against the published paper.
+If only a preprint or accepted manuscript is available, identify it with
+`abstractLabel`. Keep the plain-language summary in `description` and the page
+body, and draw examples from the paper itself.
+
 ### Friday Research Shortlist
 
 The [reading archive](https://survivejs.com/research/shortlist/) is separate from
