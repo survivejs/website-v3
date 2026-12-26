@@ -3,7 +3,7 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 
 const files = await readdir("build", { recursive: true });
-for (const file of ["atom.xml", "research/rss.xml", "research/advisory.xml", "research/papers.xml"]) {
+for (const file of ["atom.xml", "research/rss.xml", "research/advisory.xml", "research/papers.xml", "research/shortlist/rss.xml"]) {
   const xml = await readFile(path.join("build", file), "utf8");
   assert.match(xml, /^<\?xml[^>]+>\s*<(feed|rss)\s/, `${file}: expected XML markup`);
 }

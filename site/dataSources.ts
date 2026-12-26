@@ -1,4 +1,5 @@
 import path from "node:path";
+import { archiveBody, editions, issuePage } from "./utilities/shortlist.ts";
 import { createGitHistoryReader } from "./utilities/gitHistory.ts";
 import removeMarkdown from "remove-markdown";
 import getMarkdown from "./transforms/markdown.ts";
@@ -135,6 +136,19 @@ The book content was developed during many years with the help of the community 
       ...thesis,
       anchor: `thesis-${thesis.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`,
     }));
+  }
+
+  async function indexShortlist() {
+    const files = await load.dir({ path: "./pages/shortlist", extension: ".json", type: "" });
+    const data = await Promise.all(files.map(async (file) => ({
+      ...JSON.parse(await load.textFile(file.path)),
+      slug: path.basename(file.path, ".json"),
+    })));
+    return editions(data);
+  }
+
+  async function shortlistArchive() {
+    return { body: archiveBody(await indexShortlist()) };
   }
 
   async function indexPapers(directory: string) {
@@ -418,6 +432,9 @@ The book content was developed during many years with the help of the community 
     indexBook,
     indexMarkdown,
     indexPapers,
+    indexShortlist,
+    shortlistArchive,
+    issuePage,
     indexTopics,
     processBlogPost,
     processChapter,

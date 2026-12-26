@@ -417,6 +417,47 @@
       }
     },
     "routes": {
+      "shortlist": {
+        "layout": "shortlistPage",
+        "context": {
+          "meta": {
+            "title": "Friday Research Shortlist",
+            "description": "Weekly readings on web agents, hypermedia, AI in software development and sustainable web engineering, with practical ideas for research and teaching."
+          }
+        },
+        "dataSources": {
+          "shortlist": { "operation": "shortlistArchive" }
+        },
+        "expand": {
+          "matchBy": {
+            "name": "issues",
+            "indexer": { "operation": "indexShortlist" },
+            "slug": "slug"
+          },
+          "layout": "shortlistPage",
+          "dataSources": {
+            "shortlist": { "operation": "issuePage" }
+          },
+          "context": {
+            "meta": {
+              "title": { "utility": "get", "parameters": ["context", "shortlist.title"] },
+              "description": { "utility": "get", "parameters": ["context", "shortlist.description"] }
+            }
+          }
+        },
+        "routes": {
+          "rss.xml": {
+            "layout": "shortlistFeed",
+            "context": {
+              "meta": {
+                "title": "Friday Research Shortlist",
+                "description": "Weekly web engineering readings and original sources."
+              }
+            },
+            "dataSources": { "issues": { "operation": "indexShortlist" } }
+          }
+        }
+      },
       "rss.xml": {
         "layout": "researchFeed",
         "context": {

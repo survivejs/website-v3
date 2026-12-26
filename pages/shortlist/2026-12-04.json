@@ -1,0 +1,116 @@
+{
+  "title": "When the interface follows the state",
+  "intro": "A team exposing about 200 WebMCP tools found a way to narrow the gap between what an agent could request and what the application would accept.",
+  "items": [
+    {
+      "title": "Implementation experience: ~200 page tools on a production site, tested with a real agent and an automated harness",
+      "link": "https://github.com/webmachinelearning/webmcp/issues/402",
+      "authors": "Axelima (CraftQuantities)",
+      "date": "2026-12-02",
+      "type": "Report",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "On a construction estimating site, 166 of 6,165 WebMCP calls supplied valid inputs that the page refused. When the team derived allowed values from the page’s current state, refusals fell to 25. This is a single deployment.",
+      "why": "Compare tool schemas with HTML forms after a route change. How long does each interface offer an action the current page can no longer perform?"
+    },
+    {
+      "title": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+      "link": "https://arxiv.org/abs/2612.04613",
+      "authors": "Jay Desai, Fanyou Wu, and Srinivasan H. Sengamedu",
+      "date": "2026-12-02",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "A minimal-change instruction cut the mean over-engineering score by 40% across 14 models. Excluding test files shrank the reduction to 14%. Overall task success barely changed, and the score rewards similarity to a reference patch.",
+      "why": "Count production code and tests separately. An apparently leaner patch may have shed exactly the regression tests a maintainer would want."
+    },
+    {
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "link": "https://arxiv.org/abs/2612.05657",
+      "authors": "Melissa Z. Pan et al.",
+      "date": "2026-12-03",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "The authors tested eight models in three coding-agent harnesses. On Terminal-Bench 4.0, Claude Code cost 2.1 times as much as Pi for the same model, with no detectable difference in success. Pricing says little about energy use.",
+      "why": "Hold the harness constant when comparing web architectures. Count the tool descriptions sent on every turn, even for tools the agent never calls."
+    },
+    {
+      "title": "Perdura: The Model Decides, the Runtime Keeps State",
+      "link": "https://arxiv.org/abs/2612.05288",
+      "authors": "Haoyu Wang et al.",
+      "date": "2026-12-03",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "Perdura keeps the current program state in its runtime and shows the model a selected view. Removing that mechanism raised costs by 11–38% at similar scores for one strong model. The experiments used agents that act through code.",
+      "why": "After interrupting a web task, compare two ways to resume it. Give one agent the current page and another the complete interaction history."
+    },
+    {
+      "title": "Where Did This Come From, and Why? Giving Agents the Computation and Intent Behind Every Output with marimo-lens",
+      "link": "https://arxiv.org/abs/2612.05904",
+      "authors": "Péter Ferenc Gyarmati et al.",
+      "date": "2026-12-03",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "A chart can tell an agent what changed while hiding the calculation and decisions behind it. In three experiments on shared notebooks, marimo-lens helped agents trace outputs to code and avoid reversing earlier requests.",
+      "why": "Ask students to trace a single interface element back to its requirement, design decision and test. Which links would help a future maintainer?"
+    },
+    {
+      "title": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
+      "link": "https://arxiv.org/abs/2612.06202",
+      "authors": "Pantazis Deligiannis et al.",
+      "date": "2026-12-03",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Compose coordinates migrations through a shared contract and groups similar edits for review. In a Microsoft SDK migration, 285 of 350 repositories passed build and regression checks on the first attempt. Two more rounds completed the migration.",
+      "why": "For a dependency upgrade across several services, review repeated transformations together. Then check each service’s behavior separately to catch local exceptions."
+    },
+    {
+      "title": "Cost-Effective Maintenance of Requirements-Test Alignment via Quantized LLMs",
+      "link": "https://arxiv.org/abs/2612.06203",
+      "authors": "Erik Lindstrand et al.",
+      "date": "2026-12-03",
+      "type": "Accepted paper",
+      "topic": "Energy",
+      "must": false,
+      "summary": "On four datasets, two quantized versions of Mistral-7B linked requirements to tests about as well as the full-precision model while using less than half the GPU memory. Speed did not consistently improve, and energy savings remain unmeasured.",
+      "why": "Compare trace quality, memory, elapsed time and wall power for the same test suite. Lower memory use alone cannot settle the energy question."
+    },
+    {
+      "title": "AI Coding Agents and Web Accessibility: Keyboard and Screen-Reader Access to Public-Benefit Forms",
+      "link": "https://arxiv.org/abs/2612.02028",
+      "authors": "Shirshak Jung Thapa",
+      "date": "2026-12-01",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "Across three applications, 41 merged form changes by coding agents preserved keyboard completion. On one application, routine checks missed all 14 deliberately introduced accessibility defects. An accessibility scanner caught one.",
+      "why": "Have students submit a form using only the keyboard, then check what a screen reader announces. Record failures the automated tests missed."
+    },
+    {
+      "title": "Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation",
+      "link": "https://arxiv.org/abs/2612.04803",
+      "authors": "You Liu and Quanchao Lu",
+      "date": "2026-12-03",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": false,
+      "summary": "In six controlled OpenSandbox trials, cancelling creation after the server accepted a request but before the client received an ID left containers running for over 30 seconds. The researchers tracked resource lifetime without measuring energy.",
+      "why": "Extend energy measurements through cleanup. A timed-out client can stop reporting work while its server continues consuming resources."
+    },
+    {
+      "title": "Announcing the carbon.txt plugin for WordPress!",
+      "link": "https://www.thegreenwebfoundation.org/news/announcing-the-carbon-txt-plugin-for-wordpress/",
+      "authors": "Tim Cowlishaw, Green Web Foundation",
+      "date": "2026-12-01",
+      "type": "Report",
+      "topic": "Energy",
+      "must": false,
+      "summary": "WordPress administrators can point automated readers to sustainability policies and reports through a carbon.txt file. The plugin makes disclosures easier to discover, while responsibility for checking their accuracy stays with the reader.",
+      "why": "Compare two sites’ disclosures. Do both describe the same reporting period, infrastructure and unit of work, and can a reader trace each claim to evidence?"
+    }
+  ]
+}
