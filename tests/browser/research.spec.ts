@@ -116,6 +116,25 @@ test("a paper's direct URL includes its findings, abstract and source", async ({
   await expect(page).toHaveURL(/\/research\/#selected-papers$/);
 });
 
+test("the catalog and paper pages identify alternative abstract sources", async ({
+  page,
+}) => {
+  for (const [slug, label] of [
+    ["resumability", "ResearchGate abstract"],
+    ["static-generation-dynamic-web", "Author’s note"],
+  ]) {
+    await page.goto("/research/#selected-papers");
+    const entry = page.locator("#paper-results details").filter({
+      has: page.locator(`a[href="/research/${slug}/"]`),
+    });
+    await entry.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(entry.getByText(label, { exact: true })).toBeVisible();
+    await entry.locator("summary a").click();
+    await expect(page.locator("article details summary")).toHaveText(label);
+  }
+});
+
 test("previous and next follow the paper catalog and stop at either end", async ({
   page,
 }) => {

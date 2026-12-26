@@ -1,6 +1,6 @@
 ---
 title: "The State of Disappearing Frameworks in 2023"
-question: "How did disappearing frameworks reduce the JavaScript sent to browsers in 2023?"
+question: "How did disappearing frameworks differ in 2023?"
 year: 2023
 authors: "Juho Vepsäläinen, Arto Hellas and Petri Vuorimaa"
 venue: "WEBIST"
@@ -10,16 +10,16 @@ topic: "Frameworks & tooling"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/373822413_The_State_of_Disappearing_Frameworks_in_2023"
 websiteLabel: "Read about disappearing frameworks"
-description: "In mid-2023, disappearing frameworks commonly relied on compilers, but they gave developers different degrees of freedom in choosing a UI library."
+description: "The five frameworks in the review aimed to send as little JavaScript as possible to the browser. They differed in how they loaded interactive features and which UI libraries developers could use."
 order: 15
 abstract: "Disappearing frameworks represent a new type of thinking for web development. In the current mainstream JavaScript frameworks, the focus has been on developer experience at the cost of user experience. Disappearing frameworks shift the focus by aiming to deliver as little, even zero, JavaScript to the client. In this paper, we look at the options available in the ecosystem in mid-2023 and characterize them in terms of functionality and features to provide a state-of-the-art view of the trend. We found that the frameworks rely heavily on compilers, often support progressive enhancement, and most of the time support static output. While solutions like Astro are UI library agnostic, others, such as Marko, are more opinionated."
 relatedPapers: ["rise-of-disappearing-frameworks", "resumability"]
 ---
 
-## Comparing the available frameworks
+## When did the browser load JavaScript?
 
-The survey examines frameworks that aimed to send little or no JavaScript to the browser. It compares their features, including whether they could produce static pages and whether a page could work before JavaScript added more advanced behavior.
+Section 3 describes how Astro and Fresh let developers add interactivity to individual parts of a page, called islands. Qwik used a compiler to split code into pieces the browser could load on demand.
 
-## What the tools had in common
+## Which choices did developers have?
 
-Compilers played a large role across the tools surveyed. Most could produce static output, and many supported progressive enhancement. Their approach to UI code varied. For example, Astro let developers choose a UI library, while Marko made more of those choices as part of the framework.
+Table 2 shows that Astro and Qwik supported static output, as did Svelte through SvelteKit. Astro could use React and other UI libraries, Fresh relied on Preact, and Marko used its own template language. The authors left performance comparisons between the frameworks for future work.

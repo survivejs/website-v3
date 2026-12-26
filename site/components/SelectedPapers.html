@@ -29,7 +29,14 @@
       </span>
     </summary>
     <div class="px-2 pb-5 flex flex-col gap-4 max-w-3xl">
-      <p class="leading-relaxed" &children="(get props abstract)" />
+      <div>
+        <p
+          class="mb-1 text-sm font-medium text-muted"
+          &visibleIf="(get props abstractLabel)"
+          &children="(get props abstractLabel)"
+        ></p>
+        <p class="leading-relaxed" &children="(get props abstract)" />
+      </div>
       <div class="flex flex-wrap gap-x-6 gap-y-2">
         <SiteLink
           class="inline-flex items-center min-h-11"
