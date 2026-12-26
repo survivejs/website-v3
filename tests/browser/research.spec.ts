@@ -123,14 +123,15 @@ test("the catalog and paper pages identify alternative abstract sources", async 
     ["resumability", "ResearchGate abstract"],
     ["static-generation-dynamic-web", "Author’s note"],
   ]) {
-    await page.goto("/research/#selected-papers");
+    const url = `/research/${slug}/`;
+    await page.goto("/research/");
     const entry = page.locator("#paper-results details").filter({
-      has: page.locator(`a[href="/research/${slug}/"]`),
+      has: page.locator(`summary a[href="${url}"]`),
     });
     await entry.locator("summary").focus();
     await page.keyboard.press("Enter");
     await expect(entry.getByText(label, { exact: true })).toBeVisible();
-    await entry.locator("summary a").click();
+    await page.goto(url);
     await expect(page.locator("article details summary")).toHaveText(label);
   }
 });
