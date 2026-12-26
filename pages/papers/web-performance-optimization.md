@@ -9,16 +9,18 @@ pdf: "https://arxiv.org/pdf/2412.07892"
 topic: "Performance"
 website: "https://www.researchgate.net/publication/386876899_Overview_of_Web_Application_Performance_Optimization_Techniques"
 websiteLabel: "Read about web performance"
-description: "Some optimizations reduce the bytes a browser receives. Others change when the browser needs them or where the work happens."
+description: "The review examines how developers can reduce downloads, defer work and shorten the wait for a server response. Each change can affect a different measure of performance."
 order: 11
 abstract: "During its thirty years of existence, the World Wide Web has helped to transform the world and create digital economies. Although it started as a global information exchange, it has become the most significant available application platform on top of its initial target. One of the side effects of this evolution was perhaps suboptimal ways to deliver content over the web, leading to wasted resources and business through lost conversions. Technically speaking, there are many ways to improve the performance of web applications. In this article, we examine the currently available options and the latest trends related to improving web application performance."
 relatedPapers: ["edge-powered-islands", "resumability"]
 ---
 
-## What can a site send less of?
+## What does a faster page mean?
 
-The review follows a page from build to browser. A build tool can remove unused JavaScript before it reaches the server. The server can then compress the remaining files with gzip or Brotli. Both steps shrink a download, but only the first removes code the browser would otherwise have to process.
+Table 1 distinguishes the time it takes for the first byte to arrive from the time it takes for the browser to display the first content. A separate measure tracks how quickly the page responds to clicks, taps and keystrokes.
 
-## What can wait until later?
+## What can the framework do?
 
-Partial loading lets a browser get what it needs for the first screen and request other parts later. The authors compare how web frameworks support this and other techniques. Their comparison gives developers a way to distinguish work the framework does during a production build from choices they still control, such as when a part of the page should load.
+The review describes how build tools remove unused JavaScript and how gzip or Brotli compress files for transfer. Developers can also defer loading interactive parts of a page until someone needs them.
+
+Table 4 maps these techniques to framework features, including production minification in Next.js and partial loading in Astro and Qwik. The authors leave open how much each technique contributes to reducing page size.

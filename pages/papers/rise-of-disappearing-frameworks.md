@@ -10,16 +10,16 @@ topic: "Frameworks & tooling"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/371617502_The_Rise_of_Disappearing_Frameworks_in_Web_Development"
 websiteLabel: "Read about disappearing frameworks"
-description: "Disappearing frameworks grew out of an effort to recover some of the simplicity of static pages while building dynamic applications."
+description: "The authors argue that developers can keep the reusable components of single-page applications while sending little or no JavaScript for the static parts of a page."
 order: 14
 abstract: "The evolution of the web can be characterized as an emergence of frameworks paving the way from static websites to dynamic web applications. As the scope of web applications has grown, new technical challenges have emerged, leading to the need for new solutions. The latest of these developments is the rise of so-called disappearing web frameworks that question the axioms of earlier generations of web frameworks, providing benefits of the early web and simple static sites."
 relatedPapers: ["disappearing-frameworks-2023", "resumability", "edge-powered-islands"]
 ---
 
-## How frameworks changed the page
+## Which parts of a page need JavaScript?
 
-The paper follows the shift from publishing static websites to building applications that respond to their users. Frameworks made those applications practical. As their scope grew, developers also faced new technical problems.
+In Astro, developers can mark interactive parts of a page as islands. Each island can load independently, so the browser can skip work the user never needs. The authors note in Section 3.1 that making features work together across island boundaries can be difficult.
 
-## What can disappear?
+## What can a compiler do?
 
-A developer can use a framework to build a site while sending little of the framework itself to a visitor’s browser. The authors describe two routes. Astro lets developers isolate interactive parts of a page as islands. Marko and Qwik use a compiler to find places where the browser can load smaller pieces of code. The [follow-up survey](/research/disappearing-frameworks-2023/) compares the tools available in mid-2023.
+Section 3.2 describes how the Marko and Qwik compilers identify pieces of code that can load later. Qwik can split out an individual event handler. The paper leaves open how well these techniques scale as applications grow. The [follow-up survey](/research/disappearing-frameworks-2023/) compares the tools available in 2023.

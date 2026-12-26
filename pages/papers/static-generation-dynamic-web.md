@@ -11,16 +11,16 @@ topic: "Frameworks & tooling"
 secondaryTopic: "Architecture & APIs"
 website: "https://research.aalto.fi/en/publications/bridging-static-site-generation-withthedynamic-web/"
 websiteLabel: "Read the paper at Aalto"
-description: "The authors propose a shared JSON description so that a site built from static files can also be edited in a browser."
+description: "The authors show how Gustwind generates static pages from a JSON site description. They propose giving a browser editor access to the same description."
 order: 17
 abstract: "Petri Vuorimaa and I explored how a JSON site definition could support both static site generation and editing in the browser. The paper draws on my work on Gustwind, the site generator I use for SurviveJS."
 relatedPapers: ["edge-computing-static-sites"]
 ---
 
-## A site described in JSON
+## How does Gustwind build a page?
 
-Juho Vepsäläinen and Petri Vuorimaa explored a publishing question through Gustwind, the generator used for SurviveJS. They considered how to describe a site in JSON so that a generator could turn that description into static pages.
+In Section 2.4, a JSON route tells Gustwind to read the project’s `README.md`, convert the Markdown to HTML and render it with the homepage layout. A second example shows how one route can generate a separate page for each blog post.
 
-## Editing the same description
+## Could an editor run on the published site?
 
-An author could make a change in a browser editor, and the generator could use that change when it next prepares the site. The common description would let developers keep their static publishing workflow while giving other contributors a way to edit pages in the browser.
+The proposal depends on capturing everything an editor needs in the site description. That limits the use of separate stylesheets, for example. Section 3 leaves open whether serving the JSON alongside the generated HTML would let authors edit the site directly in the browser.

@@ -1,6 +1,6 @@
 ---
 title: "Implications of Edge Computing for Static Site Generation"
-question: "Which parts of a static site can change after the build?"
+question: "How does generating pages at the edge compare with building them in advance?"
 year: 2023
 authors: "Juho Vepsäläinen, Arto Hellas and Petri Vuorimaa"
 venue: "WEBIST"
@@ -10,16 +10,18 @@ topic: "Cloud & edge"
 secondaryTopic: "Rendering"
 website: "https://www.researchgate.net/publication/375814983_Implications_of_Edge_Computing_for_Static_Site_Generation"
 websiteLabel: "Read about edge computing and SSG"
-description: "A static site can keep its prebuilt pages and serve changing resources from a location near the visitor."
+description: "On repeated requests, a test blog served its index about as quickly from an edge cache as from a prebuilt file."
 order: 16
 abstract: "Static site generation (SSG) is a common technique in the web development space to create performant websites that are easy to host. Numerous SSG tools exist, and the approach has been complemented by newer approaches, such as Jamstack, that extend its usability. Edge computing represents a new option to extend the usefulness of SSG further by allowing the creation of dynamic sites on top of a static backdrop, providing dynamic resources close to the user. In this paper, we explore the impact of the recent developments in the edge computing space and consider its implications for SSG."
 relatedPapers: ["edge-powered-islands", "static-generation-dynamic-web"]
 ---
 
-## What a site generator prepares
+## When does the server build the page?
 
-A static site generator creates pages ahead of time, making them straightforward to host and serve. The paper starts with this familiar publishing model and examines what edge computing adds when a page also needs information that can change between builds.
+The researchers built three versions of a blog with 100 posts. One generated every page before deployment. Another rendered each page on request at a server near the visitor. The third generated a page on demand and cached it for later requests. This technique, called incremental static regeneration, saves work at build time but can leave readers with an outdated copy.
 
-## Moving the changing part closer
+## What did the benchmark measure?
 
-An edge service can supply a dynamic resource near the person requesting it. That leaves the rest of the site available as static files. The paper explores how this division of work could extend the range of sites that can use static generation.
+Figure 3 compares response times over 30 seconds of repeated requests to the blog index. The researchers added a 100 ms delay to simulate server work. Only the version that rendered every request incurred that delay each time. The authors expect little difference without the delay.
+
+The tests ran from one location and excluded images and styling. Section 5.4 also considers how a static page could fetch individual sections from the edge. That proposal falls outside the blog benchmark.
