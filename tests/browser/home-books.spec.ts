@@ -75,7 +75,7 @@ for (const book of books) {
   });
 }
 
-test("the profile connects research, publications, teaching and the timeline", async ({
+test("the profile links research and teaching to published work and the MSc thesis", async ({
   page,
 }) => {
   await page.goto("/");
@@ -105,10 +105,24 @@ test("the profile connects research, publications, teaching and the timeline", a
   await expect(page.locator(".thesis-entry[open]:target")).toContainText(
     "Pyry Pohjalainen"
   );
-  await page.goBack();
+});
+
+test("the teaching section links to the coauthored journal article", async ({
+  page,
+}) => {
+  await page.goto("/#teaching");
   await page.getByRole("link", { name: "AI Magazine" }).click();
   await expect(page).toHaveURL("/research/ai-in-web-development/");
-  await page.goBack();
+  await expect(page.locator("article .paper-credit")).toContainText(
+    "Pyry Pohjalainen and Juho Vepsäläinen"
+  );
+});
+
+test("the profile links to the project timeline on About me", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const profile = page.getByRole("navigation", { name: "Profile" });
   await profile.getByRole("link", { name: "About me" }).click();
   await expect(page.locator(".home-timeline li")).toHaveCount(4);
   await expect(page.locator("html")).toHaveJSProperty(
