@@ -1,0 +1,105 @@
+{
+  "title": "How agents find the next action",
+  "intro": "Two shops sell the same products at the same prices. Why does a browser agent keep making mistakes in one of them? The first edition looks at how pages tell agents what they can do next and how to measure the cost of each attempt.",
+  "items": [
+    {
+      "title": "WebMCP",
+      "link": "https://github.com/webmachinelearning/webmcp/blob/fca7462d703c628f4cf110ddadd51e8e5b52a579/index.bs",
+      "authors": "W3C Web Machine Learning Community Group",
+      "date": "2026-08-19",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "A shop can give a browser agent a tool for adding an item to a cart. The Web Model Context Protocol (WebMCP) draft explains how a page offers these tools and how an agent cancels a call. Removing a tool from the list lets calls already underway finish.",
+      "why": "Offer the same action through a form and a tool. Sell the last item while an order is pending. Check which actions remain available and what the shop actually recorded."
+    },
+    {
+      "title": "Wuying-Browser-Agent: Real-World Centric Fundamental Long-Horizon Browser Agents",
+      "link": "https://arxiv.org/abs/2608.17319",
+      "authors": "AIMAE Team et al.",
+      "date": "2026-08-18",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "BrowserBench includes 350 tasks on live websites, averaging 37.9 steps each. The team trained a model with 27 billion parameters on examples of recovery from mistakes. It completed 65.1% of BrowserBench tasks and 80.6% on WebVoyager. Other differences between the benchmarks could also explain the gap.",
+      "why": "Trace the first mistake on a shopping task. Did the agent miss the button, or did it miss the changed cart after clicking? Check how it recovered."
+    },
+    {
+      "title": "Designing Agent-Ready Websites for AI Web Agents: A Framework for Machine Readability, Actionability, and Decision Reliability",
+      "link": "https://arxiv.org/abs/2607.12056",
+      "authors": "Said Elnaffar and Farzad Rashidi",
+      "date": "2026-07-13",
+      "type": "Preprint",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "Three browser agents tried five tasks on two versions of one shop. Across 300 runs, the share meeting every success criterion rose from 49.3% to 89.3% on the redesigned site. Average steps fell from 9.31 to 6.49. Several design changes went in together.",
+      "why": "Change the button labels first, then test clearer stock information separately. Count all attempts and divide total energy by completed orders. Do fewer steps still save energy once retries count?"
+    },
+    {
+      "title": "Agentic Software Engineering: A Review of AI Agents, Lifecycle Integration, and Human-Centered Governance",
+      "link": "https://aisel.aisnet.org/amcis2026/conftheme/conftheme/22/",
+      "authors": "Sai Neelima Seru and Cherie Bakker Noteboom",
+      "date": "2026-08-15",
+      "type": "Conference paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors found more research on agents writing, testing and deploying code than on agents gathering requirements or designing systems. A gap in published studies tells us little about how often teams delegate those early decisions in practice.",
+      "why": "Follow a booking feature from the first customer interview to deployment. For each decision a team would delegate, name the evidence a reviewer could use to check the result."
+    },
+    {
+      "title": "SWE-bench Science: Can Coding Agents Resolve Engineering Tasks in Science?",
+      "link": "https://arxiv.org/abs/2608.19799",
+      "authors": "Zhipeng Xu et al.",
+      "date": "2026-08-20",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The strongest agent solved fewer than half of 119 scientific software tasks on its first attempt. Across 98 repositories, researchers saw domain advice guide agents toward a repair. Advice that fit the problem poorly sometimes led them to persist with the wrong approach.",
+      "why": "A script converts power readings into energy. Before reviewing a generated fix, calculate how many joules a 10-watt device uses in a minute. Check the script against that prediction, then change the interval."
+    },
+    {
+      "title": "Developing LLM-based Multi-Agent Systems in Software Engineering: A Mixed-Method Experience Report",
+      "link": "https://arxiv.org/abs/2608.11965",
+      "authors": "Mariama Celi Serafim De Oliveira et al.",
+      "date": "2026-08-12",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "The authors asked several systems of cooperating agents to summarize a project’s introductory README file. Scores for similarity to a reference summary differed little on this task. Several frameworks offered limited visibility into what each agent did.",
+      "why": "Withhold one input from an agent and rerun the task. If something disappears from the summary, can a developer trace the omission to its source in the logs?"
+    },
+    {
+      "title": "Web Sustainability Guidelines (WSG) Impact Ratings",
+      "link": "https://www.w3.org/TR/2026/DNOTE-wsg-ir-20260818/",
+      "authors": "W3C Sustainable Web Interest Group",
+      "date": "2026-08-18",
+      "type": "Standards",
+      "topic": "Energy",
+      "must": true,
+      "summary": "This World Wide Web Consortium draft rates how web design choices could affect people, the environment and prosperity. It also estimates when benefits might appear. Where direct measurement proves difficult, some ratings draw on expert judgment.",
+      "why": "Compress one image on a page. For first and repeat visits, compare bytes transferred, rendering time and energy for the whole device. Check the browser cache if the gains disappear."
+    },
+    {
+      "title": "Asana completed a years-long code migration in 2 weeks with Codex",
+      "link": "https://openai.com/index/asana/",
+      "authors": "OpenAI and Asana",
+      "date": "2026-08-18",
+      "type": "Report",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Asana reports removing the Enzyme testing framework in two weeks. Up to four agents worked in parallel, and an engineer reviewed every change. Model and infrastructure charges were about $12,000. The five-year estimate assumed the earlier pace of part-time work.",
+      "why": "How long would a dedicated team take to migrate the same tests? Include engineering and review hours alongside computing costs, then vary the hours available each week."
+    },
+    {
+      "title": "LLMs’ reshaping of people, processes, products, and society in software development: a qualitative exploration with early adopters",
+      "link": "https://link.springer.com/article/10.1007/s10664-026-10917-0",
+      "authors": "Benyamin Tabarsi et al.",
+      "date": "2026-08-07",
+      "type": "Journal article",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "Sixteen software professionals interviewed in 2023 described faster searches and debugging. They also spent time checking generated code, integrating useful pieces and discarding the rest. The interviews leave the net change in productivity unmeasured.",
+      "why": "Have students estimate the time they saved on a feature. Compare that estimate with a timed, similar task done without assistance, including review and fixes in both cases."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "The cost of carrying context forward",
-  "intro": "Reusing a prompt saves work. Reading a long history still takes energy. Similar trade-offs arise when agents inherit their own code across a project.",
+  "intro": "An agent can reuse a conversation or build on code it wrote yesterday. What does it cost to keep that history, and which earlier decisions still hold after the next change?",
   "items": [
     {
       "title": "What It Costs to Remember: The Energy of Cached Context in LLM Agents",
@@ -10,8 +10,8 @@
       "type": "Preprint",
       "topic": "Energy",
       "must": true,
-      "summary": "Reading cached history cost only 0–3% of processing it afresh, yet each additional 1,000 cached tokens added about 6 joules to a call with a 256-token reply. Most of the extra work came during generation. The experiment used one model on two H100 GPUs.",
-      "why": "Vary history length and reply length independently. Record both GPU and wall-socket energy to see when shortening a cached conversation pays off."
+      "summary": "With one model on two H100 graphics processors, reading saved conversation history cost 0–3% of processing it afresh. Yet each additional 1,000 cached tokens, the chunks of text the model processes, added about 6 joules to a call with a 256-token reply. Most of that cost arose while generating the reply.",
+      "why": "Hold reply length fixed and shorten the conversation. Compare energy at the processors and the wall socket. Then change only the reply length. Which saving carries over?"
     },
     {
       "title": "From Tasks to Projects: Long-Horizon Software Engineering Agents",
@@ -21,8 +21,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": true,
-      "summary": "Agents succeeded less often when each feature request started from their own earlier edits than when it started from a human reference implementation. Keeping the conversation history left the gap in place. The authors propose tracking which earlier requirements still hold.",
-      "why": "Give a single-page app and a hypermedia-driven app the same sequence of changes. Rerun earlier acceptance tests after each step to pinpoint the first regression."
+      "summary": "Agents completed fewer feature requests when they started from their own earlier edits than when they started from a human reference implementation. Keeping the earlier conversation left the gap in place. The authors propose checking which previous requirements each new change still satisfies.",
+      "why": "Give two versions of an app the same sequence of changes. Let one decide the next screen in the browser and the other follow links and forms from the server. Rerun earlier tests after each change."
     },
     {
       "title": "SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks",
@@ -32,8 +32,8 @@
       "type": "Accepted paper",
       "topic": "Teaching",
       "must": true,
-      "summary": "The authors reconstructed 6,713 evaluation cases from 12,660 developer sessions. About two-thirds of requests in 23 internal Microsoft repositories concerned analysis. Releasing the same information over several turns reduced completion on internal tasks by 11.9 percentage points.",
-      "why": "Stage an incident investigation. Reveal evidence gradually and ask students to identify the missing information that would change their decision to roll back a release."
+      "summary": "The authors reconstructed 6,713 evaluation cases from 12,660 developer sessions. About two-thirds of requests in 23 internal Microsoft repositories asked for analysis, such as explaining an incident. Giving agents the same information over several turns reduced completion on internal tasks by 11.9 percentage points.",
+      "why": "Stage an outage and reveal the evidence one piece at a time. At each step, ask whether to roll back the latest release. Which observation changes the decision?"
     },
     {
       "title": "Agentic Data Integration: Towards Understanding Agent-generated Code",
@@ -43,8 +43,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": false,
-      "summary": "MaDI-Lens breaks generated data pipelines into functional units and labels the techniques each uses. Across 42 runs, two models agreed on 93% of units they both identified. That figure excludes disagreements about where a unit begins or ends.",
-      "why": "Map routing, rendering and data access before and after a web refactoring. Check whether reviewers agree on the boundaries before comparing their labels."
+      "summary": "MaDI-Lens divides generated code into units of work and labels the technique each uses to combine data. Across 42 runs, two models agreed on the labels for 93% of the units they both identified. That figure excludes disagreements about where a unit begins or ends.",
+      "why": "Ask two reviewers to mark where a web app chooses a page, fetches data and displays it. Check their boundaries before comparing labels. Repeat after refactoring."
     },
     {
       "title": "Evidence from scaling agents at Anthropic",
@@ -54,8 +54,8 @@
       "type": "Report",
       "topic": "Agents",
       "must": false,
-      "summary": "On 14 internal tests, Anthropic’s 100-agent teams reached a common target roughly ten times faster than ten-agent teams, using 14% more output tokens. The target was 95% of the larger team’s final score. Output tokens alone cannot establish the energy cost.",
-      "why": "Compare teams at the same verified quality level. Track input processing, tool execution and coordination separately to see what the shorter turnaround costs."
+      "summary": "On 14 internal tests, Anthropic’s teams of 100 agents took roughly a tenth of the time that teams of ten needed to reach the same target. That target was 95% of the larger team’s final score. The larger teams generated 14% more output tokens, a count that leaves input processing and tool use out.",
+      "why": "At the same verified score, measure energy spent on model calls, tools and coordination. How much energy does the shorter turnaround save or cost?"
     },
     {
       "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
@@ -65,8 +65,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": false,
-      "summary": "DuplexGUI separates an agent’s ability to understand a mid-task instruction from its ability to act on it. The evaluation covered web, desktop and mobile scenarios. Agents carried out only 18–34% of the updates their collaborative interfaces correctly understood.",
-      "why": "Change a booking date while the agent is filling out a form. Check the saved appointment, then trace whether the agent reused stale state."
+      "summary": "DuplexGUI tests whether an agent can adjust to new instructions while working in a web, desktop or mobile app. Even among updates the software correctly interpreted, agents carried out only 18–34%.",
+      "why": "Change a booking date while the agent fills out a form. Compare the date it acknowledges, the date it submits and the date the server saves. Where does the first discrepancy appear?"
     },
     {
       "title": "GreenScan 360: a reproducible file-level web carbon scanner with prioritized optimization for sustainable web engineering",
@@ -76,8 +76,8 @@
       "type": "Journal article",
       "topic": "Energy",
       "must": false,
-      "summary": "GreenScan 360 uses browser transfer measurements to rank files by potential carbon savings. Across five pages, its model projected reductions of 16–36% per visit. The authors left the proposed changes unimplemented, so the savings remain estimates.",
-      "why": "Apply the top-ranked image or script change and measure electricity use on repeat visits. Compare the observed change with the estimate based on bytes transferred."
+      "summary": "GreenScan 360 measures how many bytes the browser downloads and ranks files by potential carbon savings. Across five pages, its model projected reductions of 16–36% per visit. The researchers did not implement the changes, so the savings remain estimates.",
+      "why": "Apply the top-ranked image or script change. Measure bytes and electricity use before and after on repeat visits. Do they fall by the same proportion?"
     }
   ]
 }

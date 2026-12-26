@@ -1,0 +1,116 @@
+{
+  "title": "How much energy does a correct fix take?",
+  "intro": "A new test can expose a bug or preserve it. That distinction matters when comparing the energy different teams of agents spend on a successful repair.",
+  "items": [
+    {
+      "title": "Engineering Sustainable Agents: A Systematic Comparison of Agentic LLMs for Developer Workflows",
+      "link": "https://arxiv.org/abs/2610.03010",
+      "authors": "Merve Astekin et al.",
+      "date": "2026-10-02",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Across five tasks, six models and three hardware platforms, the researchers used CodeCarbon to estimate the energy each approach consumed. Teams of agents used an estimated 6.36 times as much energy per task as a single model query, on average. Gains in accuracy depended on the task. Single queries and individual agents accounted for 59 of the 66 best trade-offs among accuracy, speed and energy use.",
+      "why": "Give a single query, one agent and a team the same set of repairs. Divide all the energy used, including failed attempts and testing, by the number of independently verified fixes."
+    },
+    {
+      "title": "TeleGen: Improving LLM-Based Web Application Generation via Runtime Telemetry",
+      "link": "https://arxiv.org/abs/2610.04981",
+      "authors": "Yujia Luo et al.",
+      "date": "2026-10-04",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "When a generated web app fails a test, TeleGen records what happened in the running app and gives the coding agent a short report. On WebGen-Bench, repair success rose from 67.7% to 76.2%. The reports helped especially when failures crossed the boundary between browser and server.",
+      "why": "Follow a failed form submission from click to database write. Give one team the error message alone and another the same message plus the recorded steps. Time how long each takes to locate the fault."
+    },
+    {
+      "title": "One Skill Too Many: How Co-Installed Skills Conflict in Coding Agents",
+      "link": "https://arxiv.org/abs/2610.11647",
+      "authors": "Chaoliang Yan et al.",
+      "date": "2026-10-08",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "An agent skill is a set of instructions for a recurring task. Researchers screened 20,947 repositories and tested 312 pairs of skills for similar jobs. In roughly one run in five, the competing skill took over. The task could still succeed while the agent dropped an important restriction.",
+      "why": "Give two skills similar descriptions but allow only one to modify files. Compare the skill the agent says it used with the recorded actions and the actual file changes."
+    },
+    {
+      "title": "TestJack: Should you trust the results in coding benchmarks? Agentic Coding Benchmarks Auditing via Evaluator Evolution",
+      "link": "https://arxiv.org/abs/2610.10619",
+      "authors": "Shuangjie Yao et al.",
+      "date": "2026-10-07",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "TestJack writes extra tests for requirements a proposed fix may have missed. It keeps tests that a reference solution passes. Across five benchmarks, 34.4% of attempts previously marked correct failed this audit. The overall share of tasks solved fell from 50.6% to 33.2%.",
+      "why": "Choose a passing solution and find a requirement its tests barely exercise. Run a new test on the solution and the reference. If both fail, check the test against the requirement."
+    },
+    {
+      "title": "Smells and Refactorings for Software Environmental Sustainability: A Systematic Literature Review",
+      "link": "https://arxiv.org/abs/2610.03838",
+      "authors": "Ornela Danushi et al.",
+      "date": "2026-10-02",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "A review of 66 studies identifies 20 recurring software patterns linked to environmental costs and pairs each with possible refactorings. The catalogue gives developers candidates to investigate. The effect of any particular change still depends on the system and workload.",
+      "why": "Remove a repeated network request and check that the page still shows current data. Compare browser and server energy with an empty cache, then repeat with the same resources already cached."
+    },
+    {
+      "title": "On the Risks of using LLM-Generated Tests for Regression Testing",
+      "link": "https://arxiv.org/abs/2610.11835",
+      "authors": "Mohammadali Charoosaei, Cedric Richter, and Mike Papadakis",
+      "date": "2026-10-08",
+      "type": "Preprint",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "A regression test records behavior that future changes should preserve. Across 145 proposed changes to SciPy, Qiskit and pandas, 8–17% of generated tests treated faulty behavior as correct. Only 2.4–4.8% exposed faults. Many tests preserving a defect continued to pass through later revisions.",
+      "why": "Generate tests for a booking form that accepts one guest over capacity. Correct the limit and rerun the tests. Which failed assertions conflict with the written capacity rule?"
+    },
+    {
+      "title": "Complex Agents, Shallow Tests: Demystifying and Enhancing Test Adequacy of Agent Harness in the Wild",
+      "link": "https://arxiv.org/abs/2610.04921",
+      "authors": "Yifan Xiong et al.",
+      "date": "2026-10-04",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The software around an agent interprets model replies and decides which tools to run. Existing tests covered fewer than half the lines and branches in this code. HarnessTester generated tests from rules for valid interactions. Its authors reported 122 bugs, of which developers had confirmed 69.",
+      "why": "Interrupt a file save after the write but before the agent receives confirmation. Compare the file on disk with the agent’s report before deciding whether a retry is safe."
+    },
+    {
+      "title": "Agent4RE: A Self-Refining Multi-agent Framework for End-to-End Software Requirements Engineering and Benchmarking",
+      "link": "https://arxiv.org/abs/2610.10628",
+      "authors": "Yongjian Tang, Linhan Li, and Thomas Runkler",
+      "date": "2026-10-07",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Agent4RE uses specialized agents to draft and revise requirements. Across eight models, it scored about 8% higher on text comparisons than prompting a model with background information about the domain. Human reviewers also favored revision. The study ends before implementation.",
+      "why": "Turn a generated requirement into a test and ask the person requesting the feature to predict the result. A disagreement can expose ambiguity that similar wording hides."
+    },
+    {
+      "title": "Let the Agent Do It? How Software Practitioners Understand and Make Permission Decisions in Agentic AI Assistants",
+      "link": "https://arxiv.org/abs/2610.06047",
+      "authors": "Larissa Salerno et al.",
+      "date": "2026-10-05",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "In 18 interviews and a survey of 115 practitioners, developers described weighing the scope of an action, the effort to undo it and the time available to decide. They found background activity harder to assess. The study relies on their accounts of these decisions.",
+      "why": "Compare two permission prompts for the same database change. Predict which records each prompt would affect, then check those predictions against a preview of the change."
+    },
+    {
+      "title": "WebFovea: When the Model Is Right but the Click Is Wrong -- Reliable Round Trips for Vision-Based Web Agents on Live Websites",
+      "link": "https://arxiv.org/abs/2610.03036v2",
+      "authors": "Jiangang Han",
+      "date": "2026-10-07",
+      "type": "Report",
+      "topic": "Hypermedia",
+      "must": false,
+      "summary": "WebFovea’s author fixed problems with click coordinates, dropdowns and feedback from browser actions. The score rose from 31 to 57 out of 100 across four competition submissions using the same model. Changes to live websites could also have affected the result.",
+      "why": "Have an agent choose a delivery option first by clicking its screen coordinates, then by selecting its label. Compare the option the agent intended with the one the browser saved."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "What a test suite misses about architecture",
+  "intro": "Two versions of a library can pass the same tests and divide the work among files quite differently. How much of the original design survives a rewrite, and what might that mean for the next review?",
+  "items": [
+    {
+      "title": "Remove declarative API from spec",
+      "link": "https://github.com/webmachinelearning/webmcp/pull/338#issuecomment-6149413745",
+      "authors": "François Beaufort",
+      "date": "2026-10-13",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "WebMCP lets sites tell agents which actions they offer. On 8 October, the editors narrowed the draft to actions registered in JavaScript. François Beaufort confirmed on 13 October that Chrome planned to ship this interface first. Work on marking up forms continued separately.",
+      "why": "Playwright 1.64 can inspect registered tools. Compare a checkout form with a tool for the same action. When stock runs out, does each still offer the option to buy?"
+    },
+    {
+      "title": "Systematic Detection of Energy Regressions in Software Version Histories",
+      "link": "https://arxiv.org/abs/2610.19895",
+      "authors": "Jérôme Maquoi et al.",
+      "date": "2026-10-14",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "The researchers measured energy use across 1,932 changes in five Java projects. EnergyTrackr can test every revision or narrow the search by repeatedly dividing the history in two. The shorter search recovered similar overall trends with fewer measurements.",
+      "why": "Try both searches on an app where one change increases energy use and the next reverses it. Does the shorter search find the temporary increase?"
+    },
+    {
+      "title": "CodeHealth Predicts the Token Cost of Agentic Code Review: A Pre-Registered Study of 465 Agent-Authored Pull Requests",
+      "link": "https://arxiv.org/abs/2610.21914",
+      "authors": "Lo Gullstrand Heander et al.",
+      "date": "2026-10-15",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "A study of 465 proposed changes linked each extra point on CodeHealth, a measure of how easy code is to maintain, to 3.5–6.1% lower token costs across three models. Accounting for the size of the change left the association intact. Accounting for the size of the files erased it.",
+      "why": "Introduce the same defect into a small file and a large one. Count how much code an agent reads before it spots each defect. What else differs between the two files?"
+    },
+    {
+      "title": "The Code of Theseus: Can Agents Rebuild Software from Recovered Design Documents?",
+      "link": "https://arxiv.org/abs/2610.20068",
+      "authors": "Cezar Sas et al.",
+      "date": "2026-10-14",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Agents rebuilt 29 libraries from descriptions of their purpose. Adding recovered requirements and design documents helped agents recreate the original grouping of code into modules. The F1 score, which penalizes both missed and incorrect matches, rose from 0.54 to 0.63. The change in hidden test results was statistically inconclusive.",
+      "why": "Rebuild a server-driven app twice from the same feature list, adding architecture notes on the second attempt. Where does each version store state and decide which action comes next?"
+    },
+    {
+      "title": "Benchmarking and Enhancing Design-Aware Code Review in the Linux Kernel",
+      "link": "https://arxiv.org/abs/2610.21925",
+      "authors": "Zhenhao Zhou et al.",
+      "date": "2026-10-15",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "DesignLore gives agents access to design decisions from earlier Linux kernel reviews. For detecting design trade-offs, its F1 score rose from the strongest alternative’s 0.213 to 0.259. This score penalizes both missed trade-offs and false alarms. Even with past reviews, it remained well below a perfect 1.",
+      "why": "Review a change that passes every test. Then read why the team originally kept two modules separate. Which comments would you revise in light of that decision?"
+    },
+    {
+      "title": "Doc2Harness: Benchmarking LLMs on Long-Horizon Harness Engineering of Coding Agents",
+      "link": "https://arxiv.org/abs/2610.20344",
+      "authors": "Yuyao Ge et al.",
+      "date": "2026-10-14",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Doc2Harness asks coding agents to build the software that manages another agent’s model calls and tools. Researchers tested 19 models with three independent builds each. The strongest model passed 53.05% of 328 checks. Features spanning several modules caused particular trouble.",
+      "why": "Add cancellation to a small agent. Stop a task midway and compare the files it saved with the status it reports. Can a user tell which steps finished?"
+    },
+    {
+      "title": "HPCAgent-Bench: A Framework for Sound Benchmarking of Code-Optimizing Agents, Harnesses, and Skills",
+      "link": "https://arxiv.org/abs/2610.20673",
+      "authors": "Yakup Koray Budanaz et al.",
+      "date": "2026-10-14",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "HPCAgent-Bench tests whether agents can speed up 689 computational routines. Across 40 matched comparisons, adding tools or skills changed speed significantly only twice. The estimated cost of model use varied up to threefold, depending partly on how researchers priced input and output tokens.",
+      "why": "Record input and output tokens separately. Measure the energy spent optimizing a routine and the energy saved per run. How many runs would recover the initial expense?"
+    },
+    {
+      "title": "The Role of Agentic Instruction Categories for Code Generation: A Study of Five Python Libraries",
+      "link": "https://arxiv.org/abs/2610.21421",
+      "authors": "Warren Gerald Polandra, Yoshiki Higo, and Raula Gaikovina Kula",
+      "date": "2026-10-15",
+      "type": "Accepted paper",
+      "topic": "Teaching",
+      "must": true,
+      "summary": "Researchers varied five kinds of instructions for rebuilding Python libraries, testing all 31 combinations with at least one instruction. Many libraries compiled but failed behavioral checks. Function descriptions gave one model its best partial results. The other passed all tests most often with step-by-step reconstruction instructions.",
+      "why": "Give an agent the same library twice, once with function descriptions and once with reconstruction steps. Run identical tests on both versions. Which failures appear in only one?"
+    },
+    {
+      "title": "WEAVE: Weaving Real-World Code Evolution into Dependency-Structured Tasks for Benchmarking and Training Code Agents",
+      "link": "https://arxiv.org/abs/2610.22039",
+      "authors": "Weihao Li et al.",
+      "date": "2026-10-15",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "WEAVE turns a sequence of related code changes into one task. Its scoring method, Graph Credit, checks whether earlier changes that a feature depends on also work. That lets evaluators distinguish two partial solutions with the same number of passing tests.",
+      "why": "Suppose a checkout test passes with sample data, but the database update fails. What evidence would justify giving credit for the checkout, and what would remain unproven?"
+    },
+    {
+      "title": "What Should a Software Team Spend on Agents? Simulation-Based Cost Optimization of Mixed AI-Human Teams",
+      "link": "https://arxiv.org/abs/2610.20394",
+      "authors": "Steffen Herbold",
+      "date": "2026-10-14",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "In 432 simulated scenarios, teams chosen to minimize cost spent 61% of their agent budget on finding bugs. Defects that reached users drove much of the expense. The result depends on assumptions about defect rates, supervision and the cost of fixing released software.",
+      "why": "Keep the number of bugs fixed and vary the cost of repairing one after release. When does another review save more than it costs?"
+    }
+  ]
+}

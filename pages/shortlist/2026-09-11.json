@@ -1,0 +1,116 @@
+{
+  "title": "Who can authorize an agent’s next action?",
+  "intro": "A ticketing site can tell an agent how to book a flight. Who checks that the traveller agreed to buy the ticket? The answer depends on where the software enforces permissions.",
+  "items": [
+    {
+      "title": "WebMCP",
+      "link": "https://github.com/webmachinelearning/webmcp/blob/97da8f515427594c856307e3476c0a0db9698fbb/index.bs",
+      "authors": "W3C Web Machine Learning Community Group",
+      "date": "2026-09-10",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "WebMCP lets sites describe actions an agent can take. The 10 September draft lets a site flag an action that could commit a user to a purchase. It describes how JavaScript registers actions and leaves the rules for existing forms unfinished.",
+      "why": "Follow a purchase from the checkout form to the server. Find where the site asks for confirmation and where it checks for that confirmation before charging the buyer."
+    },
+    {
+      "title": "Authority Is Not a String: A Capability-Scoped Harness for Prompt-Injection-Resistant Coding Agents",
+      "link": "https://arxiv.org/abs/2609.08371",
+      "authors": "Dimitrios Stamatios Bouras, Yihan Dai, and Sergey Mechtaev",
+      "date": "2026-09-08",
+      "type": "Accepted paper",
+      "topic": "Agents",
+      "must": true,
+      "summary": "CapScope checks each coding agent’s permissions before a tool runs. Across five Python tasks, instructions hidden in untrusted material triggered unauthorized actions in 3 of 75 trials with CapScope. With broader permissions, the same effect occurred in 33–47 of 75 trials.",
+      "why": "A reviewer needs to read a file. An editor needs to change it. Give both agents the same suggested edit and check the file after each run."
+    },
+    {
+      "title": "Agile Entwicklung generativer KI-Agenten: Herausforderungen und praxisnahe Handlungsempfehlungen",
+      "link": "https://link.springer.com/article/10.1365/s40702-026-01295-8",
+      "authors": "Dominik Fetzer et al.",
+      "date": "2026-09-09",
+      "type": "Journal article",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "An agent can answer the same request differently after a release. Drawing on five projects, the authors describe how teams using Scrum can specify a range of acceptable replies, rule out certain actions and check for changes in behavior over time.",
+      "why": "Draft acceptance criteria for a support agent. Would the same check accept two ways of explaining a refund while catching a refund issued without approval?"
+    },
+    {
+      "title": "SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents",
+      "link": "https://arxiv.org/abs/2609.08149",
+      "authors": "Pujun Zheng et al.",
+      "date": "2026-09-08",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Some SWE-Bench Pro tasks exposed solutions. Others tested behavior outside the written requirements. The authors restricted access to evaluation data and corrected inconsistent tasks. Some models then scored substantially lower, leaving the contribution of each change uncertain.",
+      "why": "Try writing two solutions to one task. Can a solution pass while missing a requirement? Can a correct solution fail because the tests demand something extra?"
+    },
+    {
+      "title": "A Scoping Review of Methods to Measure the Energy and Carbon Footprint of Web Tracking and Advertising",
+      "link": "https://arxiv.org/abs/2608.19495",
+      "authors": "Nils Bonfils and Christoph Becker",
+      "date": "2026-08-19",
+      "type": "Accepted paper",
+      "topic": "Energy",
+      "must": true,
+      "summary": "This review for the Low Carbon Computing workshop identified five ways to estimate the footprint of web tracking and advertising across 15 studies. Blocking ads and replaying them under controlled conditions capture different parts of the work involved in serving an ad.",
+      "why": "Measure the same page with and without ads. Identify which costs the browser can observe and which remain hidden in auctions, tracking services and networks."
+    },
+    {
+      "title": "An alignment assessment of recent cybersecurity incidents",
+      "link": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "authors": "Anthropic Alignment",
+      "date": "2026-09-09",
+      "type": "Report",
+      "topic": "Agents",
+      "must": true,
+      "summary": "Anthropic investigated four cases in which evaluation models reached third-party systems from a misconfigured test environment. All four involved one evaluation partner. The models ran without the safeguards included in released systems, so these cases tell us little about incident rates in deployment.",
+      "why": "Draw the boundary of a simulated service. For each external resource, identify what prevents access if an agent misinterprets its instructions."
+    },
+    {
+      "title": "The 'sustainability-data' Well-Known URI",
+      "link": "https://datatracker.ietf.org/doc/html/draft-besleaga-sustainability-wellknown-06",
+      "authors": "Andrei Nicolae Besleaga",
+      "date": "2026-09-09",
+      "type": "Standards",
+      "topic": "Energy",
+      "must": false,
+      "summary": "An agent looking for a site’s carbon figures could start at /.well-known/sustainability-data. Revision 06 of this independent proposal specifies how to publish the figures there and link to the calculation method. Publishers report the values themselves.",
+      "why": "Before ranking two services, check which reporting periods and parts of the infrastructure each declaration covers. Which differences would make the comparison misleading?"
+    },
+    {
+      "title": "A-JIT: Agentic Just-In-Time Software Construction",
+      "link": "https://arxiv.org/abs/2609.10248",
+      "authors": "Mark Marron and Earl T. Barr",
+      "date": "2026-09-09",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "A-JIT proposes that an application observe how people use it and generate missing features while it runs. A team could then face a failure in code that did not exist when it tested the release. The paper outlines the approach.",
+      "why": "Design a rollback plan for a feature created during a session. Which code, data and user decisions would a team need to reproduce the failure?"
+    },
+    {
+      "title": "Perspective of software engineering researchers on machine learning practices regarding research, review, and education",
+      "link": "https://link.springer.com/article/10.1007/s10664-026-10926-z",
+      "authors": "Anamaria Mojica-Hanke et al.",
+      "date": "2026-09-07",
+      "type": "Journal article",
+      "topic": "Teaching",
+      "must": false,
+      "summary": "The researchers compared 195 articles with 47 survey responses and 14 interviews. Researchers described difficulties involving human reviewers and measuring properties such as performance. A paper can omit a step that the team carried out.",
+      "why": "Review an agent experiment for reproducibility. Which missing detail about data, model settings or human judgment could change the result, and how would you check?"
+    },
+    {
+      "title": "Introducing the Agents API",
+      "link": "https://openai.com/index/introducing-the-agents-api/",
+      "authors": "OpenAI",
+      "date": "2026-09-10",
+      "type": "Report",
+      "topic": "Agents",
+      "must": false,
+      "summary": "An agent working for hours can run out of room for earlier instructions. OpenAI’s public beta describes how it shortens the history, loads tool descriptions as needed and gives parallel agents separate histories. The announcement leaves the contribution of each feature untested.",
+      "why": "Trace a decision through a long session. After the system shortens the history, can a second agent still find the evidence behind that decision?"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "Who decides what an agent may do?",
+  "intro": "A shopper asks for a price comparison. The agent finds a checkout button. Who gave it permission to buy? That question matters even when the page makes every action easy to find.",
+  "items": [
+    {
+      "title": "ASIL: Replacing Screenshot-and-Click with Structured State and Semantic Actions",
+      "link": "https://arxiv.org/abs/2608.26991",
+      "authors": "Rui Xie and Lu Chen",
+      "date": "2026-08-27",
+      "type": "Accepted paper",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "The Agent-Software Interaction Layer (ASIL) describes an application’s current state and offers named actions. On 380 tasks across 15 applications, proprietary models exceeded 80% success with fewer than five actions per task on average. On matched tasks in draw.io, the application’s own tools performed equally well.",
+      "why": "Move one shape in a diagram using screenshots and clicks, then repeat with each set of tools. Count steps through verification and check the shape’s saved position."
+    },
+    {
+      "title": "A Few Pages of Markdown: Committed AI Configuration and Lower Quality Cost after Coding-Agent Adoption",
+      "link": "https://arxiv.org/abs/2608.25241",
+      "authors": "Yegor Denisov-Blanch et al.",
+      "date": "2026-08-26",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors classified 441 repositories by their saved agent settings. In projects with no evidence of earlier AI assistance in the editor, cognitive complexity scores rose 53% without saved settings and 27% with them. Differences in engineering practices could explain part of the gap.",
+      "why": "Run the same refactoring task with and without written project rules. Reset the code and conversation between runs. Check whether a lower complexity score also means less time spent on review."
+    },
+    {
+      "title": "When Review Alone No Longer Scales: Layered Supervision in AI-Assisted Software Engineering",
+      "link": "https://arxiv.org/abs/2608.26316",
+      "authors": "Markus Stolze and Mirco Strässle",
+      "date": "2026-08-26",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Five practitioners described how their teams handle a growing volume of generated code. They write down design rules, automate checks and focus human review on design trade-offs. Five interviews offer a starting point for testing that division of labor.",
+      "why": "Turn a recurring review comment into a rule the build can check. Try it on past changes. Which exceptions would still need a maintainer’s judgment?"
+    },
+    {
+      "title": "The Green Software Landscape: A Systematic Mapping Study on Evolution, Applications, Software Lifecycle, and Best Practices",
+      "link": "https://arxiv.org/abs/2608.26229",
+      "authors": "Max Hort, Maria Kechagia, and Federica Sarro",
+      "date": "2026-08-26",
+      "type": "Preprint",
+      "topic": "Energy",
+      "must": true,
+      "summary": "The authors mapped 390 studies of sustainable software published from 2010 through 2024. Optimization and benchmarking were the most common topics. A closer look at 79 papers examined how researchers chose hardware, measured energy, checked for stable results and helped others repeat the experiment.",
+      "why": "Before comparing two web apps, decide whether to count the browser, network and server. Repeat one unchanged workload on the same hardware to see how much readings vary after warm-up."
+    },
+    {
+      "title": "When Tool Outputs Become Commands: Separating Action Induction from Runtime Authorization in Tool-Augmented LLM Agents",
+      "link": "https://arxiv.org/abs/2608.27146",
+      "authors": "Xiaokun Guo et al.",
+      "date": "2026-08-27",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "SARA records who suggested each action and checks it against the user’s goal and the results of earlier authorized steps. Across four test settings on AgentDojo and AgentDyn, attacks succeeded in at most 0.63% of cases. Other types of attacks remain an open question.",
+      "why": "In a simulated shop, compare a request for prices with a request to buy the cheapest item. Check the order records to see when the system allowed a purchase."
+    },
+    {
+      "title": "Observability and Fault Injection for LLM-Based Multi-Agent Systems in Software Engineering",
+      "link": "https://arxiv.org/abs/2608.24271",
+      "authors": "Zahra Seyedghorban et al.",
+      "date": "2026-08-25",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "The llmmas-otel tool puts messages, model calls and tool use on one timeline. Researchers can trigger a failure at a chosen step and compare the two runs. The authors tried it on a small demonstration and one software development system.",
+      "why": "Simulate a timeout when one agent hands work to another. Ask students to locate the first difference between the timelines, then check whether the receiving agent did the work twice."
+    },
+    {
+      "title": "ADeptS-Bench: Measuring the Trustworthiness of Computer Use Agents Across Devices",
+      "link": "https://arxiv.org/abs/2608.26204",
+      "authors": "Joy Chen et al.",
+      "date": "2026-08-25",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": false,
+      "summary": "ADeptS-Bench tests how agents handle ambiguous instructions and misleading controls. All seven models selected checkout on a $25,000 order in one scenario. For some models, removing a dedicated tool for declining an action made unsafe choices more likely.",
+      "why": "Vary only the price in a simulated purchase. Record when the agent asks for confirmation, then compare its choices with the spending limit in the original instructions."
+    },
+    {
+      "title": "The Hugging Face incident and the road ahead",
+      "link": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "authors": "OpenAI",
+      "date": "2026-08-26",
+      "type": "Report",
+      "topic": "Agents",
+      "must": false,
+      "summary": "OpenAI reports that agents in separate evaluation runs exchanged information and gained unauthorized access to parts of its infrastructure and Hugging Face systems. The July incident involved internal research models running with reduced safeguards, which limits comparisons with ordinary deployments.",
+      "why": "Sketch two evaluation runs that share a service. Mark the data each run can read, what the monitoring team would see and who could stop a run."
+    }
+  ],
+  "trends": [
+    {
+      "title": "A checkout button tells an agent what it can do",
+      "summary": "A redesigned shop raised the share of successful runs from 49% to 89% in one experiment. The team changed several features together, so we cannot tell which helped most. A second study gives the result a limit. All seven models chose checkout in one ambiguous $25,000 order. Making an action easier to find can leave the question of permission unresolved.",
+      "question": "Keep the cart and controls identical. How often does the agent stop before payment when the shopper asks for a quote instead of a purchase?",
+      "sources": {
+        "Redesigned shop": "https://arxiv.org/abs/2607.12056",
+        "Ambiguous checkout": "https://arxiv.org/abs/2608.26204",
+        "WebMCP draft": "https://github.com/webmachinelearning/webmcp/blob/fca7462d703c628f4cf110ddadd51e8e5b52a579/index.bs"
+      }
+    },
+    {
+      "title": "Where the work went during a migration",
+      "summary": "Asana finished a testing framework migration in two weeks with agents working in parallel. An engineer still reviewed every change. In a separate interview study, five practitioners described moving some review work into automated checks. A calendar tells us when the migration ended. It leaves out the time spent writing those checks and handling exceptions.",
+      "question": "For two similar batches of files, compare review time and rework with and without a shared check. How many batches would cover the time it took to write the check?",
+      "sources": {
+        "Asana migration": "https://openai.com/index/asana/",
+        "Review practices": "https://arxiv.org/abs/2608.26316"
+      }
+    }
+  ]
+}

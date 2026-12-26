@@ -1,6 +1,6 @@
 {
-  "title": "When the interface follows the state",
-  "intro": "A team exposing about 200 WebMCP tools found a way to narrow the gap between what an agent could request and what the application would accept.",
+  "title": "When a page offers a choice it cannot accept",
+  "intro": "A construction website let an agent pick options that only worked on other pages. How often would the calls fail if the site listed only the choices available on the current page?",
   "items": [
     {
       "title": "Implementation experience: ~200 page tools on a production site, tested with a real agent and an automated harness",
@@ -10,8 +10,8 @@
       "type": "Report",
       "topic": "Hypermedia",
       "must": true,
-      "summary": "On a construction estimating site, 166 of 6,165 WebMCP calls supplied valid inputs that the page refused. When the team derived allowed values from the page’s current state, refusals fell to 25. This is a single deployment.",
-      "why": "Compare tool schemas with HTML forms after a route change. How long does each interface offer an action the current page can no longer perform?"
+      "summary": "A site used WebMCP to tell agents what inputs its tools accepted. In 6,165 calls, the page refused 166 inputs that met the published rules. When the team built each list of choices from the page’s current state, refusals fell to 25 on that site.",
+      "why": "After switching pages, compare what a form offers with what the agent’s tool accepts. Time how long each keeps showing an option that no longer works."
     },
     {
       "title": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
@@ -21,8 +21,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": true,
-      "summary": "A minimal-change instruction cut the mean over-engineering score by 40% across 14 models. Excluding test files shrank the reduction to 14%. Overall task success barely changed, and the score rewards similarity to a reference patch.",
-      "why": "Count production code and tests separately. An apparently leaner patch may have shed exactly the regression tests a maintainer would want."
+      "summary": "The authors scored how far a patch differed from a reference fix in size and files touched. Asking 14 models to make minimal changes cut the mean score by 40%. Excluding test files shrank that reduction to 14%. Overall task success barely changed.",
+      "why": "Compare the tests the shorter patch omits. If an old bug returns, which version of the test suite would catch it?"
     },
     {
       "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
@@ -32,8 +32,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": true,
-      "summary": "The authors tested eight models in three coding-agent harnesses. On Terminal-Bench 4.0, Claude Code cost 2.1 times as much as Pi for the same model, with no detectable difference in success. Pricing says little about energy use.",
-      "why": "Hold the harness constant when comparing web architectures. Count the tool descriptions sent on every turn, even for tools the agent never calls."
+      "summary": "The software that supplies a model with instructions and tools can change the bill. On Terminal-Bench 4.0, Claude Code cost 2.1 times as much as Pi for the same model, with no detectable difference in success. The bill alone tells us little about energy.",
+      "why": "Keep the task and model fixed. Compare how often each system sends the same descriptions, including descriptions of tools the agent never uses."
     },
     {
       "title": "Perdura: The Model Decides, the Runtime Keeps State",
@@ -43,8 +43,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": false,
-      "summary": "Perdura keeps the current program state in its runtime and shows the model a selected view. Removing that mechanism raised costs by 11–38% at similar scores for one strong model. The experiments used agents that act through code.",
-      "why": "After interrupting a web task, compare two ways to resume it. Give one agent the current page and another the complete interaction history."
+      "summary": "Perdura keeps track of what a program has done and shows the model the relevant parts of its current state. Removing that mechanism raised costs by 11–38% at similar scores for one model. The experiments used agents that act through code.",
+      "why": "Pause a booking halfway through. Give one agent the current page and another the complete interaction history. Which can resume without repeating an earlier step?"
     },
     {
       "title": "Where Did This Come From, and Why? Giving Agents the Computation and Intent Behind Every Output with marimo-lens",
@@ -54,8 +54,8 @@
       "type": "Preprint",
       "topic": "Teaching",
       "must": false,
-      "summary": "A chart can tell an agent what changed while hiding the calculation and decisions behind it. In three experiments on shared notebooks, marimo-lens helped agents trace outputs to code and avoid reversing earlier requests.",
-      "why": "Ask students to trace a single interface element back to its requirement, design decision and test. Which links would help a future maintainer?"
+      "summary": "A chart can show an agent what changed while hiding the calculation and decisions behind it. In three experiments on shared notebooks, marimo-lens helped agents trace results to code and avoid undoing earlier requests.",
+      "why": "Trace one chart value back to the calculation and the request that prompted it. Could a maintainer tell why the calculation excludes certain records?"
     },
     {
       "title": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
@@ -65,8 +65,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": false,
-      "summary": "Compose coordinates migrations through a shared contract and groups similar edits for review. In a Microsoft SDK migration, 285 of 350 repositories passed build and regression checks on the first attempt. Two more rounds completed the migration.",
-      "why": "For a dependency upgrade across several services, review repeated transformations together. Then check each service’s behavior separately to catch local exceptions."
+      "summary": "Compose gives coding agents a common set of migration rules and groups similar edits for review. In a Microsoft software library upgrade, 285 of 350 repositories passed build and regression checks on the first attempt. Two more rounds completed the migration.",
+      "why": "For a library upgrade across several services, review repeated changes together. Then check each service’s behavior separately. Did a local exception escape the group review?"
     },
     {
       "title": "Cost-Effective Maintenance of Requirements-Test Alignment via Quantized LLMs",
@@ -76,8 +76,8 @@
       "type": "Accepted paper",
       "topic": "Energy",
       "must": false,
-      "summary": "On four datasets, two quantized versions of Mistral-7B linked requirements to tests about as well as the full-precision model while using less than half the GPU memory. Speed did not consistently improve, and energy savings remain unmeasured.",
-      "why": "Compare trace quality, memory, elapsed time and wall power for the same test suite. Lower memory use alone cannot settle the energy question."
+      "summary": "Storing model weights at lower precision more than halved graphics memory use in two versions of Mistral-7B. On four datasets, both models still matched requirements to tests about as well as the original. Speed varied and the authors did not measure energy.",
+      "why": "Run each model on the same requirements. Compare correct matches and energy measured at the wall. Could a longer run offset the lower memory use?"
     },
     {
       "title": "AI Coding Agents and Web Accessibility: Keyboard and Screen-Reader Access to Public-Benefit Forms",
@@ -87,8 +87,8 @@
       "type": "Preprint",
       "topic": "Teaching",
       "must": false,
-      "summary": "Across three applications, 41 merged form changes by coding agents preserved keyboard completion. On one application, routine checks missed all 14 deliberately introduced accessibility defects. An accessibility scanner caught one.",
-      "why": "Have students submit a form using only the keyboard, then check what a screen reader announces. Record failures the automated tests missed."
+      "summary": "In three applications, a script completed forms using only the keyboard after each of 41 changes by coding agents. On one application, routine checks missed all 14 accessibility defects the researchers planted. An accessibility scanner caught one.",
+      "why": "Submit a form using only the keyboard, then check what a screen reader announces. Compare any barriers you encounter with the automated test results."
     },
     {
       "title": "Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation",
@@ -98,8 +98,8 @@
       "type": "Preprint",
       "topic": "Energy",
       "must": false,
-      "summary": "In six controlled OpenSandbox trials, cancelling creation after the server accepted a request but before the client received an ID left containers running for over 30 seconds. The researchers tracked resource lifetime without measuring energy.",
-      "why": "Extend energy measurements through cleanup. A timed-out client can stop reporting work while its server continues consuming resources."
+      "summary": "A client can cancel a request while the server is still setting up a test environment. In six OpenSandbox trials, cancelling before the client received the environment’s identifier left it running for over 30 seconds. The researchers tracked its lifetime without measuring energy.",
+      "why": "Measure electricity use until the server releases the environment. How much work would you miss if you stopped measuring when the client timed out?"
     },
     {
       "title": "Announcing the carbon.txt plugin for WordPress!",
@@ -109,8 +109,8 @@
       "type": "Report",
       "topic": "Energy",
       "must": false,
-      "summary": "WordPress administrators can point automated readers to sustainability policies and reports through a carbon.txt file. The plugin makes disclosures easier to discover, while responsibility for checking their accuracy stays with the reader.",
-      "why": "Compare two sites’ disclosures. Do both describe the same reporting period, infrastructure and unit of work, and can a reader trace each claim to evidence?"
+      "summary": "The carbon.txt plugin lets WordPress administrators list sustainability policies and reports where automated readers can find them. A reader can follow those links and still need evidence that a claim applies to the site in question.",
+      "why": "Compare two sites’ disclosures. Do both describe the same reporting period, infrastructure and unit of work, and can you trace each claim to evidence?"
     }
   ]
 }

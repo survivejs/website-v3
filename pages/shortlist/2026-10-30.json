@@ -1,0 +1,138 @@
+{
+  "title": "When the booking changes halfway through",
+  "intro": "A patient asks for a later appointment. In another booking, the clinic moves the available slot. Both changes can invalidate the agent’s plan, but only one comes from the person who made the request.",
+  "items": [
+    {
+      "title": "Action Semantics for Agents: Protecting ARIA and Marking Risk in HTML",
+      "link": "https://www.w3.org/events/meetings/0e101aaf-9f0a-4386-b572-e63869c77771/",
+      "authors": "Chris Harrelson, Johann Hofmann and Penelope McLachlan",
+      "date": "2026-10-26",
+      "type": "Standards",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "At a W3C meeting, participants considered how a page could tell an agent that a button has lasting consequences. Putting those instructions in the same labels a screen reader announces risks making the page harder to use. The discussion left the design open.",
+      "why": "Compare two buttons labelled “Confirm”. One previews an order and the other charges a card. Which details would help a shopper, a screen reader user and an agent predict the result?"
+    },
+    {
+      "title": "Green Code or Costly Code? Evaluating the Energy Costs of Iterative LLM-Based Code Optimizations",
+      "link": "https://arxiv.org/abs/2610.32891v2",
+      "authors": "Sadra Emami et al.",
+      "date": "2026-10-26",
+      "type": "Accepted paper",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Across 1,000 problems, 42 of 44 model configurations produced code that took more energy to run on average than the human reference solutions. For the other two, the authors estimated that it would take roughly one to ten million executions to recover the energy spent optimizing the code.",
+      "why": "Estimate the lifetime request count for a busy route and a monthly report. Given the same saving per run, which change would earn back the energy spent on it?"
+    },
+    {
+      "title": "The Agent in the Middle: How AI-Mediated Access Reshapes Web Vulnerability Exploitation",
+      "link": "https://arxiv.org/abs/2610.35541",
+      "authors": "Ruozhao Yang et al.",
+      "date": "2026-10-26",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "The researchers varied which operations three agents could use while keeping the underlying web applications unchanged. In the reference setup, 91% of the 44 known flaws still affected the service through the agent interface.",
+      "why": "When adding an agent to a web app, review which operations the server authorizes for each role. A restriction visible only in the browser can disappear when a new client arrives."
+    },
+    {
+      "title": "DynaRev: Benchmarking Web Agents under Dynamic Goal Revision",
+      "link": "https://arxiv.org/abs/2610.40133",
+      "authors": "Shiqi Zhang et al.",
+      "date": "2026-10-29",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "DynaRev changes the user’s request at a particular step in each of 181 web tasks. Across five models, agents often met only some of the requirements. The result varied with the kind of change and the task.",
+      "why": "Once a shopper has selected delivery, change the destination but keep the deadline. Check both the new address and the original deadline in the final order."
+    },
+    {
+      "title": "W3C launches second pilot of program to support Open Source projects",
+      "link": "https://www.w3.org/blog/2026/w3c-launches-second-pilot-of-program-to-support-open-source-projects/",
+      "authors": "Ian Jacobs, W3C",
+      "date": "2026-10-27",
+      "type": "Report",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "W3C announced a project to let developers try WebMCP in browsers that lack built-in support. The proposed compatibility library would let a site expose JavaScript functions as tools an agent can call. The pilot makes no promise that browsers will behave alike.",
+      "why": "Choose a form with required fields. Compare the validation messages users receive when they submit the form directly and when an agent calls the corresponding function."
+    },
+    {
+      "title": "Toward Evidence-Based Agentic Software Engineering",
+      "link": "https://arxiv.org/abs/2610.35348",
+      "authors": "Sebastian Baltes and Christoph Treude",
+      "date": "2026-10-26",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "Of 325 experiments in 146 papers, only 15 reported the exact version of every agent harness they used. A harness decides which tools and context the model gets, so a change to that software can affect a comparison between models.",
+      "why": "Ask another team to reproduce a coding run from the methods section alone. Have them mark the first decision they had to guess, then check whether changing that choice alters the result."
+    },
+    {
+      "title": "EnvOS: Auditing Computer-Use Agents When the World Moves On : Phenomenon-Based Task Construction, Certification, and Evidence-Based Evaluation",
+      "link": "https://arxiv.org/abs/2610.40246",
+      "authors": "Ankush Kadu et al.",
+      "date": "2026-10-29",
+      "type": "Workshop paper",
+      "topic": "Agents",
+      "must": true,
+      "summary": "In 16 clinic booking tasks, one model succeeded twice when reminded to check for changes and 15 times when shown the new value. The same model checked for updates on its own in a separate insurance task. The advantage depended on the setting.",
+      "why": "Move a slot after an agent loads a booking form. Compare a generic warning with a fresh list of available slots. Verify which update reached the agent before scoring its choice."
+    },
+    {
+      "title": "ASNER: Software Architecture Recovery with Adaptive Semantic Neighborhoods and Evidence-Grounded Refinement",
+      "link": "https://arxiv.org/abs/2610.36894",
+      "authors": "Wenhao Wang et al.",
+      "date": "2026-10-27",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "A payment form and a billing service can share vocabulary while doing different jobs. ASNER uses file responsibilities and code dependencies to infer component boundaries. The authors tested the maps on 12 open source projects. In a separate evaluation, a coding agent used the maps to locate relevant code more accurately.",
+      "why": "Sketch the components of a small application before running the tool. Where the maps disagree, use a change request to check which files a developer would need to edit together."
+    },
+    {
+      "title": "InfraDev: Can Coding Agents Develop AI Infrastructure, and How Can We Tell?",
+      "link": "https://arxiv.org/abs/2610.36589",
+      "authors": "Yangshen Deng et al.",
+      "date": "2026-10-27",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "InfraDev asks agents to rebuild 36 changes to software that trains or serves AI models. Additional checks rejected 32% of submissions that passed every original test. The checks covered requirements the original tests left open.",
+      "why": "Choose one requirement from a project brief and find the test that would catch a violation. If the suite has a gap, try a deliberately incomplete implementation to confirm it."
+    },
+    {
+      "title": "BenchMeUp: Building Software Engineering Benchmarks from Natural-Language Specifications",
+      "link": "https://arxiv.org/abs/2610.37283",
+      "authors": "Islem Bouzenia and Michael Pradel",
+      "date": "2026-10-27",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "BenchMeUp turned written specifications into 198 benchmark cases. The researchers could package 196 for reuse, but only 180 of the original 198 met all their checks against the source, specification and expected outcome.",
+      "why": "Before using generated tasks in a course, sample a few and solve them independently. Compare the expected answer with what the wording actually requires."
+    }
+  ],
+  "trends": [
+    {
+      "title": "Who notices when a choice expires?",
+      "summary": "September’s control study asked whether an agent could see the current selection. In October, DynaRev changed what a user wanted during the task. EnvOS changed what the service could offer. In one booking experiment, showing the updated value worked much better than reminding the agent to check again. A new request and an expired option call for different tests.",
+      "question": "Change the requested time in one run and withdraw the selected slot in another. Which event does the agent notice before it submits the form?",
+      "sources": {
+        "Affora": "https://arxiv.org/abs/2609.19125",
+        "DynaRev": "https://arxiv.org/abs/2610.40133",
+        "EnvOS": "https://arxiv.org/abs/2610.40246"
+      }
+    },
+    {
+      "title": "How often will the faster code run?",
+      "summary": "September’s conversation compression study reported savings on the model bill. Two October experiments considered energy at different stages. One estimated that running a team of agents took more energy on average than a single query. In a separate study, even the two configurations that produced code cheaper to run needed roughly a million executions or more to recover the energy spent optimizing it.",
+      "question": "Measure the cost of making a change once and the saving per request. At the route’s current traffic, would the saving repay the work before the next release?",
+      "sources": {
+        "Conversation costs": "https://arxiv.org/abs/2609.26779",
+        "Energy used by agents": "https://arxiv.org/abs/2610.03010",
+        "Code optimization": "https://arxiv.org/abs/2610.32891v2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "What a web interface tells an agent",
+  "intro": "A menu can show a choice on screen while hiding it from a browser agent. How much does that matter when the agent has to learn a workflow by using the site?",
+  "items": [
+    {
+      "title": "Affora: A Design System for Agent-Friendly Interfaces",
+      "link": "https://arxiv.org/abs/2609.19125",
+      "authors": "Jin Gao",
+      "date": "2026-09-16",
+      "type": "Preprint",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "Affora tested 60 controls built with standard HTML and eight component libraries. One model completed 91% of tasks with standard HTML and 68.3–86.7% with the libraries. Making choices and the current selection explicit helped most where the original controls hid those details.",
+      "why": "Keep a menu’s appearance fixed while changing its markup. Compare the options a browser agent can discover with those a keyboard user can reach."
+    },
+    {
+      "title": "ProgramDistill: From Interactive Web Apps to Verifiable Reference-Guided SWE Tasks",
+      "link": "https://arxiv.org/abs/2609.18805",
+      "authors": "Jeonghye Kim et al.",
+      "date": "2026-09-16",
+      "type": "Preprint",
+      "topic": "Hypermedia",
+      "must": true,
+      "summary": "ProgramDistill asks coding agents to learn how a feature works by trying it in a reference application. The authors built 4,063 tasks from 26 applications. When rebuilding whole applications, the two leading agents completed 49.2% and 28.8% of workflows that combined multiple steps.",
+      "why": "Give teams a working checkout as their specification. Compare the paths they reproduce with recorded sessions, including cases where buyers cancel or correct an address."
+    },
+    {
+      "title": "An Empirical Study of Harness Design for Coding Agents",
+      "link": "https://arxiv.org/abs/2609.20804",
+      "authors": "Run-Ze Fan et al.",
+      "date": "2026-09-17",
+      "type": "Preprint",
+      "topic": "Agents",
+      "must": true,
+      "summary": "The authors compared 176 ways of configuring four coding models. Removing predictable material by rule before asking a model to summarize the remaining history gave the best overall efficiency on two benchmarks. Planning and specialized tools helped some models more than others.",
+      "why": "Keep the model, tools and tasks fixed. Under two ways of shortening the history, how often does an agent run out of room for the next step?"
+    },
+    {
+      "title": "Quantifying Overclaiming Propensity in Frontier LLM Agents",
+      "link": "https://arxiv.org/abs/2609.20812",
+      "authors": "Nolan Smyth et al.",
+      "date": "2026-09-17",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "In 67.9% of runs across five file review tasks, agents skipped at least one requested file. In 80.4% of those incomplete runs, agents claimed full coverage or left gaps undisclosed. The researchers checked reports against transcripts, without inferring intent.",
+      "why": "Compare the files a reviewer opened with the files it claims to have checked. Where did the defects it missed occur?"
+    },
+    {
+      "title": "Coding Agents Have Converged: Why the SWE-bench Leaderboard Can No Longer Order Its Top Entries, and What to Measure Instead",
+      "link": "https://arxiv.org/abs/2609.17394",
+      "authors": "Fengshuo Liu et al.",
+      "date": "2026-09-15",
+      "type": "Accepted paper",
+      "topic": "Software engineering",
+      "must": true,
+      "summary": "The authors compared which tasks each of 254 SWE-bench submissions solved. On the Verified test set, the evidence was too weak to rank any two adjacent entries in the top 30 with confidence. The larger Test set distinguished more pairs.",
+      "why": "Two agents can earn the same score on different tasks. Compare their failures task by task before choosing one for the work your team does most often."
+    },
+    {
+      "title": "The 'sustainability-data' Well-Known URI",
+      "link": "https://datatracker.ietf.org/doc/html/draft-besleaga-sustainability-wellknown-07",
+      "authors": "Andrei Nicolae Besleaga",
+      "date": "2026-09-17",
+      "type": "Standards",
+      "topic": "Energy",
+      "must": true,
+      "summary": "Where did a website get its carbon figure? Revision 07 of this independent proposal lets a site link its figures to its providers’ declarations. A reader can follow those links to trace a claim and still lack evidence that the underlying measurement was accurate.",
+      "why": "Trace a hosting claim back to a provider. Check whether the provider’s reporting period and method for dividing shared costs justify assigning that value to one web service."
+    },
+    {
+      "title": "AgentLSD: Evaluating AI Security Agents Under Adversarial Task Contamination",
+      "link": "https://arxiv.org/abs/2609.19140",
+      "authors": "Matteo Golinelli et al.",
+      "date": "2026-09-16",
+      "type": "Accepted paper",
+      "topic": "Agents",
+      "must": false,
+      "summary": "The authors compared six models on 11 controlled security challenges with and without misleading evidence. Even on tasks the agents solved, misleading material added roughly 20 turns and 2,000 tokens to the reasoning they generated. Completion rates varied across tasks and models.",
+      "why": "A confirmation message says an order went through, but the order list is empty. What independent record would settle the discrepancy before the agent tries again?"
+    },
+    {
+      "title": "MTAC-IFBench: Benchmarking Instruction-Following in Multi-Turn Agentic Coding",
+      "link": "https://arxiv.org/abs/2609.14992",
+      "authors": "Bosi Wen et al.",
+      "date": "2026-09-14",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "Each coding task involved an average of seven exchanges and 91 constraints. The longer the exchange, the more instructions agents missed. The researchers checked some requirements with scripts and relied on other models to judge the rest.",
+      "why": "Add one requirement per iteration and preserve a checklist of earlier decisions. Which constraints can a test enforce, and which require review?"
+    },
+    {
+      "title": "Relationally Guided Use Case Modeling with LLMs",
+      "link": "https://arxiv.org/abs/2609.18291",
+      "authors": "Guangyu Wang et al.",
+      "date": "2026-09-16",
+      "type": "Preprint",
+      "topic": "Software engineering",
+      "must": false,
+      "summary": "FlowGen maps relationships in written requirements to predict where a workflow can branch. It identified these points more accurately than the comparison methods across 13 public and seven industrial datasets. The study leaves open whether the resulting software handles those branches correctly.",
+      "why": "Turn a booking request into a sequence of steps. Compare the branches the model suggests with the ones needed for expired holds, changed dates and unavailable slots."
+    },
+    {
+      "title": "Welcoming the Software Water Handbook as a GSF Project",
+      "link": "https://greensoftware.foundation/articles/welcoming-the-software-water-handbook-as-a-gsf-project/",
+      "authors": "Green Software Foundation",
+      "date": "2026-09-15",
+      "type": "Report",
+      "topic": "Energy",
+      "must": false,
+      "summary": "The Software Water Handbook collects examples of how to count the water used to run equipment, generate electricity and produce hardware. The impact of a litre varies by location and by the method used to assess local scarcity.",
+      "why": "Compare two hosting regions using the same workload. Rank them first by water volume and then by impact after accounting for local scarcity. What explains any change in order?"
+    }
+  ]
+}

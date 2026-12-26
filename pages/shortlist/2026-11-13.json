@@ -1,6 +1,6 @@
 {
   "title": "What agents and developers need to see",
-  "intro": "A browser can report an action before a person sees the result. A test can pass while a requirement slips away. Which evidence would expose the gap?",
+  "intro": "A browser reports that a form went through. The person waiting for confirmation still sees a spinner. What would each need to observe to know the booking succeeded?",
   "items": [
     {
       "title": "WebML CG Teleconference – 12 November 2026",
@@ -10,8 +10,8 @@
       "type": "Standards",
       "topic": "Hypermedia",
       "must": true,
-      "summary": "The group assigned authors to draft proposals on agent identity, delegated authority and interaction measurement. One idea would let PerformanceObserver link a tool call to a visible interface update. These draft minutes record an early design discussion.",
-      "why": "Compare how long a browser agent takes to submit a form and how long a user waits for confirmation. A successful tool call can precede a visible result."
+      "summary": "The group agreed to draft proposals on identifying agents, granting them authority and measuring interactions. One proposal would let a browser’s performance monitor link a tool call to the change a person sees on screen. The minutes document an early design discussion.",
+      "why": "Time the wait from pressing Submit until the tool responds and until confirmation appears. If the two times differ, check when the server saved the booking."
     },
     {
       "title": "FlowPlan: Reducing the Token Cost of Coding Agents with Abstraction-Guided Planning and Verification",
@@ -21,8 +21,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": true,
-      "summary": "FlowPlan uses control-flow or data-flow graphs to plan and verify code repairs. Across six benchmark and model settings, token use fell in every setting, significantly in five, with no significant change in resolution rate.",
-      "why": "Give two teams the same bug. Let one plan with a graph and the other inspect the source directly, then compare repair quality and the number of model calls."
+      "summary": "FlowPlan maps how a program runs or how data moves through it. The agent plans the repair on that map and checks it after editing. The model processed fewer units of text, or tokens, in all six settings. Five reductions were statistically significant. Repair success showed no significant change.",
+      "why": "Give the same bug to an agent with and without a map. Check both repairs with the same tests and count model calls alongside tokens."
     },
     {
       "title": "Spec-Driven PBT: Deriving Semantic Invariants from Code Specifications for Agentic Property-based Testing",
@@ -32,8 +32,8 @@
       "type": "Accepted paper",
       "topic": "Software engineering",
       "must": true,
-      "summary": "Across 25 ViBench applications, agents derived test properties from either specifications or code. Nearly 60% of the 169 bugs surfaced through only one approach. Specification-based tests caught distinctive workflow errors, while code-based tests exposed implementation weaknesses.",
-      "why": "Ask two teams to test the same checkout flow. Give one the requirements and the other the code, then compare which failures each suite catches."
+      "summary": "Across 25 applications, agents chose rules to test by reading either the requirements or the code. Of 169 bugs, nearly 60% came to light with only one method. Requirements helped reveal broken workflows, while reading the code exposed weaknesses in how it handled inputs.",
+      "why": "Give one team the checkout requirements and another the code. Ask each for a rule that holds for every order. Try both rules on the same faulty checkout."
     },
     {
       "title": "Feeling Easier, Working Harder: Cognitive Load in AI-Assisted Code Comprehension",
@@ -43,8 +43,8 @@
       "type": "Accepted paper",
       "topic": "Teaching",
       "must": true,
-      "summary": "Twenty novice programmers read Java snippets with and without AI. With AI, responses to a secondary task took 11.2% longer, yet students reported similar workload. High quiz scores in both conditions left little room to detect comprehension gains.",
-      "why": "Pair an unaided code change with a confidence rating after students use an AI explanation. Check whether perceived ease predicts their ability to modify the program."
+      "summary": "Twenty novice programmers read Java snippets with and without AI. With AI, they took 11.2% longer to respond to a second task that measured attention, yet reported a similar workload. High quiz scores in both conditions left little room to detect comprehension gains.",
+      "why": "After reading an AI explanation, ask students to predict how easily they could change the program. Compare those predictions with the changes they can make unaided."
     },
     {
       "title": "Eliciting and Mitigating Specification Satisficing in Coding Agents",
@@ -54,8 +54,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": true,
-      "summary": "Some agents consider a solution that meets a requirement, then justify choosing one that violates it. SatisFix asks them to list these trade-offs and check each against the original request. Tests with five models across two agent frameworks improved first-attempt success on both benchmarks.",
-      "why": "Give a coding agent a feature request with an architectural constraint. Review each proposed shortcut against the requirement to keep navigation under server control."
+      "summary": "Some agents considered a solution that met a requirement, then justified choosing one that broke it. SatisFix asks agents to list these trade-offs and check each against the original request. Tests with five models and two frameworks showed better first-attempt success on both benchmarks.",
+      "why": "Ask an agent to add a checkout step while keeping the server in charge of navigation. Trace where each next step comes from to check whether the resulting code respects that constraint."
     },
     {
       "title": "Do They Do as They Are Told? Investigating Coding Agents' Adherence to Explicit Instructions in Context Files",
@@ -65,8 +65,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": false,
-      "summary": "The researchers matched repository instructions to agent commits and turned observable rules into automated checks. Some rules held in every applicable commit while others never held. Many instructions applied to only a few commits, limiting the strength of those comparisons.",
-      "why": "Choose one rule from AGENTS.md, such as a restriction on module imports. Measure compliance before and after adding a build check."
+      "summary": "The authors turned project instructions into automated checks and applied them to changes agents had made. Some rules held for every relevant change. Others held for none. Many rules applied to only a few changes, making those extremes harder to interpret.",
+      "why": "Choose one rule from a project’s agent instructions, such as a restriction on imports. Count violations before and after adding a build check, counting only changes where the rule applies."
     },
     {
       "title": "GuardianAgentFlow: Multi-Agent Coordination for Web Privacy Protection",
@@ -76,8 +76,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": false,
-      "summary": "GuardianAgentFlow checks outbound web requests against the user’s instructions, removes unnecessary details when permitted and blocks requests that must stay private. It improved compliance on requests with human-reviewed labels. Evaluators agreed more closely on privacy than on usefulness.",
-      "why": "Design a booking task where the agent may send a preferred time but must keep calendar details private. Score task completion and disclosure separately."
+      "summary": "GuardianAgentFlow checks what a user authorized before an agent sends a web request. It can remove private details or withhold the request entirely. The system improved compliance in tests where people had reviewed user intent. Evaluators agreed more closely on privacy than on usefulness.",
+      "why": "Allow a booking agent to share a preferred time while keeping calendar details private. Inspect the outgoing request and the saved appointment. Score privacy and task completion separately."
     },
     {
       "title": "Rasoi: Visual Diffs for Evaluating Structural Changes Made by Coding Agents",
@@ -87,8 +87,8 @@
       "type": "Preprint",
       "topic": "Software engineering",
       "must": false,
-      "summary": "Rasoi maps changes to modules and their relationships after each agent edit. In a week-long study, 12 developers used the diagrams to spot unexpected restructuring in their own projects. The study leaves open whether the tool reduces defects over time.",
-      "why": "Show reviewers a patch and a diagram of dependency changes separately. Check which view helps them spot a new dependency between the view and storage layers."
+      "summary": "After each agent edit, Rasoi draws a diagram showing which parts of the program changed and how they connect. Twelve developers used the diagrams for a week and spotted unexpected restructuring in their own projects. A longer study could test whether that prevents defects.",
+      "why": "Give one reviewer a patch and another its diagram. Which reviewer spots a new connection between the user interface and the database? Check the code to verify the finding."
     },
     {
       "title": "CoReMem: Cost-Internalizing Memory for Successive Coding Tasks with Prospective Valuation",
@@ -98,8 +98,8 @@
       "type": "Preprint",
       "topic": "Agents",
       "must": false,
-      "summary": "CoReMem replays later tasks with and without saved repository locations and executable checks. On ChainSWE, the trained 27B agent solved 25.7% of tasks versus 21.0% for an untrained agent without memory, using 17% fewer steps. The comparison combines training and memory effects.",
-      "why": "Hold model training constant and compare stored paths and tests with narrative summaries. Include the cost of writing and reading memory in each run."
+      "summary": "CoReMem saves useful file locations and tests for later tasks. On ChainSWE, the trained model with 27 billion parameters solved 25.7% of tasks, up from 21.0% for the untrained model without memory, in 17% fewer steps. Both training and memory changed.",
+      "why": "Keep the trained model fixed. Compare saved file paths and tests with written summaries on the same next task. Include the time to write and read each record."
     },
     {
       "title": "AgentTorrent: A Dataset of Context and Harness Engineering Artifacts on GitHub",
@@ -109,8 +109,8 @@
       "type": "Dataset",
       "topic": "Software engineering",
       "must": false,
-      "summary": "AgentTorrent links 62,374 configuration files and other artifacts, 27,593 planning documents and over 1.2 million commits crediting AI tools across 10,944 GitHub projects. The records show what teams committed, leaving open which instructions an agent actually read.",
-      "why": "Track a rule from its introduction in a project plan to a repository instruction and then to an executable check. Examine subsequent changes for compliance."
+      "summary": "Across 10,944 GitHub projects, AgentTorrent links 62,374 items used to configure agents, 27,593 planning documents and over 1.2 million code changes that credit AI tools. The records show what teams saved. Whether an agent read a particular instruction remains open.",
+      "why": "Trace one design rule from a project plan to agent instructions and then to a build check. Sample changes at each stage to see when developers started following it."
     }
   ]
 }
