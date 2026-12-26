@@ -130,6 +130,11 @@ test("the catalog and paper pages show the same published abstracts", async ({
       "Springer abstract",
       /^Historically web sites have been developed/,
     ],
+    [
+      "html-first-web-development",
+      "Journal of Web Engineering abstract",
+      /^Since its introduction, the web has become/,
+    ],
   ] as const) {
     const url = `/research/${slug}/`;
     await page.goto("/research/");
