@@ -126,7 +126,8 @@ The [reading archive](https://survivejs.com/research/shortlist/) is separate fro
 the author's papers and thesis feeds. Add one public edition by copying the
 structure of an existing `pages/shortlist/YYYY-MM-DD.json` file. Use the Friday
 date in Helsinki for the filename. The index, dated pages, adjacent-edition
-links and [full-text RSS feed](https://survivejs.com/research/shortlist/rss.xml)
+links, [research trends](https://survivejs.com/research/shortlist/trends/) and
+[full-text RSS feed](https://survivejs.com/research/shortlist/rss.xml)
 are generated at build time. Keep each edition’s URL stable so its RSS identifier
 stays the same when correcting the text.
 
@@ -140,10 +141,21 @@ source type, one topic, a boolean `must`, a concise summary with limitations,
 and a concrete research or teaching implication in `why`. For arXiv items,
 use the relevant posting date. Check for previous coverage, including alternate
 versions. For a quiet week, explain it in the introduction and use an empty
-items array. For each cross-week synthesis, add a `trends` entry with a
+items array.
+
+For each theme in a cross-week synthesis, add a `trends` entry with a
 `title`, `summary`, a testable `question`, and `sources` mapping short labels to
-exact reading URLs from at least two editions up to that Friday. Earlier
-syntheses stay attached to their dates. Do not copy private notes into the repository or PR description.
+exact reading URLs from at least two editions up to that Friday. In the
+summary, link each study where you discuss it. Write
+`[September’s Affora study][Control study]` to use the URL stored under
+`Control study` in that theme’s `sources`. Every key needs an inline reference.
+Only the summary supports this markup. See the 25 December 2026 edition for
+an example.
+
+The trends page automatically displays the newest synthesis first and keeps
+earlier ones under their dates. When an edition has no synthesis, the previous
+one stays at the top. Link to a specific version using the edition’s `#trends`
+anchor. Do not copy private notes into the repository or PR description.
 Run `node --test site/utilities/shortlist.test.ts` before sending a change.
 
 ### Unlisted typing games

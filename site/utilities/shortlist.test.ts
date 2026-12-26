@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { archiveBody, editions, feed, issuePage } from "./shortlist.ts";
+import { archiveBody, editions, feed, issuePage, trendsBody } from "./shortlist.ts";
 
 const directory = "pages/shortlist";
 const input = readdirSync(directory).filter(name => name.endsWith(".json")).map(name => ({
@@ -39,7 +39,7 @@ test("RSS includes complete readings, linked trends and HTML-safe source text", 
   const weeks = editions([
     { slug: "2026-12-04", title: "First", intro: "Prior issue", items: [earlier] },
     { slug: "2026-12-11", title: "Next", intro: "A & B", items: [item, other],
-      trends: [{ title: "Action types", summary: "Across two weeks.", question: "What changed?",
+      trends: [{ title: "Action types", summary: "Compare [the first <test>][Old & new] with [today’s results][New].", question: "What changed?",
         sources: { "Old & new": earlier.link, "New": item.link } }] },
   ]);
   const xml = feed(weeks, "https://example.com");
@@ -53,9 +53,47 @@ test("RSS includes complete readings, linked trends and HTML-safe source text", 
   assert.ok(entry.includes("Check &amp;lt;form&amp;gt; &amp;amp; &amp;lt;/description&amp;gt;."));
   assert.ok(entry.includes("Try a second request."));
   assert.ok(entry.includes("https://example.com/research/shortlist/2026-12-11/#trends"));
-  for (const text of ["Action types", "Across two weeks.", "What changed?", earlier.link, "Old &amp;amp; new"]) {
+  for (const text of ["Action types", "What changed?", earlier.link, "the first &amp;lt;test&amp;gt;", "today’s results"]) {
     assert.ok(entry.includes(text));
   }
+  assert.ok(entry.includes("https://example.com/research/shortlist/trends/"));
+  assert.ok(entry.includes('a href=&quot;https://example.org/study?a=1&amp;amp;b=2&quot; rel=&quot;external&quot;&gt;today’s results&lt;/a&gt;'));
+  for (const surface of [archiveBody(weeks), issuePage(weeks[0]).body, trendsBody(weeks)]) {
+    assert.ok(surface.includes('<a href="https://example.org/prior" rel="external">the first &lt;test&gt;</a>'));
+    assert.ok(surface.includes('<a href="https://example.org/study?a=1&amp;b=2" rel="external">today’s results</a>'));
+    assert.doesNotMatch(surface, /\[New\]|<test>/);
+  }
+});
+
+test("the newest synthesis leads, earlier ones remain and a quiet week keeps the last comparison", () => {
+  const baseline = input.filter(issue => issue.slug < "2027-01-01");
+  const [a, b] = editions(baseline).filter(week => week.items.length);
+  const trend = { title: "New comparison", summary: "[Now][a] and [then][b].", question: "What changed?",
+    sources: { a: a.items[0].link, b: b.items[0].link } };
+  const next = { slug: "2027-01-01", title: "Next", intro: "New evidence", items: [], trends: [trend] };
+  const quiet = { slug: "2027-01-08", title: "Quiet", intro: "No new readings.", items: [] };
+  const all = editions([quiet, ...baseline, next]);
+  const page = trendsBody(all);
+  assert.ok(archiveBody(all).includes('href="/research/shortlist/trends/"'));
+  assert.ok(page.includes('id="trends-2027-01-01" class="fr-latest"'));
+  assert.ok(page.indexOf("New comparison") < page.indexOf('id="trends-2026-12-25"'));
+  assert.ok(page.includes('href="/research/shortlist/2026-12-25/#trends"'));
+  assert.equal(page, trendsBody(editions([...baseline, next])));
+  assert.ok(trendsBody(editions([quiet])).includes("No syntheses"));
+});
+
+test("every source must appear in the prose and match a reading available that Friday", () => {
+  const [later, week, older] = issues.filter(issue => issue.items.length);
+  const a = week.items[0].link;
+  const b = older.items[0].link;
+  const example = (summary: string, second = b) => editions(input.map(issue =>
+    issue.slug === week.slug
+      ? { ...issue, trends: [{ title: "Case", summary, question: "Test?", sources: { a, b: second } }] }
+      : issue));
+  assert.throws(() => example("[Current][a] only."), /Missing inline/);
+  assert.throws(() => example("[Current][a] and [earlier][missing]."), /Invalid inline/);
+  assert.throws(() => example("[Current][a] [earlier][b] [typo]."), /Malformed inline/);
+  assert.throws(() => example("[Current][a] and [future][b].", later.items[0].link), /Trends must cite/);
 });
 
 test("reject duplicates, invalid dates, unknown fields, and non-public sources", () => {

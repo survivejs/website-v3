@@ -446,6 +446,16 @@
           }
         },
         "routes": {
+          "trends": {
+            "layout": "shortlistPage",
+            "context": {
+              "meta": {
+                "title": "Research trends · Friday Research Shortlist",
+                "description": "Compare findings across weekly readings on web agents, hypermedia, AI in software development and energy. Follow the evidence and try the research questions."
+              }
+            },
+            "dataSources": { "shortlist": { "operation": "shortlistTrends" } }
+          },
           "rss.xml": {
             "layout": "shortlistFeed",
             "context": {

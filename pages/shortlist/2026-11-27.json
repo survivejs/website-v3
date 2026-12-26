@@ -116,7 +116,7 @@
   "trends": [
     {
       "title": "Which test would notice an unnecessary edit?",
-      "summary": "In September, review checks caught problems in patches that passed the behavior tests. November’s studies show two ways to look for missing checks. Tests drawn from requirements and code exposed different bugs. Reversing individual edits also exposed changes in behavior that the existing suite allowed. A passing run after a reversal leaves the purpose of that edit open.",
+      "summary": "In September, [checks based on code reviews][Review checks] caught problems in patches that passed the behavior tests. November’s studies offer two ways to spot gaps in a test suite. [Tests drawn from requirements and code][Tests from two sources] exposed different bugs. Another team [reversed one edit at a time][Reversing edits] and reran the tests. On one benchmark, the suite still passed after 11% of individual reversals, even though most of those edits affected behavior.",
       "question": "Revert an edit the tests let you remove. Can a reviewer point to a requirement that calls for the lost behavior and write a test that fails without it?",
       "sources": {
         "Review checks": "https://arxiv.org/abs/2609.04167",
@@ -126,7 +126,7 @@
     },
     {
       "title": "When a shorter prompt does more work",
-      "summary": "In September, shortening conversation histories reduced the bill on a terminal benchmark. A November experiment found that dropping earlier observations could prevent a model from reusing cached work. Another team estimated 10 or 250 kilowatt-hours for the same sessions depending on how they counted repeated text. The traces alone cannot settle which estimate is closer.",
+      "summary": "In September, [shortening conversation histories][CliffCompaction] reduced the bill on a terminal benchmark. A [November experiment with 100 coding tasks][Cost of context] showed how dropping earlier observations could prevent a model from reusing cached work. The researchers estimated that the graphics processor used more energy despite the shorter prompts. In [a separate analysis of 42 development sessions][Repeated reads], counting repeated text raised the energy estimate from 10 to 250 kilowatt-hours. The logs alone cannot tell us which estimate is closer.",
       "question": "Replay the same requests with and without caching. Which estimate comes closest to the electricity measured at the wall for a fixed number of successful tasks?",
       "sources": {
         "CliffCompaction": "https://arxiv.org/abs/2609.26779",

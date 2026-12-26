@@ -94,7 +94,7 @@
   "trends": [
     {
       "title": "What a custom control hides",
-      "summary": "In August, several changes to a shop helped agents finish more tasks. September’s Affora study narrowed the comparison to individual controls. One model did best with standard HTML, and custom controls benefited most when they exposed previously hidden choices and the current selection. The two studies leave open how much a single control changes the outcome of an entire purchase.",
+      "summary": "Agents completed more tasks after [an August shop redesign][Shop redesign] that changed several features at once. [September’s Affora study][Affora controls] looked at individual controls. One model did best with standard HTML. Custom controls improved most when they revealed hidden choices and the current selection. With [experimental WebMCP support in Edge][WebMCP in Edge], developers can also inspect which actions their shop offers an agent. Neither study isolates the effect of one control on a whole purchase.",
       "question": "Replace only the delivery selector in a checkout. Can the agent identify the current choice, change it and confirm the right option on the receipt?",
       "sources": {
         "Shop redesign": "https://arxiv.org/abs/2607.12056",
@@ -104,7 +104,7 @@
     },
     {
       "title": "A smaller test suite can keep the score and lose a warning",
-      "summary": "A sample of 10% of tasks reproduced overall benchmark scores with a median error below 5% in one study. An earlier study found that 221 of 644 patches passing behavior tests still broke a rule from review. Sampling can estimate the score for the checks a suite contains. It cannot tell us whether the suite asks the right questions.",
+      "summary": "Researchers who [sampled 10% of benchmark tasks][Benchmark sampling] estimated the overall score with a median error below 5%. The usefulness of that score depends on the checks behind it. In [the SWE-Gate study][SWE-Gate], 221 of 644 patches that passed the behavior tests still broke a rule from code review. Even a perfect estimate of the full suite’s score would miss rules the suite never checks.",
       "question": "Run a sample and the full suite against the same patches, then add checks drawn from reviews. Which failures were lost in sampling and which were invisible to both suites?",
       "sources": {
         "Benchmark sampling": "https://arxiv.org/abs/2609.24928",

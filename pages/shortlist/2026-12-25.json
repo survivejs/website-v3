@@ -83,7 +83,7 @@
   "trends": [
     {
       "title": "When does a checkout option expire?",
-      "summary": "August’s WebMCP draft allowed a call already in progress to finish after a site withdrew the tool. September’s tests of individual controls showed how much it helped to expose the current selection. In October, the editors separated work on HTML forms from the JavaScript interface. By December one site had cut rejected calls from 166 to 25 by listing only choices the page could still accept. This week’s survey of 303 sites stopped at the first page load, before any of those choices could change.",
+      "summary": "Under [August’s WebMCP draft][August draft], a call already in progress could finish after a site withdrew the tool. [September’s Affora study][Control study] showed how exposing the current selection helped agents use unfamiliar controls. In October, [the WebMCP editors separated work on HTML forms][October decision] from the JavaScript interface. By December, [one site had cut rejected calls from 166 to 25][Production site experiment] by listing only choices the page could still accept. The [survey of 303 sites][303-site survey] stopped at the first page load, before any of those choices could change.",
       "question": "Let an item sell out after it enters the cart. When do the HTML form, the agent’s tools and the server each stop accepting the order? What happens to a request already underway?",
       "sources": {
         "August draft": "https://github.com/webmachinelearning/webmcp/blob/fca7462d703c628f4cf110ddadd51e8e5b52a579/index.bs",
@@ -95,7 +95,7 @@
     },
     {
       "title": "The next feature tests the last patch",
-      "summary": "In a September study, later edits replaced or removed roughly twice as much agent-written code when a new requirement arrived. Harder tasks could explain part of that gap. By November, researchers had found edits they could undo without breaking tests, even when behavior changed. December’s agents completed fewer follow-up tasks on their own earlier code than on a human reference version. In a separate study, even the highest first-attempt success rate for preserving the fix while repairing the regression fell below 25%. Which earlier choices made the work harder remains open.",
+      "summary": "In [a September study of coding sessions][Changing requirements], later edits replaced or removed roughly twice as much agent-written code when a new requirement arrived. Harder tasks could explain part of that gap. In November, [ViBench][Multi-feature builds] followed 17 web apps through 241 feature requests. A separate team found [edits that tests let them undo][Reversing edits] even when the reversal changed behavior. In December, agents completed fewer follow-up tasks when they [inherited their own code][Inherited code] than when they started from a human solution. On [a regression benchmark][Regression recovery], even the best result fell short of fixing one case in four on the first attempt. Which early edits made the next change harder remains open.",
       "question": "Give a single-page app and a hypermedia-driven app the same sequence of features. Which earlier requirements fail on the second change, and can you trace each failure to a particular edit?",
       "sources": {
         "Changing requirements": "https://arxiv.org/abs/2609.03028",
@@ -107,7 +107,7 @@
     },
     {
       "title": "How much electricity does one successful task take?",
-      "summary": "August’s sustainability guidelines relied in part on expert judgment. October’s experiments counted the electricity spent improving code as well as running it. In November, two ways of counting repeated text put the same coding sessions at 10 and 250 kilowatt-hours. December’s measurements show why that gap is hard to resolve. A cache made reading old text cheap on one setup, but longer histories still made replies more expensive. On another server, graphics processor counters missed 48–80% of total energy use.",
+      "summary": "The [August draft of the web sustainability guidelines][August guidelines] relied in part on expert judgment. [October’s code optimization study][Cost of optimization] counted the electricity spent improving code as well as running it. In November, [two ways of counting repeated text][Two estimates] put the same coding sessions at 10 and 250 kilowatt-hours. December’s measurements show why that gap is hard to resolve. [A cache made reading old text cheap][Cached history] on one setup, but longer histories still made replies more expensive. In [a separate server experiment][Whole-server readings], graphics processor counters missed 48–80% of total energy use.",
       "question": "At the same task quality and reply length, how much does shortening the history save at the wall socket per successful task, including retries? Repeat with the cache disabled.",
       "sources": {
         "August guidelines": "https://www.w3.org/TR/2026/DNOTE-wsg-ir-20260818/",
@@ -119,7 +119,7 @@
     },
     {
       "title": "Can a student still explain the change a week later?",
-      "summary": "In August, practitioners described moving routine checks out of human review. A September teaching proposal asked what students could still explain and change. In one November assignment agents wrote 69% of specifications. In a separate experiment, participants finished coding faster with assistance but later found more faults in code they had written themselves. December’s interviews with engineers add a workplace reason to test understanding. Someone still has to defend the decision to release a change.",
+      "summary": "In [interviews published in August][Review practices], practitioners described automating routine checks. [A September teaching proposal][Assessing judgment] asked what students could still explain and change. In [one November assignment][Student ownership], agents wrote 69% of specifications. In [a separate experiment on code comprehension][Code comprehension], participants finished coding faster with assistance but later found more faults in code they had written themselves. [An interview study published in December][Engineering roles] give a practical reason to test understanding. Someone still has to defend the decision to release a change.",
       "question": "Ask students to trace a requirement to a test and predict the effect of a change. A week later, can they make the change unaided, and where does the result differ from their prediction?",
       "sources": {
         "Review practices": "https://arxiv.org/abs/2608.26316",

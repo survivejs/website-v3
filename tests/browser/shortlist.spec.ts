@@ -54,3 +54,35 @@ test("without JavaScript the archive still links to readings, issues and RSS", a
   await expect(page.locator(".fr-issue h1")).toBeVisible();
   await page.close();
 });
+
+test("research trends link studies in context and preserve earlier syntheses without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+  await page.route("https://cdn.jsdelivr.net/**", route => route.abort());
+  const trends = path + "trends/";
+  await page.goto("/research/");
+  await expect(page.getByRole("link", { name: "Research trends" })).toHaveAttribute("href", trends);
+  await page.goto(path);
+  await page.getByRole("link", { name: "Read the latest synthesis" }).click();
+  await expect(page).toHaveURL(trends);
+  await expect(page.getByRole("heading", { name: "Research trends", level: 1 })).toBeVisible();
+  await expect(page.locator(`head link[rel="alternate"][href="${rss}"]`)).toHaveCount(1);
+  await expect(page.locator(".fr-latest h3").first()).toBeVisible();
+  // The shared layout cross-fades documents. The overlay intercepts clicks until it finishes.
+  await page.locator("html:not(:active-view-transition)").waitFor({state: "attached"});
+  await page.locator(".fr-contents a").first().click();
+  await expect(page.locator(".fr-latest [id^='theme-']").first()).toBeInViewport();
+  const snapshot = page.locator("#trends-2026-12-25");
+  if (await snapshot.locator("summary").count()) await snapshot.locator("summary").click();
+  const study = snapshot.getByRole("link", {name: "September’s Affora study"});
+  await expect(study).toBeVisible();
+  await expect(study).toHaveAttribute("href", "https://arxiv.org/abs/2609.19125");
+  const august = page.locator("#trends-2026-08-28");
+  await august.locator("summary").click();
+  await expect(august.locator("h3").first()).toBeVisible();
+  await expect(august.locator("p a").first()).toHaveAttribute("href", /^https:/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await august.locator(".fr-source").click();
+  await expect(page).toHaveURL(path + "2026-08-28/#trends");
+  await expect(page.locator("#trends a.fr-source")).toHaveAttribute("href", trends);
+  await page.close();
+});
