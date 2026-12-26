@@ -131,7 +131,12 @@ test("follow a thread by keyboard to its study design and lesson without scripti
   await expect(page.locator(".fr-step p a").first()).toHaveAttribute("href", /^https:/);
   await page.getByText("Study design →").press("Enter");
   await expect(page).toHaveURL(path + "questions/#agent-interfaces");
-  await expect(page.locator("#agent-interfaces")).toBeInViewport();
+  // Check that the fragment lands below the sticky site navigation.
+  await expect.poll(() => page.locator("#agent-interfaces h2").evaluate(heading => {
+    const box = heading.getBoundingClientRect();
+    const masthead = document.querySelector(".site-masthead")!.getBoundingClientRect();
+    return box.top >= masthead.bottom && box.top < window.innerHeight;
+  })).toBe(true);
   await page.locator(`#agent-interfaces a[href="${thread}"]`).press("Enter");
   await expect(page).toHaveURL(thread);
   await page.getByText("Teaching exercise →").press("Enter");
