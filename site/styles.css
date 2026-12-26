@@ -48,6 +48,10 @@
   --editorial-display: var(--font-serif);
 }
 
+body:has(.home-page) {
+  --editorial-paper: #fff;
+}
+
 @utility font-display {
   font-family: var(--editorial-display);
 }
