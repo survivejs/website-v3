@@ -1,5 +1,31 @@
 import { test, expect } from "@playwright/test";
 
+const white = "rgb(255, 255, 255)";
+
+test("page and header backgrounds stay white across layouts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of [
+    "/",
+    "/research/",
+    "/research/shortlist/",
+    "/blog/motorcycle-interview/",
+    "/books/webpack/",
+  ]) {
+    await page.goto(path);
+    for (const selector of [
+      "body",
+      "#content",
+      "body > header",
+      ".site-masthead",
+      "#site-navigation",
+    ]) {
+      await expect(page.locator(selector)).toHaveCSS("background-color", white);
+    }
+  }
+});
+
 test("mobile menu supports keyboard activation, Escape and responsive changes", async ({
   page,
 }) => {
@@ -12,6 +38,7 @@ test("mobile menu supports keyboard activation, Escape and responsive changes", 
   await page.keyboard.press("Enter");
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(navigation).toBeVisible();
+  await expect(navigation).toHaveCSS("background-color", white);
   await page.keyboard.press("Tab");
   await expect(navigation.getByRole("link").first()).toBeFocused();
   await page.keyboard.press("Escape");
