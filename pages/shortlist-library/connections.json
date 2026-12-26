@@ -1,0 +1,86 @@
+[
+  {
+    "from": "arxiv-2609.19125",
+    "to": "arxiv-2607.12056",
+    "relation": "Extends",
+    "note": "The shop redesign changed several things at once. Affora narrowed the comparison to individual controls and found that showing the available choices helped most when a control hid them."
+  },
+  {
+    "from": "web-2042efaddfcf591e",
+    "to": "web-fadf4b8e44bbab8b",
+    "relation": "Contrasts with",
+    "note": "The survey counted tools as pages first loaded. The single-site study followed 6,165 calls and counted how often the page rejected an input its tools advertised as valid."
+  },
+  {
+    "from": "arxiv-2610.00917",
+    "to": "arxiv-2609.20804",
+    "relation": "Supports",
+    "note": "Planning and specialized tools helped some coding models more than others in the earlier comparison. On Terminal-Bench, switching the software that supplied the tools even reversed the order of two models."
+  },
+  {
+    "from": "arxiv-2612.05657",
+    "to": "arxiv-2610.00917",
+    "relation": "Extends",
+    "note": "Both studies changed the software around a coding model on Terminal-Bench. The first compared model rankings. HarnessTax found that even with the same model and similar success rates, the bill could more than double."
+  },
+  {
+    "from": "arxiv-2612.26760",
+    "to": "arxiv-2610.40133",
+    "relation": "Extends",
+    "note": "DynaRev checked which requirements agents still met after a user changed a web task. DuplexGUI separated understanding an update from acting on it and found that agents often missed the second step."
+  },
+  {
+    "from": "arxiv-2611.29916",
+    "to": "arxiv-2611.13709",
+    "relation": "Qualifies",
+    "note": "The earlier study checked whether agent edits followed project rules. The architecture study found that some code already broke the rules when developers wrote them down. A reviewer needs to check the starting version too."
+  },
+  {
+    "from": "arxiv-2612.04613",
+    "to": "arxiv-2611.34875",
+    "relation": "Contrasts with",
+    "note": "One team reversed individual edits and reran the tests. The other compared the size and reach of each patch with a reference fix. A larger patch could still need every edit to pass the tests."
+  },
+  {
+    "from": "arxiv-2612.21569",
+    "to": "arxiv-2611.05620",
+    "relation": "Extends",
+    "note": "ViBench tracked whether the whole application still passed its tests as features accumulated. The later study varied the starting code and found agents completed fewer requests on top of their own earlier edits."
+  },
+  {
+    "from": "arxiv-2609.29707",
+    "to": "arxiv-2610.34763",
+    "relation": "Qualifies",
+    "note": "The shorter-history experiment estimated energy use on graphics processors. On a separate server, the counters on two graphics processors missed 48.4–80.1% of the energy the server used."
+  },
+  {
+    "from": "arxiv-2612.20495",
+    "to": "arxiv-2611.20873",
+    "relation": "Qualifies",
+    "note": "Rereading saved text dominated the token counts in 42 development sessions. On two H100 processors, reusing that text cost little up front, yet a longer history still raised the energy needed to generate a reply."
+  },
+  {
+    "from": "doi-e474e01e2ada4575",
+    "to": "arxiv-2608.19495",
+    "relation": "Contrasts with",
+    "note": "The review compared methods including blocking and replaying ads. GreenScan 360 estimated potential savings from the files a browser downloaded. The team left the proposed changes untested."
+  },
+  {
+    "from": "arxiv-2611.08456",
+    "to": "arxiv-2609.29473",
+    "relation": "Extends",
+    "note": "The teaching review proposes grading students on what they can explain. Cognitive Tours offers a way to show how one user need led to a design choice, a code change and a test. Its effect on learning remains open."
+  },
+  {
+    "from": "arxiv-2611.24216",
+    "to": "arxiv-2611.12019",
+    "relation": "Contrasts with",
+    "note": "Novices reading Java scored near the top of the quiz with or without AI. In a separate experiment, participants found more faults in code they wrote themselves when they returned to debug it."
+  },
+  {
+    "from": "arxiv-2612.16085",
+    "to": "arxiv-2610.11835",
+    "relation": "Contrasts with",
+    "note": "Some generated regression tests preserved a defect by treating it as correct. In SpecMut, tests sometimes kept passing because the code generator ignored a change to the requirement."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "2026-q3",
+    "title": "What would count as a successful run?",
+    "intro": "The archive starts on 21 August. These first six editions, through 25 September, follow a shopper, a software maintainer and a team trying to cut electricity use. Each can see a promising result. Each needs one more observation before deciding what to change.",
+    "through": "2026-09-25",
+    "sections": [
+      {
+        "title": "A shorter trip through the shop",
+        "text": "In [one shop redesign][arxiv-2607.12056], agents went from an average of 9.31 steps to 6.49. They also met all the success criteria more often. Several parts of the site changed together, so a team deciding what to build first has to look elsewhere for clues. [Affora’s comparison of 60 controls][arxiv-2609.19125] points to the delivery selector. Can the agent tell what the customer has already selected? A team could expose that detail in the existing form before building a second interface. In [a comparison on matched drawing tasks][arxiv-2608.26991], the application’s own tools performed as well as a new way of describing state and actions."
+      },
+      {
+        "title": "The order that should have stopped at a quote",
+        "text": "Imagine a shopper asking for a total including delivery. A test that rewards reaching checkout could miss the moment the agent commits to buying. In [one ambiguous scenario][arxiv-2608.26204], all seven models selected checkout on a $25,000 order. The [September draft of the Web Model Context Protocol][web-4bf9fbc7823d1172] let sites mark actions that could commit a buyer. A different experiment, [SARA][arxiv-2608.27146], checked proposed actions against the user’s goal and the results of earlier steps. Together they suggest two checks for the same order. Did the site make the consequence clear, and did the shopper ask for it?"
+      },
+      {
+        "title": "Which patch would a maintainer accept?",
+        "text": "[Asana’s account of a two-week testing framework migration][web-9f071ce9c6d2fe87] puts a person in the middle of the result. Up to four agents worked in parallel and an engineer reviewed every change. The earlier five-year estimate assumed part-time work. To compare the approaches, a team would need the hours spent reviewing and correcting the changes. What could it automate? [Five practitioners][arxiv-2608.26316] described turning recurring review concerns into checks. In [SWE-Gate][arxiv-2609.04167], 221 of 644 patches that passed the behaviour tests still broke a rule drawn from review. A useful next measurement is the time maintainers spend handling exceptions after those checks run."
+      },
+      {
+        "title": "A cheaper run on the wrong tasks",
+        "text": "[Sampling 10% of a benchmark][arxiv-2609.24928] kept the median error in the estimated score below 5% and cut spending on model inputs and outputs by about 90%. That makes repeated comparisons attractive. The harder question is whether the tasks represent the work a team needs to do. In [a study of 14,922 runs][arxiv-2609.01271], every pair of benchmarks differed on at least two measures of the changes agents made. Before choosing an agent for a migration, try separating repairs confined to one file from changes that cross several packages. The overall winner might lose on the work that takes most of the team’s time."
+      },
+      {
+        "title": "A carbon figure with a source",
+        "text": "[Revision 06 of a proposal for publishing sustainability data][web-9565f2c929c19602] gave websites a place to report figures and explain the calculation. [Revision 07][web-318fcdf15b3b2412] added a way to trace a figure to a provider. Following that link might reveal what the provider counted. It still leaves the question of what happened on the visitor’s device. In [a review of web advertising studies][arxiv-2608.19495], blocking an ad and replaying it in a controlled setting captured different parts of the work. To compare two versions of a page, record the requests that disappeared, the equipment measured and the work that could have continued elsewhere."
+      }
+    ]
+  },
+  {
+    "slug": "2026-q4",
+    "title": "What happens after the first success?",
+    "intro": "Across the thirteen editions from 2 October to 25 December, several studies followed a task for one more step. A traveller changes a request, a reply goes missing or a second developer inherits a working patch. What looked complete at the first checkpoint can turn out to need more work.",
+    "through": "2026-12-25",
+    "sections": [
+      {
+        "title": "Two ways a booking can change",
+        "text": "Suppose a traveller asks for a later appointment just as the clinic withdraws the selected slot. [DynaRev][arxiv-2610.40133] changed the user’s request during 181 web tasks. Agents often kept only some of the requirements. [EnvOS][arxiv-2610.40246] changed what the service offered. One model benefited from seeing the new value in clinic tasks, yet checked for changes on its own in an insurance task. These are separate events worth recording. [DuplexGUI][arxiv-2612.26760] found that agents could interpret an update correctly and still fail to carry it out. Keep the requested time, the available slots and the saved booking side by side to see where they first diverge."
+      },
+      {
+        "title": "A receipt for the tool call",
+        "text": "[Shopify’s checkout][web-2d88881e89b15605] lets an agent edit the cart a buyer has open. Suppose the buyer confirms the order and the reply disappears. A second attempt could create another order. In [200 simulated crashes followed by retries][arxiv-2611.23353], recording actions, rejecting duplicates and checking the outcome prevented repeated effects. That protection came at a cost. The full system handled about one-seventh as many requests per second as the least restrictive setup. A [browser experiment with the Web Model Context Protocol][web-f477b387a756e80c] recorded none of 60 tool calls in the usual event timing log. To reconstruct this order, the team would need the server record as well as the browser trace."
+      },
+      {
+        "title": "When two tests agree for the same reason",
+        "text": "In [a satellite catalogue case study][arxiv-2609.37603], a Python program and a database query agreed on seven counts. Three were wrong because both checks used the same mistaken definition. A second implementation had left the assumption untouched. [An experiment with 25 applications][arxiv-2611.15920] varied where the rules came from. Nearly 60% of the 169 bugs appeared only when agents derived checks from one source, either the code or the requirements. Even the written rule can go stale. In [257 OpenSpec repositories][arxiv-2612.40537], manual review confirmed only about 61% of the flagged disagreements between tests and scenarios. Someone still has to establish which behaviour the team intended to keep."
+      },
+      {
+        "title": "Why a shorter conversation can use more electricity",
+        "text": "Keeping the last five observations [cut prompt volume by a third][arxiv-2610.34763] across 100 coding tasks. It also discarded work the system could have reused. The authors estimated that graphics processor energy rose by 125.6%, and the shorter history missed their quality target. In [a separate experiment on two processors][arxiv-2612.20495], reading saved text cost at most 3% of processing it afresh. A longer history still made generating the reply more expensive. Both effects can matter on the same request. [Measurements of a whole server][arxiv-2609.29707] give another reason to follow the task to completion. The graphics processors alone missed 48.4–80.1% of the electricity that server used for agent tasks."
+      },
+      {
+        "title": "A patch someone else can maintain",
+        "text": "[A prototype for guided code walkthroughs][arxiv-2611.08456] connects a user need to a decision, the implementation and a test. Who picks the decision to explain? In [one assignment with 18 pairs of students][arxiv-2611.21501], agents wrote 69% of the specifications. Many students struggled to explain or change the resulting code unaided. [An experiment with 35 participants][arxiv-2611.24216] measured a later cost. Participants coded faster with assistance but found more planted faults in code they had written themselves. To test the value of a walkthrough, give the next maintainer a change the original author did not anticipate. Count the defects they miss as well as the minutes they save."
+      }
+    ]
+  }
+]
